@@ -9,9 +9,9 @@ export const SLIDES: SlideMeta[] = [
   { id: "video", title: "Video & Promo", category: "VIDEO & PROMO" },
   { id: "testimonial", title: "Cerita dari Berbagai Perspektif", category: "CERITA DARI BERBAGAI PERSPEKTIF" },
   { id: "cost", title: "Pahami Biaya Sebelum Transaksi", category: "BIAYA DAN TANYA JAWAB" },
-  { id: "risk", title: "Peluang dan risiko berjalan bersama.", category: "WAJIB DIBACA", nextLabel: "Saya Sudah Membaca" },
-  { id: "quiz", title: "Sudah siap belajar lebih lanjut?", category: "CEK KESIAPAN" },
-  { id: "closing", title: "Lanjut lewat kanal resmi.", category: "TAUTAN RESMI", nextLabel: "Kembali ke Awal" },
+  { id: "risk", title: "Kenali Peluang, Pahami Risikonya", category: "PELUANG DAN RISIKO" },
+  { id: "quiz", title: "Sudah Siap Belajar Lebih Lanjut?", category: "CEK KESIAPAN" },
+  { id: "closing", title: "Terhubung dengan SG Solid", category: "TAUTAN RESMI" },
 ];
 
 /** Indeks slide konten pertama (setelah halaman pembuka). */

@@ -22,23 +22,26 @@ export interface OfficialLink {
 export const officialLinks: OfficialLink[] = [
   {
     id: "website",
-    title: "Situs resmi",
-    subtitle: "Informasi dari kanal resmi",
-    href: null,
+    title: "Website Resmi",
+    subtitle: "Baca informasi hukum lengkap",
+    href: "https://sg-berjangka.com/id",
   },
   {
     id: "android",
     title: "Unduh untuk Android",
     subtitle: "Google Play",
-    href: null,
+    href: "https://play.google.com/store/apps/details?id=com.solidgoldberjangka.minimicro&pcampaignid=web_share",
   },
   {
     id: "ios",
-    title: "Unduh untuk iPhone",
+    title: "Unduh untuk iOS",
     subtitle: "App Store",
-    href: null,
+    href: "https://apps.apple.com/id/app/solid/id6756168987?l=id",
   },
 ];
+
+/** Halaman akun demo resmi. null = belum diverifikasi. */
+export const demoAccountUrl: string | null = null;
 
 /** Dokumen pemberitahuan risiko resmi. null = belum tersedia. */
 export const riskDocumentUrl: string | null = null;

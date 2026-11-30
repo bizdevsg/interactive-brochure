@@ -1,164 +1,274 @@
-import { useRef, useState } from "react";
-import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { PhoneMockup } from "./PhoneMockup";
-import { Badge } from "./Badge";
-import { track } from "@/lib/analytics";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Loader2,
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { cn } from "@/lib/cn";
+import { Image } from "./Image";
 
-interface Props {
-  src: string | null;
-  poster: string | null;
-  title: string;
-  badge: string;
+/** Lama kontrol tetap tampil saat video berjalan */
+const HIDE_CONTROLS_MS = 2500;
+
+type Status = "loading" | "playing" | "paused" | "ended";
+
+type IosVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
+function formatTime(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+/** Logo di pojok kanan bawah. Hiasan di layar, tidak menyatu dengan file video. */
+export function Watermark({ className }: { className?: string }) {
+  return (
+    <Image
+      src="/images/Logo SG-WEB111.webp"
+      alt=""
+      width={103}
+      height={180}
+      className={cn(
+        "pointer-events-none absolute right-3 h-12 w-auto select-none opacity-80 drop-shadow-[0_2px_6px_rgb(0_0_0/0.8)]",
+        className,
+      )}
+    />
+  );
+}
+
+function ControlButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="grid size-11 shrink-0 place-items-center rounded-full text-white transition-transform active:scale-90"
+    >
+      {children}
+    </button>
+  );
 }
 
 /**
- * Pemutar video: lazy (elemen <video> baru dimuat setelah ditekan), tidak autoplay dengan suara,
- * kontrol putar/jeda, bisukan, dan layar penuh bila didukung. Tanpa `src`, tampil status "belum tersedia".
+ * Pemutar video dengan kontrol sendiri: putar/jeda, geser posisi, bisukan, dan layar
+ * penuh. Dipasang setelah pengguna menekan putar, jadi tidak ada suara tanpa diminta.
  */
-export function VideoPlayer({ src, poster, title, badge }: Props) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [activated, setActivated] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [failed, setFailed] = useState(false);
+export function VideoPlayer({
+  src,
+  title,
+  onError,
+}: {
+  src: string;
+  title: string;
+  onError?: () => void;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hideTimer = useRef<number | undefined>(undefined);
+  const [status, setStatus] = useState<Status>("loading");
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [awake, setAwake] = useState(true);
+
+  const controlsVisible = awake || status === "paused" || status === "ended";
+  const progress = duration ? (time / duration) * 100 : 0;
+
+  const wake = () => {
+    setAwake(true);
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(
+      () => setAwake(false),
+      HIDE_CONTROLS_MS,
+    );
+  };
+
+  useEffect(() => {
+    // Bila browser menolak putar otomatis, tampilkan tombol putar
+    videoRef.current?.play().catch(() => setStatus("paused"));
+    const onChange = () =>
+      setFullscreen(document.fullscreenElement === rootRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      window.clearTimeout(hideTimer.current);
+    };
+  }, []);
 
   const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) void v.play();
-    else v.pause();
+    const video = videoRef.current;
+    if (!video) return;
+    wake();
+    if (video.paused) video.play().catch(() => setStatus("paused"));
+    else video.pause();
   };
 
-  const fullscreen = () => {
-    const v = video.current as
-      (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
-    if (!v) return;
-    if (v.requestFullscreen) void v.requestFullscreen();
-    else v.webkitEnterFullscreen?.();
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    } else if (rootRef.current?.requestFullscreen) {
+      // Seluruh pemutar dibuat penuh agar watermark dan kontrol ikut tampil
+      void rootRef.current.requestFullscreen();
+    } else {
+      // iPhone hanya mendukung layar penuh bawaan video
+      (videoRef.current as IosVideo | null)?.webkitEnterFullscreen?.();
+    }
+    wake();
   };
 
-  const canFullscreen = typeof document !== "undefined" ? true : false; // browser tanpa dukungan akan diabaikan secara aman
+  const seek = (value: number) => {
+    if (videoRef.current) videoRef.current.currentTime = value;
+    setTime(value);
+    wake();
+  };
+
+  const toggleLabel =
+    status === "ended"
+      ? "Putar ulang"
+      : status === "playing"
+        ? "Jeda"
+        : "Putar";
+  const CenterIcon =
+    status === "ended" ? RotateCcw : status === "playing" ? Pause : Play;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-gold/30 bg-surface">
-      <div className="relative aspect-video bg-ink-deep">
-        {activated && src && !failed ? (
-          <video
-            ref={video}
-            src={src}
-            poster={poster ?? undefined}
-            muted={muted}
-            playsInline
-            autoPlay
-            preload="none"
-            aria-label={title}
-            className="size-full object-cover"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            onError={() => setFailed(true)}
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              setProgress(v.duration ? v.currentTime / v.duration : 0);
-            }}
-          />
-        ) : (
-          <>
-            <div className="absolute inset-0 grid place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgb(240_177_0/0.25),transparent_70%)]">
-              <PhoneMockup
-                variant="single"
-                label=""
-                className="w-[26%] opacity-80"
-              />
-            </div>
-            <div className="absolute inset-0 grid place-items-center">
-              <button
-                type="button"
-                disabled={!src || failed}
-                onClick={() => {
-                  setActivated(true);
-                  track("video_play", { video: title });
-                }}
-                aria-label={
-                  src && !failed
-                    ? `Putar video: ${title}`
-                    : "Video belum tersedia"
-                }
-                className="grid size-16 place-items-center rounded-full gold-gradient text-ink shadow-lg transition-transform active:scale-95 disabled:opacity-60"
-              >
-                <Play
-                  className="size-7 translate-x-0.5"
-                  fill="currentColor"
-                  aria-hidden
-                />
-              </button>
-            </div>
-            {(!src || failed) && (
-              <p className="absolute inset-x-0 bottom-2 text-center text-xs font-semibold text-muted">
-                {failed ? "Video tidak dapat dimuat" : "Video belum diunggah"}
-              </p>
+    <div
+      ref={rootRef}
+      data-player
+      onPointerMove={wake}
+      onFocus={wake}
+      onKeyDown={wake}
+      className="relative size-full overflow-hidden bg-black"
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        autoPlay
+        playsInline
+        muted={muted}
+        aria-label={title}
+        className="size-full object-contain"
+        // Sentuhan pertama saat kontrol tersembunyi hanya memunculkan kontrol
+        onClick={() => (controlsVisible ? toggle() : wake())}
+        onPlaying={() => {
+          setStatus("playing");
+          wake();
+        }}
+        onWaiting={() => setStatus("loading")}
+        onPause={() => setStatus("paused")}
+        onEnded={() => setStatus("ended")}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onError={onError}
+      />
+
+      {status === "loading" ? (
+        <span
+          role="status"
+          aria-label="Memuat video"
+          className="pointer-events-none absolute inset-0 grid place-items-center"
+        >
+          <Loader2 className="size-10 animate-spin text-gold" aria-hidden />
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={toggleLabel}
+          className={cn(
+            "absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold bg-black/55 text-gold backdrop-blur-sm transition-opacity duration-300",
+            !controlsVisible && "pointer-events-none opacity-0",
+          )}
+        >
+          <CenterIcon
+            className={cn(
+              "size-7",
+              status !== "ended" && "fill-current",
+              status === "paused" && "ml-0.5",
             )}
-          </>
+            aria-hidden
+          />
+        </button>
+      )}
+
+      {/* Watermark naik saat kontrol tampil agar tidak tertutup */}
+      <Watermark
+        className={cn(
+          "transition-[bottom] duration-300",
+          controlsVisible ? "bottom-24" : "bottom-3",
         )}
-        <Badge className="absolute left-3 top-3 bg-ink/70 backdrop-blur">
-          {badge}
-        </Badge>
-      </div>
+      />
 
       <div
-        className="h-1 bg-gold/20"
-        role="progressbar"
-        aria-label="Kemajuan video"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress * 100)}
+        className={cn(
+          "absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent px-2 pb-1 pt-8 transition-opacity duration-300",
+          !controlsVisible && "pointer-events-none opacity-0",
+        )}
       >
-        <div
-          className="h-full bg-gold"
-          style={{ width: `${progress * 100}%` }}
+        <input
+          type="range"
+          min={0}
+          max={duration || 0}
+          step={0.1}
+          value={Math.min(time, duration || 0)}
+          onChange={(e) => seek(Number(e.target.value))}
+          aria-label="Posisi video"
+          aria-valuetext={`${formatTime(time)} dari ${formatTime(duration)}`}
+          style={{
+            background: `linear-gradient(to right, #f0b100 ${progress}%, rgb(255 255 255 / 0.3) ${progress}%)`,
+          }}
+          className="mx-2 block h-1 w-[calc(100%-1rem)] cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-gold [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gold"
         />
-      </div>
-
-      {activated && src && !failed && (
-        <div className="flex items-center gap-2 px-3 py-2">
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? "Jeda" : "Putar"}
-            className="grid size-11 place-items-center rounded-full border border-gold/30"
-          >
-            {playing ? (
-              <Pause className="size-5" aria-hidden />
+        <div className="mt-1 flex items-center">
+          <ControlButton label={toggleLabel} onClick={toggle}>
+            {status === "playing" ? (
+              <Pause className="size-5 fill-current" aria-hidden />
             ) : (
-              <Play className="size-5" aria-hidden />
+              <Play className="size-5 fill-current" aria-hidden />
             )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMuted((m) => !m)}
-            aria-label={muted ? "Aktifkan suara" : "Bisukan"}
-            aria-pressed={!muted}
-            className="grid size-11 place-items-center rounded-full border border-gold/30"
+          </ControlButton>
+          <span className="min-w-0 flex-1 truncate text-xs tabular-nums text-white/90">
+            {formatTime(time)} / {formatTime(duration)}
+          </span>
+          <ControlButton
+            label={muted ? "Aktifkan suara" : "Bisukan"}
+            onClick={() => {
+              setMuted((m) => !m);
+              wake();
+            }}
           >
             {muted ? (
               <VolumeX className="size-5" aria-hidden />
             ) : (
               <Volume2 className="size-5" aria-hidden />
             )}
-          </button>
-          {canFullscreen && (
-            <button
-              type="button"
-              onClick={fullscreen}
-              aria-label="Layar penuh"
-              className="ml-auto grid size-11 place-items-center rounded-full border border-gold/30"
-            >
+          </ControlButton>
+          <ControlButton
+            label={fullscreen ? "Keluar layar penuh" : "Layar penuh"}
+            onClick={toggleFullscreen}
+          >
+            {fullscreen ? (
+              <Minimize className="size-5" aria-hidden />
+            ) : (
               <Maximize className="size-5" aria-hidden />
-            </button>
-          )}
+            )}
+          </ControlButton>
         </div>
-      )}
+      </div>
     </div>
   );
 }

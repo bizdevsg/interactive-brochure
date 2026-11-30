@@ -1,5 +1,4 @@
 import { createContext, useContext } from "react";
-import type { QuizState } from "../types/brochure";
 
 export interface BrochureContextValue {
   index: number;
@@ -12,8 +11,9 @@ export interface BrochureContextValue {
   /** true bila section Sampul di halaman pembuka sudah dimunculkan */
   coverRevealed: boolean;
   revealCover: () => void;
-  quiz: QuizState;
-  setQuiz: (q: QuizState) => void;
+  /** ID butir cek kesiapan yang sudah dicentang (bertahan saat pindah slide) */
+  checked: string[];
+  toggleChecked: (id: string) => void;
 }
 
 export const BrochureContext = createContext<BrochureContextValue | null>(null);

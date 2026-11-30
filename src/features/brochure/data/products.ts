@@ -106,8 +106,10 @@ export const simulationContent = {
     ProductId,
     string
   >,
-  /** Sementara memakai ikon koin; ganti bila ilustrasi per akun sudah ada */
-  productImage: "/images/icon-bab/2.webp",
+  productImages: {
+    mini: "/images/akun-mini.webp",
+    mikro: "/images/akun-mikro.webp",
+  } as Record<ProductId, string>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [
     { move: 10, label: "Naik +10" },

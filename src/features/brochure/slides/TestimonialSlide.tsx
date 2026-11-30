@@ -153,7 +153,7 @@ function CardFace({ entry }: { entry: Testimonial }) {
         {c.cardBadge}
       </span> */}
       <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
-        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white">
+        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white [@media(min-width:450px)_and_(min-height:850px)]:text-[0.95rem]">
           <span
             aria-hidden
             className="mr-1 inline-block align-[-0.25em] text-3xl font-bold leading-[0] text-gold"
@@ -166,10 +166,10 @@ function CardFace({ entry }: { entry: Testimonial }) {
           aria-hidden
           className="mx-auto mt-2 h-px w-2/4 bg-linear-to-r from-transparent via-[#ffd75e] to-transparent"
         />
-        <span className="mt-1.5 block text-center text-xs font-bold text-white">
+        <span className="mt-1.5 block text-center text-xs font-bold text-white [@media(min-width:450px)_and_(min-height:850px)]:text-base">
           {entry.name}
         </span>
-        <span className="block text-center text-[10px] text-white/80">
+        <span className="block text-center text-[10px] text-white/80 [@media(min-width:450px)_and_(min-height:850px)]:text-xs">
           {entry.role}
         </span>
       </span>
@@ -258,7 +258,8 @@ export function TestimonialSlide() {
         {c.description}
       </motion.p>
 
-      {/* Tiga kartu menempati sel grid yang sama; posisinya diatur oleh animasi */}
+      {/* Semua kartu menempati sel grid yang sama; posisinya diatur oleh animasi.
+          Hanya tiga yang terlihat, sisanya tersembunyi di belakang kartu depan. */}
       <motion.div
         {...enter({ y: 40, scale: 0.95 }, 0.5)}
         data-no-swipe
@@ -300,7 +301,7 @@ export function TestimonialSlide() {
                 fromSlot={before}
                 slot={slot}
                 className={cn(
-                  "relative aspect-[2/3] w-[min(43%,19.5dvh)] justify-self-center overflow-hidden rounded-[1.25rem] border bg-[#14100a] transition-[box-shadow,border-color] duration-700 will-change-transform [grid-area:1/1]",
+                  "relative aspect-2/3 w-[min(43%,19.5dvh)] [@media(min-width:450px)_and_(min-height:850px)]:w-[min(53%,25dvh)] justify-self-center overflow-hidden rounded-[1.25rem] border bg-[#14100a] transition-[box-shadow,border-color] duration-700 will-change-transform [grid-area:1/1]",
                   front
                     ? "border-gold shadow-[0_0_28px_8px_rgb(0_0_0/0.85),0_18px_40px_-18px_rgb(240_177_0/0.7)]"
                     : "border-gold/70 shadow-[0_0_18px_4px_rgb(0_0_0/0.7),0_18px_40px_-18px_rgb(240_177_0/0)]",

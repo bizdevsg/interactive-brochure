@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { TriangleAlert } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { enter } from "./enter";
 
 /**
@@ -13,6 +14,7 @@ export function ChapterIntro({
   highlight,
   description,
   stacked = false,
+  descriptionClassName,
 }: {
   label: string;
   lead: string;
@@ -20,6 +22,7 @@ export function ChapterIntro({
   description: string;
   /** true: bagian emas selalu di baris sendiri; false: mengalir mengikuti lebar */
   stacked?: boolean;
+  descriptionClassName?: string;
 }) {
   return (
     <>
@@ -53,7 +56,10 @@ export function ChapterIntro({
 
       <motion.p
         {...enter({ y: 20 }, 0.35)}
-        className="mt-4 text-base leading-relaxed text-muted"
+        className={cn(
+          "mt-4 text-base leading-relaxed text-muted",
+          descriptionClassName,
+        )}
       >
         {description}
       </motion.p>

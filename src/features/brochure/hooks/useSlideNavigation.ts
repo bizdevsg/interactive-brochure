@@ -7,8 +7,9 @@ interface NavState {
 }
 
 /**
- * Posisi slide dikelola client-side dan disinkronkan ke URL (?slide=N) lewat History API,
- * sehingga Back/Forward browser dan deep link berfungsi tanpa reload (PRD §7.3, §12.3).
+ * Posisi slide dikelola client-side dan disimpan di history.state, sehingga alamat tetap
+ * polos, sementara Back/Forward browser dan refresh berfungsi tanpa reload (PRD §7.3).
+ * Link lama ?slide=N masih dibuka di slide tersebut, lalu alamatnya dibersihkan.
  * Disimpan sebagai external store agar aman untuk SSR (server selalu render Cover).
  */
 const SERVER_STATE: NavState = { index: 0, dir: 1 };
@@ -26,18 +27,31 @@ function setIndex(next: number) {
   emit();
 }
 
-function readUrlIndex(): number {
-  const raw = new URLSearchParams(window.location.search).get("slide");
-  const n = Number(raw);
-  return raw !== null && Number.isInteger(n) && n >= 0 && n < total ? n : 0;
+function toIndex(value: unknown): number {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 0 && n < total ? n : 0;
+}
+
+function readHistoryIndex(): number {
+  return toIndex(window.history.state?.slide);
+}
+
+/** Pindahkan ?slide=N dari alamat ke history.state */
+function absorbSlideParam() {
+  const url = new URL(window.location.href);
+  const raw = url.searchParams.get("slide");
+  if (raw === null) return;
+  url.searchParams.delete("slide");
+  window.history.replaceState({ slide: toIndex(raw) }, "", url);
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onPop = () => setIndex(readUrlIndex());
+  const onPop = () => setIndex(readHistoryIndex());
   window.addEventListener("popstate", onPop);
-  // sinkron awal dari URL (deep link)
-  setIndex(readUrlIndex());
+  // sinkron awal: refresh atau link lama
+  absorbSlideParam();
+  setIndex(readHistoryIndex());
   return () => {
     listeners.delete(listener);
     window.removeEventListener("popstate", onPop);
@@ -55,10 +69,7 @@ export function useSlideNavigation() {
   const goTo = useCallback((target: number) => {
     const next = Math.min(Math.max(target, 0), total - 1);
     if (next === state.index) return;
-    const url = new URL(window.location.href);
-    if (next === 0) url.searchParams.delete("slide");
-    else url.searchParams.set("slide", String(next));
-    window.history.pushState(null, "", url);
+    window.history.pushState({ slide: next }, "");
     setIndex(next);
   }, []);
 

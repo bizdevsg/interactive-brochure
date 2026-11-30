@@ -1,50 +1,78 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Minus } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Image } from "@/components/ui/Image";
 import { cn } from "@/lib/cn";
-import { ChapterIntro, ChapterNote } from "../components/ChapterIntro";
+import { ChapterIntro } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
 import { costContent as c } from "../data/content";
 import { slideMeta } from "../data/slides";
 
-/** Tumpukan koin: posisi koin teratas (x, y) dan jumlah koinnya. */
-const stacks = [
-  { x: 43, y: 12, count: 5 },
-  { x: 21, y: 28, count: 3 },
-];
+/** Daftar pertanyaan umum; jawabannya dibuka lewat popup bawah. */
+function FaqList() {
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [lastId, setLastId] = useState(c.faqs[0].id);
+  // lastId menjaga isi popup tetap ada selama animasi tutup
+  const faq = c.faqs.find((item) => item.id === lastId) ?? c.faqs[0];
+  const ref = useRef<HTMLElement>(null);
+  const shown = useReplayOnView(ref);
 
-function CoinStacks() {
   return (
-    <svg aria-hidden viewBox="0 0 64 56" className="w-[68%]">
-      {stacks.map(({ x, y, count }) =>
-        // Digambar dari bawah ke atas agar koin atas menutupi koin di bawahnya
-        Array.from({ length: count }, (_, i) => {
-          const top = y + (count - 1 - i) * 6;
-          return (
-            <g key={`${x}-${i}`} stroke="#5c3b00" strokeWidth={0.8}>
-              <path
-                d={`M${x - 15} ${top}v5a15 6 0 0 0 30 0v-5`}
-                fill="#b98200"
-              />
-              <ellipse cx={x} cy={top} rx={15} ry={6} fill="#f6c42f" />
-              <ellipse
-                cx={x}
-                cy={top}
-                rx={9}
-                ry={3.2}
-                fill="#ffdc6b"
-                stroke="#a87200"
-              />
-            </g>
-          );
-        }),
-      )}
-    </svg>
+    <motion.section
+      ref={ref}
+      initial="hidden"
+      animate={shown ? "shown" : "hidden"}
+      aria-labelledby="cost-faq-title"
+      className="mt-8"
+    >
+      <motion.div {...enter({ y: 30 }, 0.1)}>
+        {/* Label menumpang di garis atas kotak */}
+        <h2
+          id="cost-faq-title"
+          className="relative z-10 ml-3 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-[#1f1905] py-1 pl-2.5 pr-3 text-xs font-bold text-gold"
+        >
+          <Image src="/images/slide-6/faq.webp" alt="" className="h-5 w-auto" />
+          {c.faqTitle}
+        </h2>
+
+        <ul className="-mt-2.5 rounded-2xl border border-gold/30 bg-[#17130a] px-1.5 pb-2 pt-4">
+          {c.faqs.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setLastId(item.id);
+                  setActiveId(item.id);
+                }}
+                // 28px: serapat desain, masih di atas batas minimum target sentuh WCAG 2.2 AA (24px)
+                className="flex min-h-7 w-full items-center gap-3 rounded-lg px-2 py-1 text-left text-xs leading-snug text-white active:bg-gold/10"
+              >
+                <span className="min-w-0 flex-1">{item.question}</span>
+                <ChevronRight
+                  aria-hidden
+                  className="size-4 shrink-0 text-gold"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+
+      <BottomSheet
+        open={activeId !== null}
+        onClose={() => setActiveId(null)}
+        title={faq.question}
+      >
+        <p className="text-[15px] leading-relaxed text-muted">{faq.answer}</p>
+      </BottomSheet>
+    </motion.section>
   );
 }
 
 export function CostSlide() {
-  const [openId, setOpenId] = useState<string | null>(c.items[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
@@ -56,13 +84,31 @@ export function CostSlide() {
       animate={shown ? "shown" : "hidden"}
       className="relative pb-4 pt-4"
     >
-      <ChapterIntro
-        stacked
-        label={slideMeta("cost").category}
-        lead={c.titleLead}
-        highlight={c.titleHighlight}
-        description={c.description}
-      />
+      <div className="relative">
+        <ChapterIntro
+          stacked
+          label={slideMeta("cost").category}
+          lead={c.titleLead}
+          highlight={c.titleHighlight}
+          description={c.description}
+          // Ruang kanan disisakan untuk gambar kalkulator
+          descriptionClassName="pr-20"
+        />
+        {/* Menumpang di tepi atas kartu pertama; tidak menghalangi ketukan */}
+        <motion.div
+          {...enter({ x: 60, scale: 0.8 }, 0.4)}
+          className="pointer-events-none absolute -bottom-9 -right-1 z-10 w-36"
+        >
+          <Image
+            src="/images/slide-6/calculator.webp"
+            alt=""
+            width={512}
+            height={343}
+            className="h-auto w-full"
+            priority
+          />
+        </motion.div>
+      </div>
 
       <ul className="mt-6 space-y-4">
         {c.items.map((item, i) => {
@@ -73,7 +119,7 @@ export function CostSlide() {
               key={item.id}
               {...enter({ y: 30 }, 0.5 + i * 0.12)}
               className={cn(
-                "overflow-hidden rounded-[1.4rem] border bg-linear-to-b from-[#1a160c] to-[#0a0906] transition-[border-color,box-shadow]",
+                "overflow-hidden rounded-[1.25rem] border bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)] transition-[border-color,box-shadow]",
                 open
                   ? "border-gold shadow-[0_0_14px_rgb(240_177_0/0.35)]"
                   : "border-gold/40",
@@ -85,34 +131,29 @@ export function CostSlide() {
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setOpenId(open ? null : item.id)}
-                  className="flex w-full items-center gap-3.5 p-4 text-left"
+                  className="flex w-full items-center gap-3 px-3.5 py-3 text-left"
                 >
-                  <span className="grid size-13 shrink-0 place-items-center rounded-full border border-gold">
-                    <CoinStacks />
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold">
+                    <Image src={item.icon} alt="" className="size-9" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-bold leading-tight text-white">
+                    <span className="block text-[13px] font-bold leading-tight text-white">
                       {item.title}
                     </span>
-                    {item.tagline && (
-                      <span className="mt-1 block text-[15px] font-bold leading-tight text-gold">
-                        {item.tagline}
-                      </span>
+                    <span className="mt-0.5 block text-[13px] leading-tight text-gold">
+                      {item.tagline}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    aria-hidden
+                    className={cn(
+                      "mr-1 size-5 shrink-0 text-gold transition-transform duration-300 motion-reduce:transition-none",
+                      open && "rotate-180",
                     )}
-                  </span>
-                  {/* Dua garis: garis tegak berputar menjadi datar, sehingga + berubah jadi − */}
-                  <span aria-hidden className="relative size-5 shrink-0 text-gold">
-                    <Minus className="absolute inset-0 size-5" />
-                    <Minus
-                      className={cn(
-                        "absolute inset-0 size-5 transition-transform duration-300 motion-reduce:transition-none",
-                        open ? "rotate-0" : "rotate-90",
-                      )}
-                    />
-                  </span>
+                  />
                 </button>
               </h2>
-              {/* pl-[5.125rem]: sejajar dengan judul (padding + lingkaran ikon + jarak) */}
+              {/* pl-18.5: sejajar dengan judul (padding + lingkaran ikon + jarak) */}
               {/* Panel selalu ada di DOM agar tingginya bisa dianimasikan; inert saat tertutup */}
               <motion.div
                 id={panelId}
@@ -125,7 +166,7 @@ export function CostSlide() {
                 }}
                 className="overflow-hidden"
               >
-                <p className="pb-4 pl-20.5 pr-4 text-[13px] leading-snug text-muted">
+                <p className="whitespace-pre-line pb-4 pl-18.5 pr-4 text-[13px] leading-snug text-muted">
                   {item.body}
                 </p>
               </motion.div>
@@ -134,7 +175,7 @@ export function CostSlide() {
         })}
       </ul>
 
-      <ChapterNote delay={1.05}>{c.note}</ChapterNote>
+      <FaqList />
     </motion.div>
   );
 }

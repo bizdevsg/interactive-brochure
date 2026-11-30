@@ -1,146 +1,159 @@
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import { quizContent as c } from "../data/content";
-import { quizQuestions } from "../data/quiz";
-import { SLIDES, slideMeta } from "../data/slides";
+import { useRef, useState } from "react";
+import { motion } from "motion/react";
+import { Check, ChevronRight } from "lucide-react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { GoldButton } from "@/components/ui/GoldButton";
+import { Image } from "@/components/ui/Image";
+import { demoAccountUrl } from "@/config/site";
+import { track } from "@/lib/analytics";
 import { useBrochure } from "../components/BrochureContext";
+import { ChapterIntro } from "../components/ChapterIntro";
+import { enter, useReplayOnView } from "../components/enter";
+import { quizContent as c } from "../data/content";
+import { slideMeta } from "../data/slides";
+
+const cardStyle =
+  "rounded-[1.25rem] border border-gold/50 bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)]";
 
 export function QuizSlide() {
-  const { quiz, setQuiz } = useBrochure();
-  const finished = quiz.current >= quizQuestions.length;
-  const question = quizQuestions[quiz.current];
-  const answer = question ? quiz.answers[question.id] : undefined;
-  const correct = quizQuestions.filter(
-    (item) => quiz.answers[item.id] === item.correctId,
-  ).length;
+  const { checked, toggleChecked } = useBrochure();
+  const [demoOpen, setDemoOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shown = useReplayOnView(rootRef);
+
+  const total = c.items.length;
+  const done = c.items.filter((item) => checked.includes(item.id)).length;
+
+  const demoLabel = (
+    <>
+      <Image src="/images/slide-8/icon-button.webp" alt="" className="size-6" />
+      {c.demoCta}
+      <ChevronRight aria-hidden className="size-4" />
+    </>
+  );
 
   return (
-    <div className="relative pb-4 pt-6">
-      <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-gold">
-        <span aria-hidden className="h-px w-3 bg-gold" />
-        {slideMeta("quiz").category}
+    <motion.div
+      ref={rootRef}
+      initial="hidden"
+      animate={shown ? "shown" : "hidden"}
+      className="relative pb-4 pt-4"
+    >
+      <div className="relative">
+        <ChapterIntro
+          label={slideMeta("quiz").category}
+          lead={c.titleLead}
+          highlight={c.titleHighlight}
+          description={c.description}
+          // Ruang kanan disisakan untuk gambar clipboard
+          descriptionClassName="pr-32"
+        />
+        <motion.div
+          {...enter({ x: 60, scale: 0.8 }, 0.4)}
+          className="pointer-events-none absolute -bottom-7.5 -right-3.5 z-10 w-36"
+        >
+          <Image
+            src="/images/slide-8/clipboard.webp"
+            alt=""
+            width={512}
+            height={481}
+            className="h-auto w-full"
+            priority
+          />
+        </motion.div>
       </div>
-      <h1 className="relative mt-4 text-[clamp(1.9rem,8vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight">
-        {c.titleLead} <span className="text-gold">{c.titleHighlight}</span>
-      </h1>
-      <p className="mt-5 text-base leading-relaxed text-muted">
-        {c.description}
-      </p>
 
-      <div className="mt-6 rounded-[1.25rem] border border-gold/30 bg-gradient-to-b from-[#1b1811] to-[#0b0a08] p-5">
-        <div className="flex items-center justify-between gap-3 text-xs font-bold tracking-[0.15em] text-gold">
-          <span>{c.progressLabel}</span>
-          <span>
-            {Math.min(quiz.current + 1, quizQuestions.length)} /{" "}
-            {quizQuestions.length}
+      <motion.div
+        {...enter({ y: 30 }, 0.5)}
+        className={`${cardStyle} mt-6 px-3.5 pb-3 pt-3`}
+      >
+        <div className="flex items-center justify-between gap-3 text-[13px] font-bold">
+          <span id="readiness-label" className="text-white">
+            {c.progressLabel}
+          </span>
+          <span className="text-gold" aria-live="polite">
+            {done} / {total}
           </span>
         </div>
         <div
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
-          aria-hidden="true"
+          role="progressbar"
+          aria-labelledby="readiness-label"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={done}
+          className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/20"
         >
           <div
-            className="h-full rounded-full bg-gold transition-[width]"
-            style={{
-              width: `${(finished ? 1 : (quiz.current + 1) / quizQuestions.length) * 100}%`,
-            }}
+            className="h-full rounded-full bg-linear-to-r from-[#ffe000] to-[#ff9d00] transition-[width] duration-500 motion-reduce:transition-none"
+            style={{ width: `${(done / total) * 100}%` }}
           />
         </div>
+      </motion.div>
 
-        {finished ? (
-          <div className="py-6 text-center" aria-live="polite">
-            <h2 className="text-xl font-bold text-white">{c.resultTitle}</h2>
-            <p className="mt-3 text-3xl font-extrabold text-[#f8d56b]">
-              {correct} / {quizQuestions.length}
-            </p>
-            <p className="mt-1 text-sm text-muted">{c.resultLabel}</p>
-            <button
-              type="button"
-              onClick={() => setQuiz({ answers: {}, current: 0 })}
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/40 px-4 text-sm font-bold text-[#f8d56b]"
+      <ul className="mt-5 space-y-4">
+        {c.items.map((item, i) => (
+          <motion.li key={item.id} {...enter({ y: 30 }, 0.62 + i * 0.12)}>
+            <label
+              className={`${cardStyle} flex cursor-pointer items-center gap-4 py-3 pl-6.5 pr-3 transition-transform active:scale-[0.98]`}
             >
-              <RotateCcw className="size-4" aria-hidden />
-              {c.retry}
-            </button>
-          </div>
-        ) : (
-          <div className="mt-6">
-            <p className="text-xs font-bold tracking-[0.12em] text-muted">
-              {c.questionLabel} {quiz.current + 1} / {quizQuestions.length}
-            </p>
-            <fieldset className="mt-3">
-              <legend className="text-lg font-bold leading-snug text-white">
-                {question.question}
-              </legend>
-              <div className="mt-4 space-y-2">
-                {question.options.map((option) => (
-                  <label
-                    key={option.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-relaxed ${answer === option.id ? "border-gold/70 bg-gold/10 text-white" : "border-gold/20 bg-black/40 text-muted"}`}
-                  >
-                    <input
-                      type="radio"
-                      name={question.id}
-                      value={option.id}
-                      checked={answer === option.id}
-                      onChange={() =>
-                        setQuiz({
-                          ...quiz,
-                          answers: {
-                            ...quiz.answers,
-                            [question.id]: option.id,
-                          },
-                        })
-                      }
-                      className="mt-1 accent-[#f0b100]"
-                    />
-                    <span>{option.label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            {answer && (
-              <div
-                className="mt-4 rounded-xl border border-gold/30 bg-gold/5 p-3 text-sm leading-relaxed"
-                aria-live="polite"
+              <input
+                type="checkbox"
+                checked={checked.includes(item.id)}
+                onChange={() => {
+                  track("quiz_answer", { item: item.id });
+                  toggleChecked(item.id);
+                }}
+                className="peer sr-only"
+              />
+              {/* Kotak centang buatan; input aslinya tetap bisa dipakai lewat keyboard */}
+              <span
+                aria-hidden
+                className="grid size-4.5 shrink-0 place-items-center rounded border border-gold/60 peer-checked:border-gold peer-checked:bg-gold peer-checked:[&>svg]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold"
               >
-                <p className="font-bold text-[#f8d56b]">
-                  {answer === question.correctId ? c.correct : c.incorrect}
-                </p>
-                <p className="mt-1 text-muted">{question.explanation}</p>
-              </div>
-            )}
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                disabled={quiz.current === 0}
-                onClick={() => setQuiz({ ...quiz, current: quiz.current - 1 })}
-                className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-[#f8d56b] disabled:opacity-40"
-              >
-                <ArrowLeft className="size-4" aria-hidden />
-                {c.previous}
-              </button>
-              <button
-                type="button"
-                disabled={!answer}
-                onClick={() => setQuiz({ ...quiz, current: quiz.current + 1 })}
-                className="inline-flex min-h-11 items-center gap-1 text-right text-sm font-bold text-[#f8d56b] disabled:opacity-40"
-              >
-                {quiz.current === quizQuestions.length - 1
-                  ? c.showResult
-                  : c.next}
-                <ArrowRight className="size-4 shrink-0" aria-hidden />
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
+                <Check
+                  strokeWidth={4}
+                  className="size-3.5 text-ink opacity-0 transition-opacity"
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-bold leading-tight text-white">
+                  {item.title}
+                </span>
+                <span className="mt-1 block text-xs leading-tight text-muted">
+                  {item.body}
+                </span>
+              </span>
+            </label>
+          </motion.li>
+        ))}
+      </ul>
 
-      <div className="mt-5 flex gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-xs leading-relaxed text-muted">
-        <span aria-hidden className="font-bold text-gold">
-          i
-        </span>
-        <p>{c.disclaimer}</p>
-      </div>
-    </div>
+      {/* Tautan demo belum diverifikasi: tampilkan penjelasan, bukan tautan karangan */}
+      <motion.div {...enter({ y: 30 }, 1)} className="mt-5">
+        {demoAccountUrl ? (
+          <GoldButton href={demoAccountUrl} className="min-h-11! w-full text-sm!">
+            {demoLabel}
+          </GoldButton>
+        ) : (
+          <GoldButton
+            className="min-h-11! w-full text-sm!"
+            aria-haspopup="dialog"
+            onClick={() => setDemoOpen(true)}
+          >
+            {demoLabel}
+          </GoldButton>
+        )}
+      </motion.div>
+
+      <BottomSheet
+        open={demoOpen}
+        onClose={() => setDemoOpen(false)}
+        title={c.demoUnavailableTitle}
+      >
+        <p className="text-[15px] leading-relaxed text-muted">
+          {c.demoUnavailable}
+        </p>
+      </BottomSheet>
+    </motion.div>
   );
 }

@@ -102,11 +102,11 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
     >
       {/* Video background layar penuh; paling belakang karena ditulis paling awal.
           Poster tampil saat video dimuat atau bila browser tidak mendukung WebM.
-          ("M_00 · Intro.gif" ditulis ter-encode karena berisi spasi dan "·") */}
+          ("M_00 · Intro.webp" ditulis ter-encode karena berisi spasi dan "·") */}
       <video
         ref={videoRef}
         src="/images/bg-intro.webm"
-        poster="/images/M_00%20%C2%B7%20Intro.gif"
+        poster="/images/M_00%20%C2%B7%20Intro.webp"
         muted
         loop
         playsInline
@@ -175,14 +175,28 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               className="pointer-events-none absolute left-1/2 top-1/2 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2"
             />
             {/* Setelah sampai, ponsel melayang pelan (mati saat reduced motion) */}
-            <Image
-              src="/images/hp-intro.webp"
-              alt="Tampilan aplikasi Solid pada dua ponsel"
-              width={250}
-              height={316}
-              priority
-              className="float-slow pointer-events-none absolute left-1/2 top-1/2 h-auto w-[min(70cqw,73cqh)] max-w-none -translate-x-1/2 -translate-y-1/2"
-            />
+            {/* Dua ponsel melayang berlawanan arah: delay -2,5s = setengah putaran
+                float-slow, sehingga saat satu naik yang lain turun */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-250/316 w-[min(70cqw,73cqh)] -translate-x-1/2 -translate-y-1/2">
+              <Image
+                src="/images/hp-intro-berita.webp"
+                alt=""
+                width={544}
+                height={1076}
+                priority
+                className="float-slow absolute left-0 top-0 h-auto w-[58%]"
+              />
+              {/* Ditulis belakangan agar tampil di depan */}
+              <Image
+                src="/images/hp-intro-beranda.webp"
+                alt="Tampilan aplikasi Solid pada dua ponsel"
+                width={560}
+                height={1080}
+                priority
+                style={{ animationDelay: "-2.5s" }}
+                className="float-slow absolute bottom-0 right-0 h-auto w-[58%]"
+              />
+            </div>
           </motion.div>
         </div>
 

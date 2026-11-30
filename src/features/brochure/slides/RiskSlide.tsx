@@ -1,60 +1,94 @@
+import { useRef } from "react";
+import { motion } from "motion/react";
+import { CircleAlert } from "lucide-react";
+import { Image } from "@/components/ui/Image";
+import { ChapterIntro } from "../components/ChapterIntro";
+import { enter, useReplayOnView } from "../components/enter";
 import { riskContent as c } from "../data/content";
-import { SLIDES, slideMeta } from "../data/slides";
+import { slideMeta } from "../data/slides";
 
 export function RiskSlide() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shown = useReplayOnView(rootRef);
+
   return (
-    <div className="relative pb-4 pt-6">
-      <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-danger">
-        <span aria-hidden className="h-px w-3 bg-danger" />
-        {slideMeta("risk").category}
-      </div>
-      <h1 className="relative mt-4 text-[clamp(1.9rem,8vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight">
-        {c.titleLead} <span className="text-gold">{c.titleHighlight}</span>{" "}
-        {c.titleTail}
-      </h1>
-      <p className="mt-5 text-base leading-relaxed text-muted">
-        {c.description}
-      </p>
-
-      <section
-        aria-labelledby="risk-statement-title"
-        className="mt-6 rounded-[1.25rem] border border-red-500/60 bg-gradient-to-b from-[#260d0d] to-[#120909] p-5"
-      >
-        <h2
-          id="risk-statement-title"
-          className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-red-400"
+    <motion.div
+      ref={rootRef}
+      initial="hidden"
+      animate={shown ? "shown" : "hidden"}
+      className="relative pb-4 pt-4"
+    >
+      <div className="relative">
+        <ChapterIntro
+          stacked
+          label={slideMeta("risk").category}
+          lead={c.titleLead}
+          highlight={c.titleHighlight}
+          description={c.description}
+          // Ruang kanan disisakan untuk gambar timbangan
+          descriptionClassName="pr-34"
+        />
+        <motion.div
+          {...enter({ x: 60, scale: 0.8 }, 0.4)}
+          className="pointer-events-none absolute -bottom-9 -right-4 z-10 w-[min(10rem,42vw)]"
         >
-          <span aria-hidden className="size-2 rounded-full bg-red-500" />
-          {c.statementLabel}
-        </h2>
-        <p className="mt-4 text-sm leading-relaxed text-white">{c.statement}</p>
-      </section>
-
-      <div className="mt-5 space-y-4">
-        {c.items.map((item, index) => (
-          <article
-            key={item.id}
-            className="rounded-[1.25rem] border border-gold/20 bg-gradient-to-b from-[#1b1811] to-[#0b0a08] p-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-[0.18em] text-gold">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="rounded-full border border-gold/50 bg-gold/10 px-2 py-1 text-[9px] font-bold tracking-[0.16em] text-[#f8d56b]">
-                {c.verifyBadge}
-              </span>
-            </div>
-            <h2 className="mt-3 text-lg font-bold text-white">{item.title}</h2>
-            <p className="mt-3 text-sm font-bold leading-relaxed text-[#f8d56b]">
-              {item.tagline}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {item.body}
-            </p>
-          </article>
-        ))}
+          <Image
+            src="/images/slide-7/timbangan.webp"
+            alt=""
+            width={512}
+            height={481}
+            className="h-auto w-full"
+            priority
+          />
+        </motion.div>
       </div>
+
+      {/* Pernyataan risiko: tampil utuh, tanpa perlu diketuk */}
+      <motion.section
+        {...enter({ y: 30 }, 0.5)}
+        aria-labelledby="risk-statement-title"
+        className="mt-6 flex items-center gap-3 rounded-2xl border border-red-600 bg-[radial-gradient(ellipse_at_top_left,#6e1509,#210603_55%)] py-4 pl-3.5 pr-4"
+      >
+        <CircleAlert aria-hidden className="size-6 shrink-0 text-red-500" />
+        <div className="min-w-0 flex-1">
+          <h2
+            id="risk-statement-title"
+            className="text-[13px] font-bold leading-tight text-white"
+          >
+            {c.statementTitle}
+          </h2>
+          <p className="mt-1 text-xs leading-normal text-muted">
+            {c.statement}
+          </p>
+        </div>
+      </motion.section>
+
+      <ul className="mt-5 space-y-4">
+        {c.items.map((item, i) => (
+          <motion.li
+            key={item.id}
+            {...enter({ y: 30 }, 0.65 + i * 0.12)}
+            className="flex items-start gap-2.5 rounded-[1.25rem] border border-gold/50 bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)] py-3.5 pl-3.5 pr-4"
+          >
+            <span className="grid w-13 shrink-0 place-items-center pt-1">
+              <Image src={item.icon} alt="" className="size-10" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[13px] font-bold leading-tight text-white">
+                {item.title}
+              </h2>
+              <p className="mt-1 text-[13px] leading-tight text-gold">
+                {item.tagline}
+              </p>
+              <p className="mt-1 text-xs leading-snug text-muted">
+                {item.body}
+              </p>
+            </div>
+          </motion.li>
+        ))}
+      </ul>
+
       <p className="mt-5 text-xs leading-relaxed text-muted">{c.docMissing}</p>
-    </div>
+    </motion.div>
   );
 }

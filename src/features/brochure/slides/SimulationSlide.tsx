@@ -224,30 +224,36 @@ export function SimulationSlide() {
                   setLots(item.spec.lots);
                 }}
                 className={cn(
-                  "relative flex min-h-12 min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black py-1.5 pl-1.5 pr-5 text-left transition-[border-color,box-shadow,transform] active:scale-95",
+                  "relative flex min-h-12 min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black p-3 text-left transition-[border-color,box-shadow,transform] active:scale-95",
                   active
                     ? "border-gold shadow-[0_0_14px_rgb(240_177_0/0.4)]"
                     : "border-gold/20",
                 )}
               >
-                <Image
-                  src={c.productImage}
-                  alt=""
-                  className="size-9 shrink-0 object-contain"
-                />
-                <span className="min-w-0 leading-tight">
-                  <span className="block text-sm font-bold text-white">
-                    {c.productNames[item.id]}
-                  </span>
-                  <span className="mt-0.5 block text-[0.7rem] text-white/90">
-                    {item.unitRange}
-                  </span>
-                </span>
-                {active && (
-                  <span className="absolute right-1.5 top-1/2 grid size-4 -translate-y-1/2 place-items-center rounded-full bg-gold text-black">
-                    <Check aria-hidden className="size-3" strokeWidth={4} />
-                  </span>
-                )}
+                <div className="flex items-center justify-between w-full">
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src={c.productImages[item.id]}
+                      alt=""
+                      className="size-9 shrink-0 object-contain"
+                    />
+
+                    <span className="min-w-0 leading-tight">
+                      <span className="block text-sm font-bold text-white">
+                        {c.productNames[item.id]}
+                      </span>
+                      <span className="block text-[0.7rem] text-white/90">
+                        {item.unitRange}
+                      </span>
+                    </span>
+                  </div>
+
+                  {active && (
+                    <span className="grid size-4 place-items-center rounded-full bg-gold text-black">
+                      <Check aria-hidden className="size-3" strokeWidth={4} />
+                    </span>
+                  )}
+                </div>
               </button>
             );
           })}

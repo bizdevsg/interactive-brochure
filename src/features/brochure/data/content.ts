@@ -107,47 +107,31 @@ export const videoContent = {
   description:
     "Lihat video pengenalan untuk memahami layanan dan fitur SG Solid.",
   carouselLabel: "Video",
-  posterCaption: "PT SOLID GOLD BERJANGKA",
-  unavailable: "Video belum tersedia",
   failed: "Video tidak dapat dimuat",
   previous: "Video sebelumnya",
   next: "Video berikutnya",
-  details: "Baca detail lengkap",
-  detailMissing: "Teks lengkap belum tersedia.",
-  verifyBadge: "PERLU VERIFIKASI",
   play: "Putar video",
-  /**
-   * src: path video yang sudah disetujui, mis. "/videos/profil.mp4". null = belum diunggah.
-   * poster: gambar thumbnail. detail: teks lengkap untuk "Baca detail lengkap".
-   */
+  /** src: path di public/videos; spasi pada nama file ditulis %20. Video vertikal 9:16. */
   items: [
     {
-      id: "company-profile",
-      title: "Company Profile",
+      id: "tutorial-1",
+      title: "Mulai Registrasi Akun SG Solid",
       summary:
-        "PT Solid Gold Berjangka (SGB) adalah perusahaan pialang berjangka terkemuka yang berdiri sejak tahun 2002 dan beroperasi …",
-      detail: null as string | null,
-      src: null as string | null,
-      poster: null as string | null,
-      verified: false,
+        "Ikuti langkah-langkah pendaftaran akun SG Solid dengan mudah.",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.mp4",
+    },
+    // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
+    {
+      id: "tutorial-2",
+      title: "Tutorial SG Solid: Episode 2",
+      summary: "Video tutorial SG Solid, episode 2.",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.mp4",
     },
     {
-      id: "video-2",
-      title: "Video 2",
-      summary: "Materi video belum tersedia.",
-      detail: null as string | null,
-      src: null as string | null,
-      poster: null as string | null,
-      verified: false,
-    },
-    {
-      id: "video-3",
-      title: "Video 3",
-      summary: "Materi video belum tersedia.",
-      detail: null as string | null,
-      src: null as string | null,
-      poster: null as string | null,
-      verified: false,
+      id: "tutorial-3",
+      title: "Tutorial SG Solid: Episode 3",
+      summary: "Video tutorial SG Solid, episode 3.",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.mp4",
     },
   ],
 };
@@ -180,14 +164,32 @@ export const testimonialContent = {
       id: "dimas",
       name: "Dimas",
       role: "Pemilik UMKM",
-      quote: "Dengan Akun Mini bisa atur modal lebih rapi sesuai budget saya.",
+      quote:
+        "Dengan Akun Mini, aku bisa atur modal lebih rapi sesuai budget usaha.",
       photo: "/images/people/testi-3.webp" as string | null,
+    },
+    {
+      id: "kevin",
+      name: "Kevin",
+      role: "Barista",
+      quote:
+        "Dulu lihat grafik cuma angka naik turun. Sekarang mulai ngerti apa yang perlu diperhatikan.",
+      photo: "/images/people/testi-4.webp" as string | null,
+    },
+    {
+      id: "maya",
+      name: "Maya",
+      role: "Desainer Grafis",
+      quote:
+        "Suka karena informasinya ringkas. Jadi lebih gampang memahami fitur dan informasi market.",
+      photo: "/images/people/testi-5.webp" as string | null,
     },
     {
       id: "rizky",
       name: "Rizky",
-      role: "Staf Admin",
-      quote: "Bisa mulai dengan modal terjangkau, jadi aman sambil belajar.",
+      role: "Staf Administrasi",
+      quote:
+        "Bisa mulai trading dengan modal terjangkau, jadi tetap aman sambil belajar.",
       photo: "/images/people/testi-1.webp" as string | null,
     },
   ],
@@ -204,116 +206,160 @@ export const costContent = {
   titleLead: "Pahami Biaya",
   titleHighlight: "Sebelum Transaksi",
   description:
-    "Kenali komponen biaya yang dapat memengaruhi hasil akhir transaksi.",
+    "Pahami biaya dan ketentuan sebelum membuka posisi agar transaksi lebih terencana.",
   items: [
     {
       id: "spread",
+      icon: "/images/slide-6/Frame%201984078674.webp",
       title: "Spread",
       tagline: "Selisih harga beli dan jual",
-      body: "Jika input simulator adalah harga eksekusi bid/ask, spread sudah tercermin pada harga. Jangan kurangi spread lagi. Spread dapat berubah, bukan biaya tetap.",
+      body: "Spread merupakan selisih antara harga Bid dan Ask. Besarannya bisa berubah mengikuti kondisi pasar dan jenis akun.\n\nJika harga eksekusi sudah menggunakan Bid/Ask, spread sudah tercermin di dalamnya. Jadi, jangan menghitungnya dua kali.",
     },
     {
       id: "komisi",
+      icon: "/images/slide-6/Frame%201984078675.webp",
       title: "Komisi Transaksi",
-      tagline: null,
-      body: "Biaya layanan transaksi sesuai ketentuan yang berlaku.",
+      tagline: "Biaya layanan transaksi.",
+      body: "Komisi merupakan biaya yang dikenakan atas transaksi sesuai ketentuan yang berlaku. Cara perhitungannya dapat mengikuti jumlah sisi transaksi atau satu rangkaian buka-tutup posisi.",
     },
     {
       id: "pajak",
+      icon: "/images/slide-6/Frame%201984078676.webp",
       title: "Pajak",
-      tagline: null,
-      body: "Pajak dihitung dari basis biaya sesuai ketentuan yang berlaku. Tarif efektif belum dikonfirmasi pada brosur ini.",
+      tagline: "Mengikuti ketentuan perpajakan.",
+      body: "Pajak dikenakan sesuai ketentuan perpajakan yang berlaku. Besaran dan dasar perhitungannya mengikuti aturan yang berlaku untuk transaksi terkait.",
     },
     {
       id: "rollover",
-      title: "Rollover",
-      tagline: null,
-      body: "Ketentuan, nominal, dan waktu cutoff rollover belum diverifikasi. Periksa informasi terkini melalui kanal resmi.",
+      icon: "/images/slide-6/Frame%201984078677.webp",
+      title: "Biaya Rollover",
+      tagline: "Biaya atau penyesuaian posisi menginap.",
+      body: "Jika posisi masih terbuka melewati waktu tertentu, dapat timbul biaya atau penyesuaian rollover. Perhitungannya mengikuti jadwal dan ketentuan yang berlaku, termasuk hari libur dan akhir pekan.",
+    },
+    {
+      id: "margin",
+      icon: "/images/slide-6/Frame%201984078678.webp",
+      title: "Margin",
+      tagline: "Dana jaminan untuk membuka posisi.",
+      body: "Margin adalah dana jaminan yang diperlukan untuk membuka dan mempertahankan posisi. Margin bukan biaya transaksi dan bukan batas maksimal kerugian.",
+    },
+  ],
+  faqTitle: "PERTANYAAN UMUM",
+  // DRAF: jawaban perlu persetujuan materi/compliance sebelum rilis
+  faqs: [
+    {
+      id: "beda",
+      question: "Apa perbedaan Solid Mini dan aplikasi SG Solid?",
+      answer:
+        "SG Solid adalah aplikasinya, sedangkan Solid Mini merujuk pada pilihan akun yang diperkenalkan brosur ini. Periksa rincian terbaru melalui kanal resmi.",
+    },
+    {
+      id: "dana-awal",
+      question: "Berapa dana awal untuk membuka akun?",
+      answer:
+        "Nominal dana awal belum dikonfirmasi pada brosur ini. Cek ketentuan terbaru melalui kanal resmi.",
+    },
+    {
+      id: "jaminan",
+      question: "Apakah keuntungan dijamin?",
+      answer:
+        "Tidak. Tidak ada jaminan keuntungan. Perdagangan berjangka memiliki risiko tinggi dan dapat menimbulkan kerugian.",
+    },
+    {
+      id: "demo-live",
+      question: "Apakah akun demo sama dengan akun live?",
+      answer:
+        "Jangan menganggap keduanya sama. Hasil demo dan simulasi bukan rekam jejak atau prediksi hasil riil. Rincian perbedaannya perlu dicek melalui kanal resmi.",
+    },
+    {
+      id: "daftar",
+      question: "Apakah saya bisa mendaftar melalui brosur ini?",
+      answer:
+        "Brosur ini adalah media edukasi, bukan tempat bertransaksi atau mengelola dana. Untuk informasi pendaftaran, gunakan kanal resmi.",
     },
   ],
   note: "Nominal komisi, tarif pajak efektif, dan cutoff rollover masih perlu pemeriksaan. Hasil bersih tetap dikunci sampai dikonfirmasi.",
 };
 
 export const riskContent = {
-  titleLead: "Peluang dan",
-  titleHighlight: "risiko",
-  titleTail: "berjalan bersama.",
+  titleLead: "Kenali Peluang,",
+  titleHighlight: "Pahami Risikonya",
   description:
-    "Pergerakan harga dapat menimbulkan kerugian. Baca pernyataan lengkap sebelum melanjutkan.",
-  statementLabel: "PERNYATAAN RISIKO LENGKAP",
+    "Setiap pergerakan harga punya peluang dan risiko. Pahami sebelum mulai bertransaksi.",
+  statementTitle: "Pahami Risiko Sebelum Bertransaksi",
+  // Dipakai juga oleh popup tombol "Risiko" di header
   statement:
-    "Perdagangan berjangka memiliki risiko tinggi dan dapat menimbulkan kerugian. Pahami karakteristik produk, mekanisme transaksi, margin, biaya, serta seluruh risiko sebelum bertransaksi. Tidak ada jaminan keuntungan.",
+    "Perdagangan berjangka memiliki risiko tinggi dan dapat menyebabkan kerugian. Pahami produk, mekanisme transaksi, margin, dan biaya sebelum bertransaksi. Tidak ada jaminan keuntungan.",
   items: [
     {
       id: "kerugian",
-      title: "Kerugian",
-      tagline: "BUY maupun SELL dapat rugi.",
-      body: "Jika arah harga berlawanan dengan posisi, hasil kotor bisa negatif. Biaya dapat membuat hasil bersih negatif meskipun harga tidak berubah.",
-    },
-    {
-      id: "peluang",
-      title: "Peluang",
-      tagline: "Ada peluang, tetapi tidak dijamin.",
-      body: "Perubahan harga yang sesuai arah posisi dapat memberi hasil positif. Peluang yang sama berarti risiko yang sama besarnya, dan hasil masa lalu bukan jaminan.",
-    },
-    {
-      id: "margin",
-      title: "Margin dan leverage",
-      tagline: "Eksposur lebih besar dari dana yang disetor.",
-      body: "Margin memungkinkan posisi lebih besar daripada dana yang ditempatkan, sehingga perubahan harga kecil dapat berdampak besar pada hasil. Pahami ketentuan margin pada kontrak.",
+      icon: "/images/slide-7/down-trend.webp",
+      title: "Risiko Kerugian",
+      tagline: "BUY maupun SELL sama-sama bisa rugi.",
+      body: "Jika harga bergerak berlawanan dengan posisi, transaksi dapat menghasilkan kerugian. Biaya juga memengaruhi hasil akhir.",
     },
     {
       id: "eksekusi",
-      title: "Volatilitas & eksekusi",
-      tagline: "Harga dan hasil eksekusi bisa berbeda.",
-      body: "Pergerakan cepat, likuiditas, serta kondisi sistem dapat memengaruhi eksekusi. Angka simulasi tidak menjamin harga atau hasil.",
+      icon: "/images/slide-7/candle.webp",
+      title: "Pergerakan Harga & Eksekusi",
+      tagline: "Harga dan hasil transaksi bisa berbeda.",
+      body: "Perubahan harga dan kondisi pasar dapat memengaruhi eksekusi. Hasil simulasi tidak menjamin hasil transaksi riil.",
     },
     {
       id: "demo",
-      title: "Demo bukan hasil riil",
-      tagline: "Belajar tanpa menganggapnya jaminan.",
-      body: "Hasil demo dan simulasi bukan rekam jejak atau prediksi hasil riil.",
+      icon: "/images/slide-7/laptop-device.webp",
+      title: "Akun Demo Bukan Akun Riil",
+      tagline: "Demo untuk belajar, bukan jaminan hasil.",
+      body: "Akun demo membantu mempelajari transaksi tanpa dana riil. Hasilnya tidak menjamin keuntungan di akun riil.",
     },
   ],
-  verifyBadge: "PERLU VERIFIKASI",
   docLabel: "Baca dokumen pemberitahuan risiko resmi",
   docMissing: "Dokumen pemberitahuan risiko resmi belum ditautkan",
 };
 
 export const quizContent = {
-  titleLead: "Sudah siap belajar",
-  titleHighlight: "lebih lanjut?",
+  titleLead: "Sudah Siap",
+  titleHighlight: "Belajar Lebih Lanjut?",
   description:
-    "Cek pemahamanmu, lalu gunakan demo jika tersedia. Tidak perlu terburu-buru membuka akun.",
-  progressLabel: "KESIAPAN BELAJAR",
-  questionLabel: "Pertanyaan",
-  previous: "Sebelumnya",
-  next: "Pertanyaan berikutnya",
-  showResult: "Lihat hasil",
-  correct: "Jawaban benar",
-  incorrect: "Belum tepat",
-  resultTitle: "Kuis selesai",
-  resultLabel: "Jawaban benar",
-  retry: "Ulangi kuis",
-  disclaimer:
-    "Kuis ini hanya untuk belajar. Hasilnya bukan penilaian kesesuaian investasi, tidak mengumpulkan data pribadi, dan bukan syarat untuk mengakses kanal resmi.",
+    "Pastikan beberapa hal penting ini sudah dipahami sebelum melanjutkan.",
+  progressLabel: "Kesiapan Belajar",
+  items: [
+    {
+      id: "buy-sell",
+      title: "Saya memahami BUY dan SELL.",
+      body: "Keduanya memiliki peluang dan risiko kerugian.",
+    },
+    {
+      id: "biaya",
+      title: "Saya sudah mengenal biaya transaksi.",
+      body: "Termasuk spread, komisi, dan biaya lainnya.",
+    },
+    {
+      id: "risiko",
+      title: "Saya sudah memahami risiko transaksi.",
+      body: "Pergerakan harga dapat menyebabkan kerugian.",
+    },
+  ],
+  demoCta: "Coba Demo Terlebih Dahulu",
+  demoUnavailableTitle: "Akun demo",
+  demoUnavailable:
+    "Tautan akun demo resmi belum tersedia pada brosur ini. Silakan cek melalui kanal resmi.",
 };
 
 export const closingContent = {
-  titleLead: "Lanjut lewat",
-  titleHighlight: "kanal resmi.",
+  titleLead: "Terhubung dengan",
+  titleHighlight: "SG Solid",
   description:
-    "Periksa ketentuan terkini langsung dari sumbernya. Brosur ini tidak menerima dana atau order.",
+    "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi SG Solid.",
   legal: {
     cta: "Baca informasi hukum lengkap",
     title: "Informasi hukum",
     body: "Informasi legalitas PT Solid Gold Berjangka (izin, nomor dokumen, dan kontak resmi) akan ditampilkan setelah diverifikasi dan disetujui. Sampai saat itu, rujuk kanal resmi perusahaan.",
   },
-  thanks: "Terima kasih telah membaca",
-  share: "Bagikan brosur",
-  copy: "Salin tautan",
-  copied: "Tautan disalin",
+  home: "Back to Home",
   unavailable: "Tautan belum tersedia",
+  unavailableBody:
+    "Tautan resmi ini akan diaktifkan setelah alamatnya diverifikasi.",
 };
 
 export const globalRiskSheet = {

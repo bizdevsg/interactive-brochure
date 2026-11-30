@@ -29,9 +29,3 @@ export interface QuizQuestion {
   correctId: string;
   explanation: string;
 }
-
-export interface QuizState {
-  /** Jawaban per pertanyaan yang sudah diperiksa: questionId → optionId */
-  answers: Record<string, string>;
-  current: number;
-}

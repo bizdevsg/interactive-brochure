@@ -15,7 +15,7 @@ import { track } from "@/lib/analytics";
 import { SLIDES, chapterNumber } from "../data/slides";
 import { globalRiskSheet, riskContent } from "../data/content";
 import { useSlideNavigation } from "../hooks/useSlideNavigation";
-import type { QuizState, SlideId } from "../types/brochure";
+import type { SlideId } from "../types/brochure";
 import { OpeningSlide } from "../slides/OpeningSlide";
 import { EcosystemSlide } from "../slides/EcosystemSlide";
 import { ProductsSlide } from "../slides/ProductsSlide";
@@ -59,12 +59,40 @@ const variants = {
   exit: (d: number) => ({ opacity: 0, x: d * -28 }),
 };
 
+type Page = "cover" | "content" | "closing";
+
+interface PageMotion {
+  d: number;
+  /** true: halaman lama dan baru bergeser vertikal bersamaan, seperti Intro ke Sampul */
+  vertical: boolean;
+}
+
+const slideEase = { duration: 0.28, ease: "easeOut" } as const;
+const pushEase = { duration: 0.6, ease: [0.65, 0, 0.35, 1] } as const;
+
+const pageVariants = {
+  enter: ({ d, vertical }: PageMotion) =>
+    vertical
+      ? { opacity: 1, x: 0, y: `${d * 100}%` }
+      : { opacity: 0, x: d * 28, y: "0%" },
+  center: ({ vertical }: PageMotion) => ({
+    opacity: 1,
+    x: 0,
+    y: "0%",
+    transition: vertical ? pushEase : slideEase,
+  }),
+  exit: ({ d, vertical }: PageMotion) =>
+    vertical
+      ? { opacity: 1, x: 0, y: `${d * -100}%`, transition: pushEase }
+      : { opacity: 0, x: d * -28, y: "0%", transition: slideEase },
+};
+
 export function BrochureShell() {
   const nav = useSlideNavigation();
   const { index, dir, goTo, next, prev } = nav;
   const [navigated, setNavigated] = useState(false);
   const [riskOpen, setRiskOpen] = useState(false);
-  const [quiz, setQuiz] = useState<QuizState>({ answers: {}, current: 0 });
+  const [checked, setChecked] = useState<string[]>([]);
   const contentRef = useRef<HTMLDivElement>(null);
   const [coverRevealed, setCoverRevealed] = useState(false);
 
@@ -76,6 +104,33 @@ export function BrochureShell() {
 
   const meta = SLIDES[index];
   const Slide = registry[meta.id];
+  // Slide penutup tampil penuh: tanpa header, nomor, dan navigasi bawah (punya tombol sendiri)
+  const bare = meta.id === "closing";
+
+  // Halaman sebelumnya disimpan untuk menentukan arah transisi antarhalaman
+  const page: Page =
+    meta.id === "cover" || meta.id === "closing" ? meta.id : "content";
+  const [pages, setPages] = useState<{ current: Page; previous: Page }>({
+    current: page,
+    previous: page,
+  });
+  if (pages.current !== page) {
+    setPages({ current: page, previous: pages.current });
+  }
+  const pageMotion: PageMotion = {
+    d: dir,
+    // Hanya antara bab dan penutup (slide 8 <-> 9); dari/ke pembuka tetap menyamping
+    vertical:
+      pages.current !== pages.previous &&
+      pages.current !== "cover" &&
+      pages.previous !== "cover",
+  };
+
+  // Saat transisi vertikal ada dua area gulir sekaligus; ref selalu menunjuk yang terbaru
+  // dan tidak dikosongkan ketika area lama dilepas
+  const setContentEl = useCallback((node: HTMLDivElement | null) => {
+    if (node) contentRef.current = node;
+  }, []);
 
   const wrap = useCallback(
     (fn: () => void, event?: "slide_next" | "slide_previous") => () => {
@@ -100,10 +155,15 @@ export function BrochureShell() {
       navigated,
       coverRevealed,
       revealCover: () => setCoverRevealed(true),
-      quiz,
-      setQuiz,
+      checked,
+      toggleChecked: (id: string) =>
+        setChecked((list) =>
+          list.includes(id)
+            ? list.filter((item) => item !== id)
+            : [...list, id],
+        ),
     }),
-    [index, goTo, next, prev, wrap, navigated, coverRevealed, quiz],
+    [index, goTo, next, prev, wrap, navigated, coverRevealed, checked],
   );
 
   useEffect(() => {
@@ -166,7 +226,7 @@ export function BrochureShell() {
         {/* Pakai dvh agar navigasi bawah tidak tertutup bar browser di HP (PRD §3.3) */}
         <div className="flex min-h-dvh justify-center bg-ink">
           <main
-            className="relative h-dvh w-full max-w-[430px] overflow-hidden bg-ink"
+            className="relative h-dvh w-full max-w-125 overflow-hidden bg-ink"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
@@ -178,47 +238,57 @@ export function BrochureShell() {
               priority
               className="pointer-events-none object-cover object-bottom"
             />
-            <AnimatePresence mode="wait" initial={false} custom={dir}>
+            <AnimatePresence
+              mode={pageMotion.vertical ? "sync" : "wait"}
+              initial={false}
+              custom={pageMotion}
+            >
               {meta.id === "cover" && Slide ? (
                 <motion.div
-                  key={meta.id}
-                  custom={dir}
-                  variants={variants}
+                  key="cover"
+                  custom={pageMotion}
+                  variants={pageVariants}
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  transition={{ duration: 0.28, ease: "easeOut" }}
                   className="absolute inset-0"
                 >
                   <Slide />
                 </motion.div>
               ) : (
                 <motion.div
-                  key="content"
-                  custom={dir}
-                  variants={variants}
+                  key={page}
+                  custom={pageMotion}
+                  variants={pageVariants}
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  transition={{ duration: 0.28, ease: "easeOut" }}
                   className="absolute inset-0 flex min-h-0 flex-col"
                 >
                   <div
-                    ref={contentRef}
+                    ref={setContentEl}
                     // overflow-x-hidden: tanpa ini, elemen yang menonjol ke samping membuat layar bisa digeser
-                    className="fade-under-nav relative isolate min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain scroll-hide"
+                    className={`${bare ? "" : "fade-under-nav "}relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain scroll-hide`}
                   >
                     {/* Cahaya emas dekoratif: berada di dalam area scroll agar ikut bergulir */}
-                    <div
-                      aria-hidden
-                      className="gold-light pointer-events-none absolute inset-x-0 top-0 -z-10 h-136"
-                    />
-                    <SlideHeader index={index} />
-                    <div className="relative min-h-full">
-                      <SlideNumber
-                        index={chapterNumber(index)}
-                        direction={dir}
-                      />
+                    {!bare && (
+                      <>
+                        <div
+                          aria-hidden
+                          className="gold-light pointer-events-none absolute inset-x-0 top-0 -z-10 h-136"
+                        />
+                        <SlideHeader index={index} />
+                      </>
+                    )}
+                    {/* grow (bukan min-h-full): hanya mengisi sisa tinggi di bawah header,
+                        sehingga slide pendek tidak bisa digulir ke ruang kosong */}
+                    <div className="relative shrink-0 grow">
+                      {!bare && (
+                        <SlideNumber
+                          index={chapterNumber(index)}
+                          direction={dir}
+                        />
+                      )}
                       <AnimatePresence mode="wait" initial={false} custom={dir}>
                         <motion.div
                           key={meta.id}
@@ -227,8 +297,9 @@ export function BrochureShell() {
                           initial="enter"
                           animate="center"
                           exit="exit"
-                          transition={{ duration: 0.28, ease: "easeOut" }}
-                          className="relative px-5 pb-28"
+                          transition={slideEase}
+                          // pb-20 + pb-4 milik slide = 96px, pas di atas tombol navigasi (±92px)
+                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-20"}`}
                         >
                           {Slide ? (
                             <Slide />
@@ -239,6 +310,22 @@ export function BrochureShell() {
                       </AnimatePresence>
                     </div>
                   </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Di luar halaman agar tombol tetap diam saat halaman bergeser.
+                Halaman pembuka dan penutup punya tombolnya sendiri. */}
+            <AnimatePresence initial={false}>
+              {meta.id !== "cover" && !bare && (
+                <motion.div
+                  key="nav"
+                  initial={{ opacity: 0 }}
+                  // Menunggu halaman pembuka selesai keluar
+                  animate={{ opacity: 1, transition: { delay: 0.28 } }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-x-0 bottom-0 z-20"
+                >
                   <SlideNavigation />
                 </motion.div>
               )}
