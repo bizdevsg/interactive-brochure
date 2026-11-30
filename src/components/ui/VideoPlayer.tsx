@@ -9,6 +9,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { Image } from "./Image";
 
@@ -156,7 +157,7 @@ export function VideoPlayer({
     >
       <video
         ref={videoRef}
-        src={src}
+        src={asset(src)}
         autoPlay
         playsInline
         muted={muted}

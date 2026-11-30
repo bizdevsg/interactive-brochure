@@ -4,10 +4,11 @@ import "@fontsource/carlito/latin-400.css";
 import "@fontsource/carlito/latin-700.css";
 import "../styles/globals.css";
 import { siteConfig } from "../config/site";
+import { asset } from "../lib/asset";
 
 const title = "Brosur PT Solid Gold Berjangka";
 const ogTitle = "Kenali Sebelum Memulai — Solid Mini";
-const canonical = new URL("/", siteConfig.url).href;
+const canonical = new URL(asset("/"), siteConfig.url).href;
 ---
 
 <!doctype html>
@@ -19,7 +20,7 @@ const canonical = new URL("/", siteConfig.url).href;
     <title>{title}</title>
     <meta name="description" content={siteConfig.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href={asset("/favicon.ico")} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={siteConfig.description} />
     <meta property="og:type" content="website" />

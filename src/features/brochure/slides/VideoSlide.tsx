@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { VideoPlayer, Watermark } from "@/components/ui/VideoPlayer";
 import { track } from "@/lib/analytics";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { ChapterIntro } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
@@ -51,7 +52,7 @@ function VideoCard({
       className="relative block size-full text-left focus-visible:-outline-offset-4"
     >
       <video
-        src={`${item.src}#t=1`}
+        src={`${asset(item.src)}#t=1`}
         preload="metadata"
         muted
         playsInline

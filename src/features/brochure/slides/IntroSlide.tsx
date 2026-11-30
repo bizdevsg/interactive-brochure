@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { enter, smooth, useReplayOnView } from "../components/enter";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { coverContent as c } from "../data/content";
 import { ChevronUp } from "lucide-react";
@@ -105,8 +106,8 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           ("M_00 · Intro.webp" ditulis ter-encode karena berisi spasi dan "·") */}
       <video
         ref={videoRef}
-        src="/images/bg-intro.webm"
-        poster="/images/M_00%20%C2%B7%20Intro.webp"
+        src={asset("/images/bg-intro.webm")}
+        poster={asset("/images/M_00%20%C2%B7%20Intro.webp")}
         muted
         loop
         playsInline

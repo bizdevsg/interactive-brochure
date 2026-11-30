@@ -1,4 +1,5 @@
 import type { ImgHTMLAttributes } from "react";
+import { asset } from "@/lib/asset";
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
   src: string;
@@ -10,11 +11,12 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
 };
 
 /** Pengganti next/image: <img> biasa dengan lazy loading. */
-export function Image({ fill, priority, sizes, className, alt, ...rest }: Props) {
+export function Image({ fill, priority, sizes, className, alt, src, ...rest }: Props) {
   const classes = [fill && "absolute inset-0 h-full w-full", className].filter(Boolean).join(" ");
   return (
     <img
       {...rest}
+      src={asset(src)}
       alt={alt}
       sizes={rest.srcSet ? sizes : undefined}
       className={classes}
