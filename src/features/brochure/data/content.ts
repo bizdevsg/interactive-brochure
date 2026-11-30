@@ -116,22 +116,21 @@ export const videoContent = {
     {
       id: "tutorial-1",
       title: "Mulai Registrasi Akun SG Solid",
-      summary:
-        "Ikuti langkah-langkah pendaftaran akun SG Solid dengan mudah.",
-      src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.mp4",
+      summary: "Ikuti langkah-langkah pendaftaran akun SG Solid dengan mudah.",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.webm",
     },
     // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
     {
       id: "tutorial-2",
       title: "Tutorial SG Solid: Episode 2",
       summary: "Video tutorial SG Solid, episode 2.",
-      src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.mp4",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.webm",
     },
     {
       id: "tutorial-3",
       title: "Tutorial SG Solid: Episode 3",
       summary: "Video tutorial SG Solid, episode 3.",
-      src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.mp4",
+      src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.webm",
     },
   ],
 };
