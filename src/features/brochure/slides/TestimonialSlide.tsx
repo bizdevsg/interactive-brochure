@@ -236,13 +236,13 @@ export function TestimonialSlide() {
       animate={shown ? "shown" : "hidden"}
       className="relative pb-4 pt-4"
     >
-      <motion.div
+      {/* <motion.div
         {...enter({ x: -40 }, 0.05)}
         className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold"
       >
         <span aria-hidden className="h-0.5 w-3 rounded-full bg-gold" />
         {slideMeta("testimonial").category}
-      </motion.div>
+      </motion.div> */}
       <h1 className="mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15]">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}

@@ -201,7 +201,7 @@ export function EcosystemSlide() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
               className={cn(
-                "mx-auto flex w-[min(100%,17rem)] items-center gap-3 rounded-[1.4rem] px-4 py-3.5",
+                "mx-auto flex items-center gap-3 rounded-[1.4rem] px-4 py-3.5",
                 goldFrame,
               )}
             >

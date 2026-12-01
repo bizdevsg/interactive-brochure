@@ -154,9 +154,9 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
 
           <motion.span
             {...enter({ scale: 1.25 }, 0.35)}
-            className="pl-[0.3em] text-lg font-semibold tracking-[0.3em]"
+            className="whitespace-nowrap text-[clamp(1.15rem,5.8vw,1.4rem)] font-semibold tracking-wider"
           >
-            Solid
+            Solid Gold Berjangka
           </motion.span>
         </div>
 
@@ -190,7 +190,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               {/* Ditulis belakangan agar tampil di depan */}
               <Image
                 src="/images/hp-intro-beranda.webp"
-                alt="Tampilan aplikasi Solid pada dua ponsel"
+                alt="Tampilan aplikasi Solid Gold Berjangka pada dua ponsel"
                 width={560}
                 height={1080}
                 priority

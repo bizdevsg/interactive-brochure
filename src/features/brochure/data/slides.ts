@@ -4,14 +4,14 @@ import type { SlideId, SlideMeta } from "../types/brochure";
 export const SLIDES: SlideMeta[] = [
   { id: "cover", title: "Kenali Sebelum Memulai", category: "" },
   { id: "ecosystem", title: "Siapa berperan di balik transaksi?", category: "KENALI EKOSISTEMNYA" },
-  { id: "products", title: "Kenali Pilihan Akun SG Solid", category: "MINI DAN MIKRO" },
+  { id: "products", title: "Kenali Pilihan Akun Solid Gold Berjangka", category: "MINI DAN MIKRO" },
   { id: "simulation", title: "Harga Berubah. Apa Dampaknya?", category: "LATIHAN HITUNG" },
   { id: "video", title: "Video & Promo", category: "VIDEO & PROMO" },
   { id: "testimonial", title: "Cerita dari Berbagai Perspektif", category: "CERITA DARI BERBAGAI PERSPEKTIF" },
   { id: "cost", title: "Pahami Biaya Sebelum Transaksi", category: "BIAYA DAN TANYA JAWAB" },
   { id: "risk", title: "Kenali Peluang, Pahami Risikonya", category: "PELUANG DAN RISIKO" },
   { id: "quiz", title: "Sudah Siap Belajar Lebih Lanjut?", category: "CEK KESIAPAN" },
-  { id: "closing", title: "Terhubung dengan SG Solid", category: "TAUTAN RESMI" },
+  { id: "closing", title: "Terhubung dengan Solid Gold Berjangka", category: "TAUTAN RESMI" },
 ];
 
 /** Indeks slide konten pertama (setelah halaman pembuka). */

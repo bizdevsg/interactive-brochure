@@ -7,7 +7,7 @@ import { siteConfig } from "../config/site";
 import { asset } from "../lib/asset";
 
 const title = "Brosur PT Solid Gold Berjangka";
-const ogTitle = "Kenali Sebelum Memulai — Solid Mini";
+const ogTitle = "Kenali Sebelum Memulai — Solid Gold Berjangka Mini";
 const canonical = new URL(asset("/"), siteConfig.url).href;
 ---
 
@@ -21,6 +21,15 @@ const canonical = new URL(asset("/"), siteConfig.url).href;
     <meta name="description" content={siteConfig.description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={asset("/favicon.ico")} />
+    <!-- Setelah ditambahkan ke layar utama, brosur dibuka tanpa bar alamat.
+         Path di dalam manifest relatif, jadi ikut benar di subfolder. -->
+    <link rel="manifest" href={asset("/manifest.webmanifest")} />
+    <link rel="apple-touch-icon" href={asset("/icons/apple-touch-icon.png")} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Solid Gold Berjangka" />
+    <!-- "black": bar status iPhone hitam dan tidak menimpa isi halaman -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={siteConfig.description} />
     <meta property="og:type" content="website" />

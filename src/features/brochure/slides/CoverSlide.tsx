@@ -52,7 +52,7 @@ export function CoverSlide() {
         >
           <Image
             src="/images/banner-depan.webp"
-            alt="Tampilan aplikasi Solid pada ponsel"
+            alt="Tampilan aplikasi Solid Gold Berjangka pada ponsel"
             fill
             priority
             className="object-cover object-[55%_50%]"
@@ -92,7 +92,9 @@ export function CoverSlide() {
             priority
             className="h-9 w-auto"
           />
-          <span className="text-xl font-bold tracking-[0.3em]">Solid</span>
+          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide">
+            Solid Gold Berjangka
+          </span>
         </motion.div>
 
         <motion.div {...enter({ x: 60 }, 0.35)}>
@@ -108,12 +110,12 @@ export function CoverSlide() {
       </header>
 
       <div className="px-6 pt-52">
-        <motion.div
+        {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
         >
           - PANDUAN PEMULA
-        </motion.div>
+        </motion.div> */}
 
         <h1 className="mt-1 text-[clamp(1.7rem,8vw,2.15rem)] font-extrabold leading-[1.2] tracking-tight">
           <motion.span {...enter({ x: -120 }, 0.6)} className="block">

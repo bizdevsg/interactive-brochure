@@ -104,7 +104,7 @@ export function ClosingSlide() {
       >
         <Image
           src="/images/slide-9/banner.webp"
-          alt="Tangan memegang ponsel yang menampilkan aplikasi SG Solid"
+          alt="Tangan memegang ponsel yang menampilkan aplikasi Solid Gold Berjangka"
           width={446}
           height={479}
           className="h-auto w-full"

@@ -4,7 +4,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { GoldButton } from "@/components/ui/GoldButton";
 import { Image } from "@/components/ui/Image";
-import { demoAccountUrl } from "@/config/site";
+import { officialLinks } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { useBrochure } from "../components/BrochureContext";
 import { ChapterIntro } from "../components/ChapterIntro";
@@ -15,22 +15,33 @@ import { slideMeta } from "../data/slides";
 const cardStyle =
   "rounded-[1.25rem] border border-gold/50 bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)]";
 
+/** Tombol toko di popup QR; alamatnya mengikuti config/site.ts */
+const stores = [
+  {
+    id: "android",
+    alt: "Unduh di Google Play",
+    image: "/images/gp-button.webp",
+    height: 79,
+  },
+  {
+    id: "ios",
+    alt: "Unduh di App Store",
+    image: "/images/as-button.webp",
+    height: 78,
+  },
+].flatMap((store) => {
+  const href = officialLinks.find((link) => link.id === store.id)?.href;
+  return href ? [{ ...store, href }] : [];
+});
+
 export function QuizSlide() {
   const { checked, toggleChecked } = useBrochure();
-  const [demoOpen, setDemoOpen] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
   const total = c.items.length;
   const done = c.items.filter((item) => checked.includes(item.id)).length;
-
-  const demoLabel = (
-    <>
-      <Image src="/images/slide-8/icon-button.webp" alt="" className="size-6" />
-      {c.demoCta}
-      <ChevronRight aria-hidden className="size-4" />
-    </>
-  );
 
   return (
     <motion.div
@@ -128,31 +139,62 @@ export function QuizSlide() {
         ))}
       </ul>
 
-      {/* Tautan demo belum diverifikasi: tampilkan penjelasan, bukan tautan karangan */}
       <motion.div {...enter({ y: 30 }, 1)} className="mt-5">
-        {demoAccountUrl ? (
-          <GoldButton href={demoAccountUrl} className="min-h-11! w-full text-sm!">
-            {demoLabel}
-          </GoldButton>
-        ) : (
-          <GoldButton
-            className="min-h-11! w-full text-sm!"
-            aria-haspopup="dialog"
-            onClick={() => setDemoOpen(true)}
-          >
-            {demoLabel}
-          </GoldButton>
-        )}
+        <GoldButton
+          className="min-h-11! w-full text-sm!"
+          aria-haspopup="dialog"
+          onClick={() => setQrOpen(true)}
+        >
+          <Image
+            src="/images/slide-8/icon-button.webp"
+            alt=""
+            className="size-6"
+          />
+          {c.demoCta}
+          <ChevronRight aria-hidden className="size-4" />
+        </GoldButton>
       </motion.div>
 
       <BottomSheet
-        open={demoOpen}
-        onClose={() => setDemoOpen(false)}
-        title={c.demoUnavailableTitle}
+        open={qrOpen}
+        onClose={() => setQrOpen(false)}
+        title={c.qrTitle}
       >
-        <p className="text-[15px] leading-relaxed text-muted">
-          {c.demoUnavailable}
+        {/* Latar putih memberi tepi kosong yang dibutuhkan kamera untuk memindai */}
+        <div className="mx-auto w-fit rounded-xl bg-white p-3.5">
+          {/* pixelated: kotak QR tetap tajam saat diperbesar */}
+          <Image
+            src="/images/qr-code.webp"
+            alt={c.qrAlt}
+            width={220}
+            height={220}
+            className="size-55 [image-rendering:pixelated]"
+          />
+        </div>
+        <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
+          {c.qrDescription}
         </p>
+        {/* Di HP, QR di layar sendiri sulit dipindai: tombol toko jadi jalan utamanya */}
+        <ul className="mt-5 grid grid-cols-2 gap-3">
+          {stores.map(({ id, alt, image, height, href }) => (
+            <li key={id}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition-transform active:scale-95"
+              >
+                <Image
+                  src={image}
+                  alt={alt}
+                  width={256}
+                  height={height}
+                  className="h-auto w-full"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </BottomSheet>
     </motion.div>
   );

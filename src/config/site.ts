@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "SGB Interactive Brochure",
   company: "PT Solid Gold Berjangka",
   description:
-    "Brosur digital interaktif pengenalan Gold Mini dan Gold Mikro melalui aplikasi Solid. Materi edukasi, bukan ajakan bertransaksi.",
+    "Brosur digital interaktif pengenalan Gold Mini dan Gold Mikro melalui aplikasi Solid Gold Berjangka. Materi edukasi, bukan ajakan bertransaksi.",
   /** Isi dengan domain produksi, mis. https://brosur.example.com */
   url: import.meta.env.PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;

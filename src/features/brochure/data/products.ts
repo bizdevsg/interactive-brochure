@@ -13,6 +13,8 @@ export interface Product {
   minOpening: string;
   unitRange: string;
   verified: boolean;
+  /** true: di slide pilihan akun, semua nilainya diganti "Coming Soon" */
+  comingSoon?: boolean;
   spec: ContractSpec;
   /** Nilai untuk tabel perbandingan */
   rows: {
@@ -54,6 +56,7 @@ export const products: Product[] = [
     id: "mikro",
     name: "Micro Account",
     shortName: "Mikro",
+    comingSoon: true,
     minOpening: "Rp 500.000",
     unitRange: "0,01 - 0,05 lot",
     verified: false,
@@ -87,13 +90,14 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
 
 export const productsContent = {
   titleLead: "Kenali Pilihan",
-  titleHighlight: "Akun SG Solid",
+  titleHighlight: "Akun Solid Gold Berjangka",
   description:
     "Pahami kebutuhan pembukaan awal dan spesifikasi setiap jenis akun sebelum menentukan pilihan.",
   minOpeningLabel: "MINIMAL PEMBUKAAN",
   unitLabel: "Satuan",
   parameterLabel: "Parameter",
   tempBadge: "SEMENTARA",
+  comingSoon: "Coming Soon",
   selected: "Dipilih",
   note: "Informasi dalam brosur ini dapat diperbarui sesuai kebijakan dan ketentuan yang berlaku.",
 };

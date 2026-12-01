@@ -68,7 +68,9 @@ export function SlideHeader({ index }: { index: number }) {
             className="h-9 w-auto"
             priority
           />
-          <span className="text-xl font-bold tracking-[0.3em]">Solid</span>
+          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide">
+            Solid Gold Berjangka
+          </span>
         </div>
         <button
           type="button"

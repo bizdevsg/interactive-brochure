@@ -8,9 +8,9 @@ export const coverContent = {
   titleLead: "Langkah kecil.",
   titleHighlight: "Pemahaman lebih besar.",
   description:
-    "Kenali akun Mini dan Mikro melalui aplikasi Solid. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
+    "Kenali akun Mini dan Mikro melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
-  footnote: "Kenali lebih dekat dengan Solid Gold",
+  footnote: "Kenali lebih dekat dengan Solid Gold Berjangka",
 };
 
 export const introContent = {
@@ -18,12 +18,12 @@ export const introContent = {
   titleBreak: "Pahami",
   titleHighlight: "caranya.",
   description:
-    "Gold Mini & Gold Mikro melalui Solid. Mulai dari cara kerja, bukan janji hasil.",
+    "Gold Mini & Gold Mikro melalui Solid Gold Berjangka. Mulai dari cara kerja, bukan janji hasil.",
   readMore: "Baca pengantar",
   intro: {
     title: "Pengantar",
     paragraphs: [
-      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi Solid.",
+      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi Solid Gold Berjangka.",
       "Brosur ini menjelaskan cara kerjanya langkah demi langkah: siapa saja pihak yang terlibat, perbedaan kedua akun, pengaruh perubahan harga, biaya, dan risiko.",
       "Materi ini bersifat edukatif. Tidak ada janji keuntungan dan bukan ajakan untuk bertransaksi.",
     ],
@@ -71,7 +71,7 @@ export const ecosystemContent = {
     {
       id: "dana",
       title: "Pengelolaan Dana Nasabah",
-      body: "Menjaga dan nasabah secara terpisah di rekening khusus (Segregated Account).",
+      body: "Menjaga dana nasabah secara terpisah di rekening khusus (Segregated Account).",
       image: "/images/icon-dompet.webp",
       verified: true,
     },
@@ -91,7 +91,7 @@ export const ecosystemContent = {
     },
     {
       id: "aplikasi",
-      title: "Aplikasi SG Solid",
+      title: "Aplikasi Solid Gold Berjangka",
       body: "Platform untuk mengakses informasi dan layanan transaksi.",
       image: "/images/icon-hp-sg.webp",
       verified: true,
@@ -105,7 +105,7 @@ export const videoContent = {
   titleLead: "Video &",
   titleHighlight: "Promo",
   description:
-    "Lihat video pengenalan untuk memahami layanan dan fitur SG Solid.",
+    "Lihat video pengenalan untuk memahami layanan dan fitur Solid Gold Berjangka.",
   carouselLabel: "Video",
   failed: "Video tidak dapat dimuat",
   previous: "Video sebelumnya",
@@ -115,21 +115,21 @@ export const videoContent = {
   items: [
     {
       id: "tutorial-1",
-      title: "Mulai Registrasi Akun SG Solid",
-      summary: "Ikuti langkah-langkah pendaftaran akun SG Solid dengan mudah.",
+      title: "Mulai Registrasi Akun Solid Gold Berjangka",
+      summary: "Ikuti langkah-langkah pendaftaran akun Solid Gold Berjangka dengan mudah.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.webm",
     },
     // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
     {
       id: "tutorial-2",
-      title: "Tutorial SG Solid: Episode 2",
-      summary: "Video tutorial SG Solid, episode 2.",
+      title: "Tutorial Solid Gold Berjangka: Episode 2",
+      summary: "Video tutorial Solid Gold Berjangka, episode 2.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.webm",
     },
     {
       id: "tutorial-3",
-      title: "Tutorial SG Solid: Episode 3",
-      summary: "Video tutorial SG Solid, episode 3.",
+      title: "Tutorial Solid Gold Berjangka: Episode 3",
+      summary: "Video tutorial Solid Gold Berjangka, episode 3.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.webm",
     },
   ],
@@ -147,7 +147,7 @@ export const testimonialContent = {
   closingLead: "Berbagai Perspektif,",
   closingHighlight: "Satu Tujuan",
   closingBody:
-    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama SG Solid.",
+    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama Solid Gold Berjangka.",
   badge: "DEMO — FIKTIF, BUKAN NASABAH NYATA",
   /** Nama, peran, dan kutipan fiktif; isi `photo` dengan path gambar bila sudah ada */
   items: [
@@ -248,9 +248,9 @@ export const costContent = {
   faqs: [
     {
       id: "beda",
-      question: "Apa perbedaan Solid Mini dan aplikasi SG Solid?",
+      question: "Apa perbedaan Solid Gold Berjangka Mini dan aplikasi Solid Gold Berjangka?",
       answer:
-        "SG Solid adalah aplikasinya, sedangkan Solid Mini merujuk pada pilihan akun yang diperkenalkan brosur ini. Periksa rincian terbaru melalui kanal resmi.",
+        "Solid Gold Berjangka adalah aplikasinya, sedangkan Solid Gold Berjangka Mini merujuk pada pilihan akun yang diperkenalkan brosur ini. Periksa rincian terbaru melalui kanal resmi.",
     },
     {
       id: "dana-awal",
@@ -340,16 +340,16 @@ export const quizContent = {
     },
   ],
   demoCta: "Coba Demo Terlebih Dahulu",
-  demoUnavailableTitle: "Akun demo",
-  demoUnavailable:
-    "Tautan akun demo resmi belum tersedia pada brosur ini. Silakan cek melalui kanal resmi.",
-};
+  qrTitle: "Download Aplikasi Solid Gold Berjangka",
+  qrAlt: "Kode QR untuk mengunduh aplikasi Solid Gold Berjangka",
+  qrDescription:
+    "Untuk login atau registrasi akun, silakan download aplikasi Solid Gold Berjangka terlebih dahulu melalui store pilihan Anda.",};
 
 export const closingContent = {
   titleLead: "Terhubung dengan",
-  titleHighlight: "SG Solid",
+  titleHighlight: "Solid Gold Berjangka",
   description:
-    "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi SG Solid.",
+    "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi Solid Gold Berjangka.",
   legal: {
     cta: "Baca informasi hukum lengkap",
     title: "Informasi hukum",

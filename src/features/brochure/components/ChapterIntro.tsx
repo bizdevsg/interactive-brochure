@@ -26,13 +26,13 @@ export function ChapterIntro({
 }) {
   return (
     <>
-      <motion.div
+      {/* <motion.div
         {...enter({ x: -40 }, 0.05)}
         className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold"
       >
         <span aria-hidden className="h-0.5 w-3 bg-gold" />
         {label}
-      </motion.div>
+      </motion.div> */}
 
       <h1 className="mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15]">
         {stacked ? (
@@ -54,10 +54,12 @@ export function ChapterIntro({
         )}
       </h1>
 
+      <div className="my-2 w-15 h-0.5 bg-yellow-500 rounded-full" />
+
       <motion.p
         {...enter({ y: 20 }, 0.35)}
         className={cn(
-          "mt-4 text-base leading-relaxed text-muted",
+          "text-base leading-relaxed text-muted",
           descriptionClassName,
         )}
       >
