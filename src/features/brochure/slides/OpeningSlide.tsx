@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useBrochure } from "../components/BrochureContext";
+import { FitHeight } from "../components/FitHeight";
 import { SlideNavigation } from "../components/SlideNavigation";
 import { CoverSlide } from "./CoverSlide";
 import { IntroSlide } from "./IntroSlide";
@@ -70,7 +71,10 @@ export function OpeningSlide() {
             tabIndex={-1}
             className="fade-under-nav h-full overflow-y-auto overflow-x-hidden overscroll-contain outline-none"
           >
-            <CoverSlide />
+            {/* Tablet: sampul diperkecil secukupnya agar muat tanpa digulir */}
+            <FitHeight>
+              <CoverSlide />
+            </FitHeight>
           </div>
         )}
       </div>

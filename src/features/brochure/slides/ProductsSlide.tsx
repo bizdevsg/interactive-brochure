@@ -18,6 +18,9 @@ export function ProductsSlide() {
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
+  // Tabel hanya menampilkan produk yang sedang dipilih pada kartu di atasnya
+  const selectedProduct = products.find((p) => p.id === selected)!;
+
   return (
     <motion.div
       ref={rootRef}
@@ -32,118 +35,156 @@ export function ProductsSlide() {
         description={c.description}
       />
 
-      <div className="mt-5 grid grid-cols-2 gap-2.5">
-        {products.map((product, i) => {
-          const active = selected === product.id;
-          return (
-            // Kedua kartu masuk dari sisinya masing-masing
-            <motion.div
-              key={product.id}
-              {...enter({ x: i === 0 ? -80 : 80, scale: 0.9 }, 0.5 + i * 0.1, {
-                type: "spring",
-                stiffness: 200,
-                damping: 20,
-              })}
-              className="min-w-0"
-            >
-              <button
-                type="button"
-                aria-pressed={product.comingSoon ? undefined : active}
-                disabled={product.comingSoon}
-                onClick={() => setSelected(product.id)}
+      {/* Tablet: kartu akun ditumpuk di kiri, tabel di kanan (lebih rendah, memakai lebar layar) */}
+      <div className="tab:mt-8 tab:grid tab:grid-cols-[2fr_3fr] tab:items-start tab:gap-8">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 tab:mt-0 tab:grid-cols-1 tab:gap-4">
+          {products.map((product, i) => {
+            const active = selected === product.id;
+            return (
+              // Kartu baris atas masuk dari sisinya masing-masing; Standard (lebar penuh) naik dari bawah
+              <motion.div
+                key={product.id}
+                {...enter(
+                  product.id === "reguler"
+                    ? { y: 40, scale: 0.9 }
+                    : { x: i === 0 ? -80 : 80, scale: 0.9 },
+                  0.5 + i * 0.1,
+                  { type: "spring", stiffness: 200, damping: 20 },
+                )}
                 className={cn(
-                  "flex h-full w-full flex-col items-start rounded-[1.25rem] border border-gold bg-linear-to-b from-[#1c1810] to-[#0d0b07] px-3.5 py-3.5 text-left transition-[box-shadow,transform] active:scale-95",
-                  // Kartu terpilih dibedakan dengan bingkai tebal dan cahaya
-                  active &&
-                    "ring-1 ring-gold shadow-[0_0_20px_rgb(240_177_0/0.35)]",
-                  // Belum tersedia: bingkai putus-putus dan tidak bereaksi saat diketuk
-                  product.comingSoon &&
-                    "border-dashed border-gold/50 active:scale-100",
+                  "min-w-0",
+                  // Tablet: tiga kartu sejajar, jadi Standard tidak perlu selebar penuh
+                  product.id === "reguler" && "col-span-2 tab:col-span-1",
                 )}
               >
-                <span
+                <button
+                  type="button"
+                  aria-pressed={product.comingSoon ? undefined : active}
+                  disabled={product.comingSoon}
+                  onClick={() => setSelected(product.id)}
                   className={cn(
-                    "text-[17px] font-bold leading-tight",
-                    product.comingSoon ? "text-muted" : "text-white",
+                    "flex h-full w-full flex-col items-start rounded-[1.25rem] border border-gold/50 px-3.5 py-3.5 text-left transition-[box-shadow,transform] active:scale-95 tab:rounded-3xl tab:px-6 tab:py-5",
+                    // Kartu terpilih dibedakan dengan bingkai tebal dan cahaya
+                    active &&
+                      "ring-1 ring-gold shadow-[0_0_20px_rgb(240_177_0/0.35)]",
+                    // Belum tersedia: bingkai putus-putus dan tidak bereaksi saat diketuk
+                    product.comingSoon &&
+                      "border-dashed border-gold/50 active:scale-100",
                   )}
                 >
-                  {product.name}
-                </span>
-                <span className="mt-2 text-[10px] font-bold text-muted/70">
-                  {c.minOpeningLabel}
-                </span>
-                <span className="mt-1 whitespace-nowrap text-[clamp(1.15rem,6vw,1.45rem)] font-bold leading-tight text-[#f2c94c]">
-                  {product.comingSoon ? c.comingSoon : product.minOpening}
-                </span>
-                <span className="mt-2 text-[13px] text-muted">
-                  {c.unitLabel}{" "}
-                  {product.comingSoon ? c.comingSoon : product.unitRange}
-                </span>
-                {/* {!product.verified && (
+                  <span
+                    className={cn(
+                      "text-[17px] font-bold leading-tight tab:text-2xl",
+                      product.comingSoon ? "text-muted" : "text-white",
+                    )}
+                  >
+                    {product.name}
+                  </span>
+                  <span className="mt-2 text-[10px] font-bold text-muted/70 tab:mt-4 tab:text-xs">
+                    {c.minOpeningLabel}
+                  </span>
+                  <span className="mt-1 whitespace-nowrap text-[clamp(1.15rem,6vw,1.45rem)] font-bold leading-tight text-[#f2c94c] tab:text-3xl">
+                    {product.comingSoon ? c.comingSoon : product.minOpening}
+                    {!product.comingSoon && (
+                      <sup className="ml-0.5 text-sm text-red-500">*</sup>
+                    )}
+                  </span>
+                  {product.minOpeningIdr && (
+                    <span className="mt-1 text-[13px] font-bold text-muted tab:text-base">
+                      {product.minOpeningIdr}
+                    </span>
+                  )}
+                  {(product.comingSoon || product.unitRange) && (
+                    <span className="mt-2 text-[13px] text-muted tab:text-base">
+                      {c.unitLabel}{" "}
+                      {product.comingSoon ? c.comingSoon : product.unitRange}
+                    </span>
+                  )}
+                  {/* {!product.verified && (
                   <span className="mt-2 rounded-full border border-gold/40 px-2 text-[9px] font-bold leading-4 tracking-wider text-gold/80">
                     {c.tempBadge}
                   </span>
                 )} */}
-              </button>
-            </motion.div>
-          );
-        })}
-      </div>
+                </button>
+              </motion.div>
+            );
+          })}
+        </div>
 
-      <motion.div
-        {...enter({ y: 40 }, 0.75)}
-        className="mt-5 overflow-hidden rounded-[1.25rem] border border-gold bg-[#17130d]"
-      >
-        <table className="w-full table-fixed text-left">
-          <thead className="bg-[#f7d117] text-[13px] uppercase text-black">
-            <tr>
-              <th scope="col" className="py-3 pl-4 pr-2 font-bold">
-                {c.parameterLabel}
-              </th>
-              {products.map((product) => (
+        <motion.div
+          {...enter({ y: 40 }, 0.75)}
+          className="mt-5 overflow-hidden rounded-[1.25rem] border border-gold bg-[#17130d] tab:mt-0 tab:rounded-3xl"
+        >
+          <table className="w-full table-fixed text-left">
+            <thead className="bg-[#f7d117] text-[13px] uppercase text-black tab:text-base">
+              <tr>
                 <th
-                  key={product.id}
                   scope="col"
-                  className="w-14 py-3 pr-2 text-right font-bold last:w-16 last:pr-4"
+                  className="py-3 pl-4 pr-2 font-bold tab:py-4 tab:pl-6"
                 >
-                  {product.shortName}
+                  {c.parameterLabel}
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {comparisonRows.map((row, i) => (
-              <motion.tr
-                key={row.key}
-                {...enter({}, 0.95 + i * 0.07, { duration: 0.4 })}
-                className="border-t border-gold/20"
-              >
                 <th
-                  scope="row"
-                  className="py-3 pl-4 pr-2 text-[13px] font-normal leading-snug text-muted"
+                  scope="col"
+                  className="w-28 py-3 pr-4 text-right text-[13px] font-bold tab:w-40 tab:py-4 tab:pr-6 tab:text-base"
                 >
-                  {row.label}
+                  <motion.span
+                    key={selectedProduct.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-block"
+                  >
+                    {selectedProduct.shortName}
+                  </motion.span>
                 </th>
-                {products.map((product) => (
+              </tr>
+            </thead>
+            <tbody>
+              {comparisonRows.map((row, i) => (
+                <motion.tr
+                  key={row.key}
+                  {...enter({}, 0.95 + i * 0.07, { duration: 0.4 })}
+                  className="border-t border-gold/20"
+                >
+                  <th
+                    scope="row"
+                    className="py-3 pl-4 pr-2 text-[13px] font-normal leading-snug text-muted tab:py-4 tab:pl-6 tab:text-base"
+                  >
+                    {row.label}
+                  </th>
                   <td
-                    key={product.id}
                     className={cn(
-                      "py-3 pr-2 text-right text-sm font-bold text-white transition-colors last:pr-4",
-                      selected === product.id && "bg-gold/5",
-                      // Kolom sempit: teksnya dikecilkan dan turun menjadi dua baris
-                      product.comingSoon && "text-[11px] leading-tight text-gold",
+                      "py-3 pr-4 text-right text-sm font-bold text-white tab:py-4 tab:pr-6 tab:text-lg",
+                      selectedProduct.comingSoon && "text-gold",
                     )}
                   >
-                    {product.comingSoon ? c.comingSoon : product.rows[row.key]}
+                    {/* key mengganti elemen saat tab berubah, sehingga nilai baru memudar masuk */}
+                    <motion.span
+                      key={selectedProduct.id}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-block"
+                    >
+                      {selectedProduct.comingSoon
+                        ? c.comingSoon
+                        : selectedProduct.rows[row.key]}
+                    </motion.span>
                   </td>
-                ))}
-              </motion.tr>
-            ))}
-          </tbody>
-        </table>
-      </motion.div>
+                </motion.tr>
+              ))}
+            </tbody>
+          </table>
+        </motion.div>
+      </div>
 
-      <ChapterNote delay={1.5}>{c.note}</ChapterNote>
+      <ChapterNote delay={1.5}>
+        <span aria-hidden className="mr-1 font-bold text-red-500">
+          *
+        </span>
+        {c.note}
+      </ChapterNote>
     </motion.div>
   );
 }

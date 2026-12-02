@@ -40,11 +40,11 @@ export function CoverSlide() {
       aria-label="Sampul"
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate min-h-full overflow-hidden pb-36"
+      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 tab:pb-24"
     >
       {/* Hero berada di belakang header dan judul, memudar ke hitam di tepinya */}
       {/* overflow-hidden: foto yang diperbesar saat animasi tidak melewati gradien tepi */}
-      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden">
+      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] tab:left-auto tab:right-0 tab:top-[calc(5rem+var(--safe-top))] tab:h-88 tab:w-[min(62%,40rem)] tab:[mask-image:linear-gradient(to_right,transparent,#000_30%)]">
         {/* Foto mengecil pelan ke ukuran asli; gradien tepinya tetap diam */}
         <motion.div
           {...enter({ scale: 1.15 }, 0.1, { duration: 1.6, ease: "easeOut" })}
@@ -71,15 +71,15 @@ export function CoverSlide() {
       {/* Cahaya dan garis emas di pojok kanan atas */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[radial-gradient(ellipse_60%_55%_at_90%_0%,rgb(240_177_0/0.3),transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 min-[640px]:hidden bg-[radial-gradient(ellipse_60%_55%_at_90%_0%,rgb(240_177_0/0.3),transparent_75%)]"
       />
       <motion.span
         aria-hidden
         {...enter({ x: 120 }, 0.5, { duration: 1.2, ease: "easeOut" })}
-        className="pointer-events-none absolute right-0 top-0 -z-10 h-0.5 w-48 origin-right -rotate-[23deg] bg-linear-to-r from-transparent to-[#ffe08a]/70"
+        className="pointer-events-none absolute right-0 top-0 -z-10 h-0.5 w-48 min-[640px]:hidden origin-right -rotate-[23deg] bg-linear-to-r from-transparent to-[#ffe08a]/70"
       />
 
-      <header className="flex items-center justify-between px-6 pt-3">
+      <header className="flex items-center justify-between px-6 pt-3 tab:px-12 tab:pt-6">
         <motion.div
           {...enter({ x: -60 }, 0.25)}
           className="flex items-center gap-2"
@@ -90,9 +90,9 @@ export function CoverSlide() {
             width={103}
             height={180}
             priority
-            className="h-9 w-auto"
+            className="h-9 w-auto tab:h-12"
           />
-          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide">
+          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide tab:text-2xl">
             Solid Gold Berjangka
           </span>
         </motion.div>
@@ -101,7 +101,7 @@ export function CoverSlide() {
           <button
             type="button"
             onClick={openRisk}
-            className="flex min-h-9 items-center gap-2 rounded-full border border-danger/30 bg-[#1c0f0d]/90 px-3.5 text-xs font-bold text-red-500"
+            className="flex min-h-9 items-center gap-2 rounded-full border border-danger/30 bg-[#1c0f0d]/90 px-3.5 text-xs font-bold text-red-500 tab:min-h-11 tab:px-5 tab:text-sm"
           >
             <TriangleAlert className="size-4" aria-hidden />
             Risiko
@@ -109,7 +109,7 @@ export function CoverSlide() {
         </motion.div>
       </header>
 
-      <div className="px-6 pt-52">
+      <div className="px-6 pt-52 tab:max-w-xl tab:px-12 tab:pt-24">
         {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
@@ -117,7 +117,7 @@ export function CoverSlide() {
           - PANDUAN PEMULA
         </motion.div> */}
 
-        <h1 className="mt-1 text-[clamp(1.7rem,8vw,2.15rem)] font-extrabold leading-[1.2] tracking-tight">
+        <h1 className="mt-1 text-[clamp(1.7rem,8vw,2.15rem)] font-extrabold leading-[1.2] tracking-tight tab:text-5xl">
           <motion.span {...enter({ x: -120 }, 0.6)} className="block">
             {c.titleLead}
           </motion.span>
@@ -127,7 +127,7 @@ export function CoverSlide() {
         </h1>
         <motion.p
           {...enter({ y: 24 }, 0.88)}
-          className="mt-4 text-[15px] leading-relaxed text-muted"
+          className="mt-4 text-[15px] leading-relaxed text-muted tab:mt-4 tab:max-w-2xl tab:text-lg"
         >
           {c.description}
         </motion.p>
@@ -135,7 +135,7 @@ export function CoverSlide() {
 
       <ul
         aria-label={c.chaptersLabel}
-        className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-5 px-6"
+        className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-5 px-6 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
       >
         {CHAPTERS.map((slide, offset) => {
           const image = chapterImages[slide.id];
@@ -148,9 +148,12 @@ export function CoverSlide() {
           return (
             <li
               key={slide.id}
-              className={
-                isCentered ? "col-span-2 mx-auto w-[calc(50%-7px)]" : undefined
-              }
+              // Tablet: 3 kolom (9 bab = 3x3), jadi zig-zag dan penengahan kartu ganjil dimatikan
+              className={`tab:transform-none! ${
+                isCentered
+                  ? "col-span-2 mx-auto w-[calc(50%-7px)] tab:col-span-1 tab:mx-0 tab:w-auto"
+                  : ""
+              }`}
               // Posisi zig-zag ada di <li>, animasi di dalamnya, agar transform tidak bertabrakan
               style={{
                 transform: `translate(${cardShiftX[offset] ?? 0}px, ${isLeft ? LEFT_COLUMN_DROP : 0}px)`,
@@ -176,12 +179,12 @@ export function CoverSlide() {
                   <button
                     type="button"
                     onClick={() => goTo(FIRST_CONTENT_INDEX + offset)}
-                    className="relative flex h-full min-h-[5.25rem] w-full flex-col items-start justify-center overflow-hidden rounded-2xl border border-gold bg-linear-to-b from-[#1f1805] to-[#0c0a05] py-2.5 pl-3.5 pr-[38%] text-left transition-transform active:scale-95"
+                    className="relative flex h-full min-h-[5.25rem] w-full flex-col items-start justify-center overflow-hidden rounded-2xl border border-gold bg-linear-to-b from-[#1f1805] to-[#0c0a05] py-2.5 pl-3.5 pr-[38%] text-left transition-transform active:scale-95 tab:min-h-28 tab:rounded-3xl tab:pl-6"
                   >
-                    <span className="rounded-full bg-gold px-2 text-[10px] font-extrabold leading-4 text-black">
+                    <span className="rounded-full bg-gold px-2 text-[10px] font-extrabold leading-4 text-black tab:px-3 tab:text-sm tab:leading-6">
                       {String(offset + 1).padStart(2, "0")}
                     </span>
-                    <span className="mt-1 block text-xs font-bold leading-[1.15] text-white">
+                    <span className="mt-1 block text-xs font-bold leading-[1.15] text-white tab:mt-2 tab:text-xl">
                       {chapterCardTitles[slide.id] ?? slide.title}
                     </span>
                     {image && (

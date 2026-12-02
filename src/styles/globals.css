@@ -81,6 +81,9 @@ body {
 /* Garis cahaya diagonal tipis (statis) di atas glow emas — mengikuti referensi hero */
 .gold-light {
   overflow: hidden;
+  /* Memudar ke bawah, supaya lapisan diagonalnya tidak terpotong lurus di tepi bawah elemen
+     (terlihat jelas saat latar selebar tablet) */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .gold-light::before,
@@ -148,9 +151,17 @@ body::-webkit-scrollbar,
    latar hitam pada navigasi, agar gambar latar tetap terlihat di bagian itu. */
 .fade-under-nav {
   mask-image: linear-gradient(to bottom,
-      #000 calc(100% - 5.75rem),
-      transparent calc(100% - 4.75rem));
+      #000 calc(100% - 4.5rem),
+      transparent calc(100% - 3.5rem));
 }
+
+/*
+ * Varian `tab:` = layout tablet khusus (2 kolom, teks lebih besar) yang pernah dibuat untuk
+ * layar >= 768px, lalu dinonaktifkan karena tampilannya terasa bukan brosur HP.
+ * Class `tab:*` masih ada di komponen. Untuk menyalakannya lagi, ubah 100000px di bawah
+ * menjadi 768px (dan perlebar kontainer di BrochureShell, mis. max-w-258).
+ */
+@custom-variant tab (@media (min-width: 100000px));
 
 /* Accordion tanpa animasi layout berat: grid-rows trick */
 .expand {
@@ -170,9 +181,12 @@ body::-webkit-scrollbar,
 dialog.sheet {
   margin: auto auto 0 auto;
   width: 100%;
-  max-width: 500px;
+  /* Samakan dengan lebar maksimum brosur (max-w-258 = 1032px di BrochureShell) */
+  max-width: 64.5rem;
   max-height: 85dvh;
   background: transparent;
+  /* Selebar kolom brosur (40rem = 640px, lihat max-w-160 di BrochureShell) */
+  max-width: min(40rem, 100%);
   color: inherit;
   padding: 0;
   border: 0;
@@ -191,20 +205,20 @@ dialog.sheet[open]::backdrop {
   animation: sheet-fade-in 0.32s ease-out;
 }
 
-dialog.sheet[open] .sheet-body > * {
+dialog.sheet[open] .sheet-body>* {
   animation: sheet-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: 0.3s;
 }
 
-dialog.sheet[open] .sheet-body > :nth-child(1) {
+dialog.sheet[open] .sheet-body> :nth-child(1) {
   animation-delay: 0.12s;
 }
 
-dialog.sheet[open] .sheet-body > :nth-child(2) {
+dialog.sheet[open] .sheet-body> :nth-child(2) {
   animation-delay: 0.18s;
 }
 
-dialog.sheet[open] .sheet-body > :nth-child(3) {
+dialog.sheet[open] .sheet-body> :nth-child(3) {
   animation-delay: 0.24s;
 }
 

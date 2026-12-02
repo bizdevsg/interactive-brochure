@@ -210,7 +210,8 @@ export function VideoPlayer({
       <Watermark
         className={cn(
           "transition-[bottom] duration-300",
-          controlsVisible ? "bottom-24" : "bottom-3",
+          // 68px: sedikit di atas bulatan garis durasi
+          controlsVisible ? "bottom-17" : "bottom-3",
         )}
       />
 

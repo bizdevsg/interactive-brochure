@@ -7,6 +7,7 @@ import { OutlineButton } from "@/components/ui/OutlineButton";
 import { officialLinks, siteConfig } from "@/config/site";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
+import { FitHeight } from "../components/FitHeight";
 import { closingContent as c } from "../data/content";
 
 const iconClass = "size-10 shrink-0";
@@ -91,16 +92,20 @@ export function ClosingSlide() {
   const shown = useReplayOnView(rootRef);
 
   return (
+    // Tablet: diperkecil secukupnya agar muat tanpa digulir (di HP tidak aktif)
+    <FitHeight reserve={8}>
     <motion.div
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4"
+      className="relative pb-4 tab:px-7 tab:pt-10"
     >
+      {/* Tablet: banner di kiri, judul dan tautan di kanan */}
+      <div className="tab:grid tab:grid-cols-[5fr_6fr] tab:items-center tab:gap-10">
       {/* -mx-5: gambar utama melebar sampai tepi layar. Bagian bawahnya sudah transparan. */}
       <motion.div
         {...enter({ y: 60, scale: 0.94 }, 0.35)}
-        className="pointer-events-none -mx-5 pt-[var(--safe-top)]"
+        className="pointer-events-none -mx-5 pt-[var(--safe-top)] min-[480px]:mx-auto min-[480px]:max-w-sm tab:mx-0tab:[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_62%,transparent_100%)]"
       >
         <Image
           src="/images/slide-9/banner.webp"
@@ -112,16 +117,17 @@ export function ClosingSlide() {
         />
       </motion.div>
 
+      <div className="tab:min-w-0">
       <motion.h1
         {...enter({ y: 30 }, 0.45)}
-        className="relative -mt-4 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white"
+        className="relative -mt-4 tab:mt-0 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
       >
         {c.titleLead}
         <span className="block text-gold">{c.titleHighlight}</span>
       </motion.h1>
       <motion.p
         {...enter({ y: 30 }, 0.55)}
-        className="mt-4 text-sm leading-relaxed text-muted"
+        className="mt-4 text-sm leading-relaxed text-muted tab:text-lg"
       >
         {c.description}
       </motion.p>
@@ -134,10 +140,10 @@ export function ClosingSlide() {
             <>
               <look.Icon />
               <span className="min-w-0 flex-1">
-                <span className="block text-[clamp(15px,4.4vw,17px)] font-bold leading-tight">
+                <span className="block text-[clamp(15px,4.4vw,17px)] font-bold leading-tight tab:text-xl">
                   {link.title}
                 </span>
-                <span className="mt-1 block text-[clamp(12.5px,3.6vw,14px)] font-bold leading-tight">
+                <span className="mt-1 block text-[clamp(12.5px,3.6vw,14px)] font-bold leading-tight tab:text-base">
                   {link.subtitle}
                 </span>
               </span>
@@ -197,10 +203,13 @@ export function ClosingSlide() {
         </button>
       </motion.div>
 
-      <div className="mt-16">
+      <div className="mt-16 tab:mt-8">
         <OutlineButton className="!min-h-12 w-full !text-sm" onClick={() => goTo(0)}>
           {c.home}
         </OutlineButton>
+      </div>
+
+      </div>
       </div>
 
       <BottomSheet
@@ -221,5 +230,6 @@ export function ClosingSlide() {
         </p>
       </BottomSheet>
     </motion.div>
+    </FitHeight>
   );
 }

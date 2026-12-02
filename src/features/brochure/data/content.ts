@@ -8,7 +8,7 @@ export const coverContent = {
   titleLead: "Langkah kecil.",
   titleHighlight: "Pemahaman lebih besar.",
   description:
-    "Kenali akun Mini dan Mikro melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
+    "Kenali akun Mikro, Mini, dan Standard melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
   footnote: "Kenali lebih dekat dengan Solid Gold Berjangka",
 };
@@ -35,7 +35,7 @@ export const introContent = {
 /** Judul pendek pada kartu daftar bab di sampul. */
 export const chapterCardTitles: Record<string, string> = {
   ecosystem: "Siapa Saja di Balik Transaksi?",
-  products: "Kenali Akun Mini dan Mikro",
+  products: "Kenali Akun Mikro, Mini, dan Standard",
   simulation: "Saat Harga Bergerak, Apa yang Terjadi?",
   video: "Video & Promo",
   testimonial: "Testimoni Nasabah",
@@ -106,10 +106,10 @@ export const videoContent = {
   titleHighlight: "Promo",
   description:
     "Lihat video pengenalan untuk memahami layanan dan fitur Solid Gold Berjangka.",
-  carouselLabel: "Video",
+  carouselLabel: "Video tutorial",
+  previous: "Sebelumnya",
+  next: "Berikutnya",
   failed: "Video tidak dapat dimuat",
-  previous: "Video sebelumnya",
-  next: "Video berikutnya",
   play: "Putar video",
   /** src: path di public/videos; spasi pada nama file ditulis %20. Video vertikal 9:16. */
   items: [

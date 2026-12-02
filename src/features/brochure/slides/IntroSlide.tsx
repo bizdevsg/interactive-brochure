@@ -12,7 +12,7 @@ import { ChevronUp } from "lucide-react";
 const decorations = [
   {
     src: "/images/icon-bab/1.webp",
-    position: "-right-8 top-12 size-32",
+    position: "-right-8 top-12 size-32 tab:-right-12 tab:top-20 tab:size-56",
     opacity: "opacity-70",
     rotation: "rotate-330",
     fromX: 80,
@@ -20,7 +20,7 @@ const decorations = [
   },
   {
     src: "/images/icon-bab/7.webp",
-    position: "-left-14 top-[52%] size-36",
+    position: "-left-14 top-[52%] size-36 tab:-left-20 tab:size-60",
     opacity: "opacity-70",
     rotation: "rotate-30",
     fromX: -80,
@@ -28,7 +28,8 @@ const decorations = [
   },
   {
     src: "/images/icon-bab/3.webp",
-    position: "-right-9 bottom-24 size-32",
+    position:
+      "-right-9 bottom-24 size-32 tab:-right-14 tab:bottom-40 tab:size-56",
     opacity: "opacity-70",
     rotation: "rotate-330",
     fromX: 80,
@@ -117,6 +118,13 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-top"
       />
+      {/* Layar lebar (tablet): cahaya emas besar di belakang ponsel, melebar sampai tepi layar.
+          Cahaya di gambar bg-intro-fix ikut mengecil bersama lingkarannya, jadi ini pengganti
+          terpisah. Di HP tidak dipakai (gambar sudah cukup). */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[46%] -z-10 hidden aspect-square w-[min(125vw,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(240_177_0/0.42)_0%,rgb(240_177_0/0.18)_38%,transparent_66%)] min-[480px]:block"
+      />
       {decorations.map((item) => (
         <motion.div
           key={item.src}
@@ -138,7 +146,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
       ))}
 
       {/* overflow-clip: isi intro tidak bisa tergeser, sehingga jarak atas tetap utuh */}
-      <div className="flex h-full flex-col overflow-clip px-6 pb-[calc(1rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,7vh,4rem)+var(--safe-top))] text-center">
+      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 tab:px-12 pb-[calc(1rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,7vh,4rem)+var(--safe-top))] text-center">
         {/* 1. Logo turun dari atas, lalu tulisan "Solid" menyusul */}
         <div className="flex flex-col items-center gap-2">
           <motion.div {...enter({ y: -40, scale: 0.6 }, 0.1)}>
@@ -148,13 +156,13 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               width={103}
               height={180}
               priority
-              className="h-14 w-auto"
+              className="h-14 w-auto tab:h-20"
             />
           </motion.div>
 
           <motion.span
             {...enter({ scale: 1.25 }, 0.35)}
-            className="whitespace-nowrap text-[clamp(1.15rem,5.8vw,1.4rem)] font-semibold tracking-wider"
+            className="whitespace-nowrap text-[clamp(1.15rem,5.8vw,1.4rem)] font-semibold tracking-wider tab:text-3xl"
           >
             Solid Gold Berjangka
           </motion.span>
@@ -173,7 +181,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               alt=""
               aria-hidden
               priority
-              className="pointer-events-none absolute left-1/2 top-1/2 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-1/2 top-1/2 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 min-[480px]:w-[min(140cqw,145cqh)]"
             />
             {/* Setelah sampai, ponsel melayang pelan (mati saat reduced motion) */}
             {/* Dua ponsel melayang berlawanan arah: delay -2,5s = setengah putaran
@@ -203,7 +211,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
 
         {/* 3. Judul masuk dari kiri dan kanan, deskripsi dari kiri */}
         <div>
-          <h1 className="text-[clamp(1.4rem,6.8vw,1.75rem)] font-extrabold leading-[1.3] tracking-tight">
+          <h1 className="text-[clamp(1.4rem,6.8vw,1.75rem)] font-extrabold leading-[1.3] tracking-tight tab:text-5xl">
             <motion.span {...enter({ x: "-100%" }, 0.9)} className="block">
               {c.titleLead}
             </motion.span>
@@ -216,7 +224,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           </h1>
           <motion.p
             {...enter({ x: -60 }, 1.3)}
-            className="mt-2 text-[15px] leading-snug text-white"
+            className="mt-2 text-[15px] leading-snug text-white tab:mx-auto tab:mt-4 tab:max-w-2xl tab:text-xl"
           >
             {c.description}
           </motion.p>
@@ -249,7 +257,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         </motion.div>
         <motion.p
           {...enter({}, 1.85)}
-          className="mt-3 text-center text-xs text-muted"
+          className="mt-3 text-center text-xs text-muted tab:text-sm"
         >
           {c.footnote}
         </motion.p>

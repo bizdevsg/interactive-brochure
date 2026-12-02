@@ -20,7 +20,7 @@ export interface SlideMeta {
   nextLabel?: string;
 }
 
-export type ProductId = "mini" | "mikro";
+export type ProductId = "reguler" | "mini" | "mikro";
 
 export interface QuizQuestion {
   id: string;

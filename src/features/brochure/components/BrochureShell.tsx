@@ -27,6 +27,7 @@ import { RiskSlide } from "../slides/RiskSlide";
 import { QuizSlide } from "../slides/QuizSlide";
 import { ClosingSlide } from "../slides/ClosingSlide";
 import { BrochureContext } from "./BrochureContext";
+import { FitHeight } from "./FitHeight";
 import { SlideHeader, SlideNumber } from "./SlideHeader";
 import { SlideNavigation } from "./SlideNavigation";
 
@@ -225,8 +226,10 @@ export function BrochureShell() {
       <MotionConfig reducedMotion="user">
         {/* Pakai dvh agar navigasi bawah tidak tertutup bar browser di HP (PRD §3.3) */}
         <div className="flex min-h-dvh justify-center bg-ink">
+          {/* Latar (gambar, cahaya emas) selebar layar; hanya isinya yang dibatasi max-w-160
+              (header, slide, dan navigasi masing-masing memakai mx-auto + max-w-160). */}
           <main
-            className="relative h-dvh w-full max-w-125 overflow-hidden bg-ink"
+            className="relative h-dvh w-full overflow-hidden bg-ink"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
@@ -236,7 +239,7 @@ export function BrochureShell() {
               alt=""
               fill
               priority
-              className="pointer-events-none object-cover object-bottom"
+              className="pointer-events-none object-cover object-bottom min-[640px]:object-fill"
             />
             <AnimatePresence
               mode={pageMotion.vertical ? "sync" : "wait"}
@@ -282,7 +285,7 @@ export function BrochureShell() {
                     )}
                     {/* grow (bukan min-h-full): hanya mengisi sisa tinggi di bawah header,
                         sehingga slide pendek tidak bisa digulir ke ruang kosong */}
-                    <div className="relative shrink-0 grow">
+                    <div className="relative mx-auto w-full max-w-160 shrink-0 grow">
                       {!bare && (
                         <SlideNumber
                           index={chapterNumber(index)}
@@ -298,11 +301,20 @@ export function BrochureShell() {
                           animate="center"
                           exit="exit"
                           transition={slideEase}
-                          // pb-20 + pb-4 milik slide = 96px, pas di atas tombol navigasi (±92px)
-                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-20"}`}
+                          // pb-14 + pb-4 milik slide = 72px: isi berhenti ±20px di atas tombol navigasi
+                          // (navigasi 68px, puncak tombol 52px dari dasar). Selaras dengan .fade-under-nav.
+                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-14 tab:px-12 tab:pb-16"}`}
                         >
                           {Slide ? (
-                            <Slide />
+                            bare ? (
+                              <Slide />
+                            ) : (
+                              // Tablet: slide diperkecil secukupnya agar muat tanpa digulir.
+                              // reserve 64 = tab:pb-16 di atas (jarak di atas navigasi).
+                              <FitHeight reserve={64}>
+                                <Slide />
+                              </FitHeight>
+                            )
                           ) : (
                             <Placeholder title={meta.title} />
                           )}

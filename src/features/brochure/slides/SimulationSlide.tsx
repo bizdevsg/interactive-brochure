@@ -19,16 +19,19 @@ import { formatNumber, formatPrice, parseNumber } from "@/lib/format";
 import { simulate, type Position } from "@/lib/simulation";
 import { ChapterIntro, ChapterNote } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
-import { products, simulationContent as c } from "../data/products";
+import {
+  simulationProducts as products,
+  simulationContent as c,
+} from "../data/products";
 import { slideMeta } from "../data/slides";
 import type { ProductId } from "../types/brochure";
 
-const DEFAULT_ENTRY = 2350;
-const DEFAULT_EXIT = 2360;
+const DEFAULT_ENTRY = 0;
+const DEFAULT_EXIT = 0;
 const MAX_NIGHTS = 30;
 
 const fieldClass =
-  "mt-2 flex h-11 items-center rounded-2xl border border-gold/25 bg-black/60 focus-within:border-gold";
+  "mt-2 flex h-11 items-center rounded-2xl border border-gold/25 bg-black/60 focus-within:border-gold tab:mt-3 tab:h-14";
 
 /** Kolom harga: bisa diketik, atau digeser 1 USD dengan tombol − dan +. */
 function PriceField({
@@ -48,11 +51,11 @@ function PriceField({
 
   return (
     <div className="min-w-0">
-      <label className="block text-[13px] text-white">
+      <label className="block text-[13px] text-white tab:text-base">
         {label}
         <span className={cn(fieldClass, "pl-3 pr-1")}>
           <input
-            className="w-full min-w-0 flex-1 bg-transparent text-sm font-bold text-white outline-none"
+            className="w-full min-w-0 flex-1 bg-transparent text-sm font-bold text-white outline-none tab:text-lg"
             inputMode="decimal"
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -71,10 +74,10 @@ function PriceField({
               aria-label={`${name} ${label}`}
               disabled={!Number.isFinite(parsed)}
               onClick={() => step(delta)}
-              className="grid h-11 w-8 shrink-0 place-items-center disabled:opacity-40"
+              className="grid h-11 w-8 shrink-0 place-items-center disabled:opacity-40 tab:h-14 tab:w-11"
             >
-              <span className="grid size-5 place-items-center rounded-full bg-gold text-black">
-                <Icon aria-hidden className="size-3.5" strokeWidth={3} />
+              <span className="grid size-5 place-items-center rounded-full bg-gold text-black tab:size-7">
+                <Icon aria-hidden className="size-3.5 tab:size-5" strokeWidth={3} />
               </span>
             </button>
           ))}
@@ -102,7 +105,7 @@ function SelectField({
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-1.5">
-        <label htmlFor={id} className="text-[13px] text-white">
+        <label htmlFor={id} className="text-[13px] text-white tab:text-base">
           {label}
         </label>
         {extra}
@@ -112,7 +115,7 @@ function SelectField({
           id={id}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="size-full appearance-none rounded-2xl bg-transparent pl-3 pr-9 text-sm font-bold text-white outline-none"
+          className="size-full appearance-none rounded-2xl bg-transparent pl-3 pr-9 text-sm font-bold text-white outline-none tab:pl-4 tab:text-lg"
         >
           {options.map((option) => (
             <option key={option} value={option} className="bg-surface">
@@ -122,7 +125,7 @@ function SelectField({
         </select>
         <ChevronDown
           aria-hidden
-          className="pointer-events-none absolute right-3 size-4 text-white"
+          className="pointer-events-none absolute right-3 size-4 text-white tab:size-5"
         />
       </div>
     </div>
@@ -193,7 +196,7 @@ export function SimulationSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-4"
+      className="relative pb-4 pt-4 tab:mx-auto tab:max-w-5xl"
     >
       <ChapterIntro
         label={slideMeta("simulation").category}
@@ -206,10 +209,12 @@ export function SimulationSlide() {
 
       <motion.div
         {...enter({ y: 40 }, 0.65)}
-        className="mt-5 rounded-[1.5rem] border border-gold bg-linear-to-b from-[#1b1710] to-[#0b0906] p-4"
+        className="mt-5 rounded-[1.5rem] border border-gold bg-linear-to-b from-[#1b1710] to-[#0b0906] p-4 tab:mt-6 tab:grid tab:grid-cols-2 tab:items-start tab:gap-8 tab:p-8"
       >
+        {/* Tablet: kiri = pengaturan, kanan = hasil (dua kolom agar tidak terlalu tinggi) */}
+        <div className="tab:min-w-0">
         {/* Pilihan akun */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 tab:gap-3">
           {products.map((item) => {
             const active = productId === item.id;
             return (
@@ -224,32 +229,32 @@ export function SimulationSlide() {
                   setLots(item.spec.lots);
                 }}
                 className={cn(
-                  "relative flex min-h-12 min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black p-3 text-left transition-[border-color,box-shadow,transform] active:scale-95",
+                  "relative flex min-h-12 min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black p-3 text-left transition-[border-color,box-shadow,transform] active:scale-95 tab:min-h-14 tab:p-3",
                   active
                     ? "border-gold shadow-[0_0_14px_rgb(240_177_0/0.4)]"
                     : "border-gold/20",
                 )}
               >
                 <div className="flex items-center justify-between w-full">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <Image
                       src={c.productImages[item.id]}
                       alt=""
-                      className="size-9 shrink-0 object-contain"
+                      className="size-9 shrink-0 object-contain tab:size-10"
                     />
 
                     <span className="min-w-0 leading-tight">
-                      <span className="block text-sm font-bold text-white">
+                      <span className="block text-sm font-bold text-white tab:text-base">
                         {c.productNames[item.id]}
                       </span>
-                      <span className="block text-[0.7rem] text-white/90">
+                      <span className="block text-[0.7rem] text-white/90 tab:text-xs">
                         {item.unitRange}
                       </span>
                     </span>
                   </div>
 
                   {active && (
-                    <span className="grid size-4 place-items-center rounded-full bg-gold text-black">
+                    <span className="ml-1 grid size-4 shrink-0 place-items-center rounded-full bg-gold text-black">
                       <Check aria-hidden className="size-3" strokeWidth={4} />
                     </span>
                   )}
@@ -260,7 +265,7 @@ export function SimulationSlide() {
         </div>
 
         {/* BUY / SELL */}
-        <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1">
+        <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1 tab:mt-5 tab:gap-5 tab:p-1.5">
           {(["BUY", "SELL"] as const).map((choice) => {
             const active = position === choice;
             const Arrow = choice === "BUY" ? ArrowUpRight : ArrowDownRight;
@@ -274,17 +279,17 @@ export function SimulationSlide() {
                   setPosition(choice);
                 }}
                 className={cn(
-                  "min-h-11 min-w-0 rounded-full border py-1 pl-3 pr-2 text-left leading-tight transition-colors",
+                  "min-h-11 min-w-0 rounded-full border py-1 pl-3 pr-2 text-left leading-tight transition-colors tab:min-h-16 tab:pl-6",
                   active
                     ? "border-transparent bg-linear-to-b from-[#ffe680] to-[#f5b81c] text-black"
                     : "border-white/15 bg-black text-white",
                 )}
               >
-                <span className="flex items-center gap-1 text-sm font-bold">
-                  <Arrow aria-hidden className="size-4" strokeWidth={3} />
+                <span className="flex items-center gap-1 text-sm font-bold tab:text-xl">
+                  <Arrow aria-hidden className="size-4 tab:size-6" strokeWidth={3} />
                   {choice}
                 </span>
-                <span className="block pl-5 text-[11px]">
+                <span className="block pl-5 text-[11px] tab:pl-7 tab:text-sm">
                   {choice === "BUY" ? c.buyHint : c.sellHint}
                 </span>
               </button>
@@ -293,7 +298,7 @@ export function SimulationSlide() {
         </div>
 
         {/* Input */}
-        <div className="mt-3.5 grid grid-cols-2 gap-3">
+        <div className="mt-3.5 grid grid-cols-2 gap-3 tab:mt-6 tab:gap-5">
           <PriceField label={c.openLabel} value={entry} onChange={setEntry} />
           <PriceField label={c.closeLabel} value={exit} onChange={setExit} />
           <SelectField
@@ -327,13 +332,14 @@ export function SimulationSlide() {
           />
         </div>
         {nightsHint && (
-          <p className="mt-2 text-xs leading-relaxed text-muted">
+          <p className="mt-2 text-xs leading-relaxed text-muted tab:text-base">
             {c.rolloverHint}
           </p>
         )}
+        </div>
 
         {/* Skenario cepat: harga tutup dihitung dari harga buka */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+        {/* <div className="mt-3.5 flex flex-wrap items-center gap-2">
           <span className="text-[13px] font-bold text-white">
             {c.scenarioLabel}
           </span>
@@ -353,47 +359,47 @@ export function SimulationSlide() {
               {label}
             </button>
           ))}
-        </div>
+        </div> */}
 
         {/* Hasil */}
         <motion.div
           ref={resultRef}
           // Wadah terpisah dari varian "shown" agar denyut bisa dipicu dari tombol
           animate={resultPulse}
-          className="mt-3.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#2a1f08] to-[#14100a] p-4"
+          className="mt-3.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#2a1f08] to-[#14100a] p-4 tab:mt-0 tab:p-6"
           aria-live="polite"
         >
-          <p className="text-[11px] font-bold tracking-wide text-gold">
+          <p className="text-[11px] font-bold tracking-wide text-gold tab:text-sm">
             {c.grossLabel}
           </p>
           {result ? (
             <>
               <p
                 className={cn(
-                  "mt-1 text-[clamp(1.6rem,8vw,2rem)] font-bold leading-tight",
+                  "mt-1 text-[clamp(1.6rem,8vw,2rem)] font-bold leading-tight tab:text-5xl",
                   result.grossPnl < 0 ? "text-red-400" : "text-[#f2c94c]",
                 )}
               >
                 {result.grossPnl > 0 ? "+ " : result.grossPnl < 0 ? "− " : ""}
                 USD {formatPrice(Math.abs(result.grossPnl))}
               </p>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1 text-xs text-muted tab:mt-2 tab:text-base">
                 ({formatNumber(to)} − {formatNumber(from)}) ×{" "}
                 {product.spec.ouncesPerLot} oz × {formatNumber(lots)} lot
               </p>
             </>
           ) : (
-            <p className="mt-2 text-sm text-red-300">{c.invalid}</p>
+            <p className="mt-2 text-sm text-red-300 tab:text-lg">{c.invalid}</p>
           )}
-          <p className="mt-3 flex items-center gap-2.5 text-[13px] leading-snug text-white">
-            <Info aria-hidden className="size-4 shrink-0 text-gold" />
+          <p className="mt-3 flex items-center gap-2.5 text-[13px] leading-snug text-white tab:mt-5 tab:text-base">
+            <Info aria-hidden className="size-4 shrink-0 text-gold tab:size-5" />
             {c.locked}
           </p>
         </motion.div>
       </motion.div>
 
       <motion.div {...enter({ y: 20 }, 0.85)} className="mt-5">
-        <button
+        {/* <button
           type="button"
           onClick={showResult}
           className="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-linear-to-b from-[#ffe680] to-[#fbbc1f] text-[15px] font-bold text-black transition-transform active:scale-95"
@@ -401,11 +407,11 @@ export function SimulationSlide() {
           <Calculator aria-hidden className="size-5" />
           {c.calculate}
           <ChevronRight aria-hidden className="size-4" strokeWidth={3} />
-        </button>
+        </button> */}
         <button
           type="button"
           onClick={() => setMethodOpen(true)}
-          className="mx-auto mt-1 flex min-h-11 items-center gap-1.5 px-3 text-[13px] text-gold"
+          className="mx-auto mt-1 flex min-h-11 items-center gap-1.5 px-3 text-[13px] text-gold tab:min-h-14 tab:text-base"
         >
           <Info aria-hidden className="size-4" />
           {c.methodLink}

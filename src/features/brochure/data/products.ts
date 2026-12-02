@@ -11,7 +11,10 @@ export interface Product {
   /** Judul kolom pada tabel perbandingan */
   shortName: string;
   minOpening: string;
-  unitRange: string;
+  /** Setara rupiah pada kurs tetap; kartu menampilkannya dan memberi tanda * */
+  minOpeningIdr?: string;
+  /** Kosong: baris "Satuan" pada kartu disembunyikan */
+  unitRange?: string;
   verified: boolean;
   /** true: di slide pilihan akun, semua nilainya diganti "Coming Soon" */
   comingSoon?: boolean;
@@ -28,12 +31,38 @@ export interface Product {
   };
 }
 
+/** Urutan tampil: Micro, Mini, Standard (kartu dan kolom tabel mengikuti urutan ini) */
 export const products: Product[] = [
+  {
+    id: "mikro",
+    name: "Micro Account",
+    shortName: "Mikro",
+    comingSoon: false,
+    minOpening: "USD 50,00",
+    unitRange: "0,01 - 0,05 lot",
+    verified: false,
+    spec: {
+      ouncesPerLot: 100,
+      lots: 0.01,
+      marginPerLot: 100,
+      commissionPerLot: null,
+    },
+    rows: {
+      contractSize: "100",
+      minLot: "0,01",
+      maxOpenLot: "0,05",
+      margin: "100",
+      commission: "—",
+      rollover: "0,5",
+      tick: "0,01",
+    },
+  },
   {
     id: "mini",
     name: "Mini Account",
     shortName: "Mini",
-    minOpening: "Rp 5.000.000",
+    comingSoon: false,
+    minOpening: "USD 500,00",
     unitRange: "0,1 - 0,5 lot",
     verified: false,
     spec: {
@@ -53,30 +82,37 @@ export const products: Product[] = [
     },
   },
   {
-    id: "mikro",
-    name: "Micro Account",
-    shortName: "Mikro",
-    comingSoon: true,
-    minOpening: "Rp 500.000",
-    unitRange: "0,01 - 0,05 lot",
+    id: "reguler",
+    name: "Standard Account",
+    shortName: "Standard",
+    comingSoon: false,
+    minOpening: "USD 10.000,00",
+    unitRange: "1 lot - ∞ lot",
     verified: false,
     spec: {
       ouncesPerLot: 100,
-      lots: 0.01,
-      marginPerLot: 100,
-      commissionPerLot: null,
+      lots: 1,
+      marginPerLot: 1000,
+      commissionPerLot: 15,
     },
     rows: {
       contractSize: "100",
-      minLot: "0,01",
-      maxOpenLot: "0,05",
-      margin: "100",
-      commission: "—",
-      rollover: "0,5",
+      minLot: "1",
+      maxOpenLot: "∞",
+      margin: "1.000",
+      commission: "15",
+      rollover: "5",
       tick: "0,01",
     },
   },
 ];
+
+export type SimulationProductId = Exclude<ProductId, "reguler">;
+
+/** Produk yang tersedia di simulasi harga (Standard belum punya data lot) */
+export const simulationProducts = products.filter(
+  (p): p is Product & { id: SimulationProductId } => p.id !== "reguler",
+);
 
 export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
   { key: "contractSize", label: "Ukuran kontrak (oz/lot)" },
@@ -99,21 +135,21 @@ export const productsContent = {
   tempBadge: "SEMENTARA",
   comingSoon: "Coming Soon",
   selected: "Dipilih",
-  note: "Informasi dalam brosur ini dapat diperbarui sesuai kebijakan dan ketentuan yang berlaku.",
+  note: "Fixed Rate: konversi nilai kontrak ditetapkan tetap sebesar USD 1 = IDR 10.000.",
 };
 
 /** Data simulasi edukatif (bukan harga pasar nyata). */
 export const simulationContent = {
   titleLead: "Harga Berubah.",
   titleHighlight: "Apa Dampaknya?",
-  productNames: { mini: "Gold Mini", mikro: "Gold Mikro" } as Record<
-    ProductId,
+  productNames: { mini: "Mini Account", mikro: "Mikro Account" } as Record<
+    SimulationProductId,
     string
   >,
   productImages: {
     mini: "/images/akun-mini.webp",
     mikro: "/images/akun-mikro.webp",
-  } as Record<ProductId, string>,
+  } as Record<SimulationProductId, string>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [
     { move: 10, label: "Naik +10" },

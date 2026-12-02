@@ -17,7 +17,13 @@ export function SlideNumber({
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute right-7 top-0 isolate flex h-[10rem] select-none text-[10rem] font-black italic leading-none text-gold/[0.2]"
+      // Dinaikkan ke pojok kanan atas (±3,25rem di atas batas bawah header) dan ditaruh di belakang
+      // header (-z-10) agar tidak menimpa tombol Risiko. Memudar lewat mask, bukan overlay hitam,
+      // supaya cahaya emas di pojok itu tidak tertutup.
+      // px-[0.3em]: mask memotong isi di batas kotaknya, jadi kotak dilebarkan agar angka yang lebih lebar
+      // (font cadangan di Android, miring) tidak terpotong. -right-5 (-20px) dikurangi padding 0,3em (48px)
+      // = angka tetap 28px dari tepi kanan, sama seperti semula (dulu right-7).
+      className="pointer-events-none absolute -top-[calc(3.25rem+var(--safe-top))] -right-5 px-[0.3em] -z-10 isolate flex h-[10rem] select-none text-[10rem] tab:-top-[calc(4rem+var(--safe-top))] tab:right-12 tab:h-60 tab:text-[15rem] font-black italic leading-none text-gold/[0.2] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]"
     >
       {pad(index)
         .split("")
@@ -47,9 +53,6 @@ export function SlideNumber({
             </AnimatePresence>
           </span>
         ))}
-
-      {/* Overlay di depan angka: memudar ke hitam di bagian bawah agar judul tetap terbaca */}
-      <div className="absolute inset-x-[-0.2em] inset-y-0 z-10 bg-gradient-to-b from-transparent via-transparent to-black" />
     </div>
   );
 }
@@ -57,7 +60,7 @@ export function SlideNumber({
 export function SlideHeader({ index }: { index: number }) {
   const { openRisk } = useBrochure();
   return (
-    <header className="relative px-5 pt-[calc(1.25rem+var(--safe-top))]">
+    <header className="relative mx-auto w-full max-w-160 px-5 pt-[calc(1.25rem+var(--safe-top))] tab:px-12">
       <div className="relative flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Image
@@ -65,21 +68,21 @@ export function SlideHeader({ index }: { index: number }) {
             alt=""
             width={103}
             height={180}
-            className="h-9 w-auto"
+            className="h-9 w-auto tab:h-12"
             priority
           />
-          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide">
+          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide tab:text-2xl">
             Solid Gold Berjangka
           </span>
         </div>
-        <button
+        {/* <button
           type="button"
           onClick={openRisk}
-          className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500"
+          className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:px-5 tab:py-3.5 tab:text-sm"
         >
-          <TriangleExclamationPoint className="h-4" />
+          <TriangleExclamationPoint className="h-4 tab:h-5" />
           <span>Risiko</span>
-        </button>
+        </button> */}
       </div>
       {/* <p className="relative mt-4 text-xs font-bold uppercase tracking-[0.2em] text-muted">
         {pad(chapterNumber(index))} / {CONTENT_SLIDE_COUNT} ·{" "}

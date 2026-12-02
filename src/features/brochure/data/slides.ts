@@ -4,7 +4,7 @@ import type { SlideId, SlideMeta } from "../types/brochure";
 export const SLIDES: SlideMeta[] = [
   { id: "cover", title: "Kenali Sebelum Memulai", category: "" },
   { id: "ecosystem", title: "Siapa berperan di balik transaksi?", category: "KENALI EKOSISTEMNYA" },
-  { id: "products", title: "Kenali Pilihan Akun Solid Gold Berjangka", category: "MINI DAN MIKRO" },
+  { id: "products", title: "Kenali Pilihan Akun Solid Gold Berjangka", category: "MIKRO, MINI, DAN STANDARD" },
   { id: "simulation", title: "Harga Berubah. Apa Dampaknya?", category: "LATIHAN HITUNG" },
   { id: "video", title: "Video & Promo", category: "VIDEO & PROMO" },
   { id: "testimonial", title: "Cerita dari Berbagai Perspektif", category: "CERITA DARI BERBAGAI PERSPEKTIF" },

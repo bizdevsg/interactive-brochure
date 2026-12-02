@@ -91,8 +91,11 @@ export function EcosystemSlide() {
         description={c.description}
       />
 
+      {/* Tablet: diagram di kiri, rincian peran dan catatan di kanan */}
+      <div className="tab:mt-12 tab:grid tab:grid-cols-[3fr_2fr] tab:items-center tab:gap-12">
       {/* Diagram: Anda di tengah, terhubung ke empat peran */}
-      <div className="relative -mx-1 mt-7 aspect-[720/570]">
+      {/* min-[480px]: di kolom lebar, diagram dibatasi 28rem (±ukuran di HP) dan ditengahkan */}
+      <div className="relative -mx-1 mt-7 aspect-[720/570] min-[480px]:mx-auto min-[480px]:max-w-md tab:mx-0 tab:mt-0">
         <svg
           aria-hidden
           viewBox="25 645 720 570"
@@ -140,10 +143,10 @@ export function EcosystemSlide() {
               // margin negatif memangkas ruang kosong bawaan gambar
               className="-mb-2 -mt-3 size-[62%]"
             />
-            <span className="text-[13px] font-bold text-white">
+            <span className="text-[13px] font-bold text-white tab:text-lg">
               {c.customer.name}
             </span>
-            <span className="w-3/4 text-[13px] leading-tight text-gold">
+            <span className="w-3/4 text-[13px] leading-tight text-gold tab:text-lg">
               {c.customer.role}
             </span>
           </div>
@@ -190,8 +193,9 @@ export function EcosystemSlide() {
         })}
       </div>
 
+      <div className="tab:min-w-0">
       {/* Rincian peran terpilih */}
-      <motion.div {...enter({ y: 30 }, 1.6)} className="mt-6">
+      <motion.div {...enter({ y: 30 }, 1.6)} className="mt-6 tab:mt-0">
         <div aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.article
@@ -201,20 +205,20 @@ export function EcosystemSlide() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
               className={cn(
-                "mx-auto flex items-center gap-3 rounded-[1.4rem] px-4 py-3.5",
+                "mx-auto flex items-center gap-3 rounded-[1.4rem] px-4 py-3.5 tab:gap-6 tab:px-8 tab:py-7",
                 goldFrame,
               )}
             >
               <RoleIcon
                 image={role.image}
                 Icon={fallbackIcons[role.id]}
-                className="-mx-1.5 size-16 shrink-0"
+                className="-mx-1.5 size-16 shrink-0 tab:size-24"
               />
               <div className="min-w-0 flex-1">
-                <h2 className="text-sm font-bold leading-tight text-white">
+                <h2 className="text-sm font-bold leading-tight text-white tab:text-xl">
                   {role.title}
                 </h2>
-                <p className="mt-1 text-[13px] leading-tight text-muted">
+                <p className="mt-1 text-[13px] leading-tight text-muted tab:mt-2 tab:text-lg tab:leading-snug">
                   {role.body}
                 </p>
                 {!role.verified && (
@@ -229,6 +233,8 @@ export function EcosystemSlide() {
       </motion.div>
 
       <ChapterNote delay={1.75}>{c.note}</ChapterNote>
+      </div>
+      </div>
     </motion.div>
   );
 }
