@@ -25,7 +25,7 @@ function CardFace({ entry }: { entry: Testimonial }) {
           />
         </span>
       )}
-      {/* <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold/60 bg-black/70 px-2 py-0.5 text-[9px] font-bold tracking-[0.12em] text-[#f8d56b]">
+      {/* <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold/60 bg-black/70 px-2 py-0.5 text-t9 font-bold tracking-[0.12em] text-[#f8d56b]">
         {c.cardBadge}
       </span> */}
       <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
@@ -45,7 +45,7 @@ function CardFace({ entry }: { entry: Testimonial }) {
         <span className="mt-1.5 block text-center text-xs font-bold text-white tab:text-2xl">
           {entry.name}
         </span>
-        <span className="block text-center text-[10px] text-white/80 tab:text-base">
+        <span className="block text-center text-t10 text-white/80 tab:text-base">
           {entry.role}
         </span>
       </span>
@@ -109,19 +109,20 @@ export function TestimonialSlide() {
         // header + judul + jarak ±330px, blok penutup ±123px, jarak di atas navigasi 72px,
         // ditambah ±14px cadangan = 25rem. Lebar dibatasi 70%; kartu samping tetap mengintip ±50px.
         // Di layar tinggi, batas lebar inilah yang menentukan ukuran kartu.
-        // Sisa tinggi layar (100dvh dikurangi 25rem di luar kartu dan 23,25rem tinggi kartu = 48,25rem)
-        // dibagi rata di atas dan di bawah carousel agar tidak menumpuk kosong di bawah.
-        className="my-[max(0px,calc((100dvh-48.25rem)/2.2))]"
+        // Sisa tinggi layar (100dvh dikurangi ±27rem di luar kartu dan 23,25rem tinggi kartu = 50,25rem;
+        // blok penutup di tablet sedikit lebih tinggi karena teksnya dibesarkan) dibagi rata di atas
+        // dan di bawah carousel agar tidak menumpuk kosong di bawah.
+        className="my-[max(0px,calc((100dvh-50.25rem)/2.2))]"
         cardClassName="aspect-2/3 w-[min(70%,15.5rem,calc((100dvh-25rem-var(--safe-top))*2/3))] tab:w-[min(50%,calc((100dvh-31rem-var(--safe-top))*2/3))]"
       />
 
-      <div className="mt-3 flex items-center gap-2 tab:mt-6 tab:gap-6">
+      <div className="mt-3 flex items-center gap-2 fit:gap-4 tab:mt-6 tab:gap-6">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
-          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white tab:text-3xl">
+          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
             {c.closingLead}
             <span className="block text-gold">{c.closingHighlight}</span>
           </h2>
-          <p className="mt-1 text-[13px] leading-snug text-muted tab:mt-2 tab:text-lg">
+          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:mt-2 tab:text-lg">
             {c.closingBody}
           </p>
         </motion.div>
@@ -135,7 +136,7 @@ export function TestimonialSlide() {
             alt=""
             width={512}
             height={341}
-            className="h-auto w-[clamp(6rem,32vw,8rem)] tab:w-52 drop-shadow-[0_8px_18px_rgb(240_177_0/0.35)] rotate-12"
+            className="h-auto w-[clamp(6rem,32vw,8rem)] fit:w-40 tab:w-52 drop-shadow-[0_8px_18px_rgb(240_177_0/0.35)] rotate-12"
           />
         </motion.div>
       </div>

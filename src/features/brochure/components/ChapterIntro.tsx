@@ -15,6 +15,7 @@ export function ChapterIntro({
   description,
   stacked = false,
   descriptionClassName,
+  titleClassName,
 }: {
   label: string;
   lead: string;
@@ -23,6 +24,8 @@ export function ChapterIntro({
   /** true: bagian emas selalu di baris sendiri; false: mengalir mengikuti lebar */
   stacked?: boolean;
   descriptionClassName?: string;
+  /** Kelas tambahan untuk judul, mis. padding kanan agar tidak menimpa gambar di sisi kanan */
+  titleClassName?: string;
 }) {
   return (
     <>
@@ -34,7 +37,12 @@ export function ChapterIntro({
         {label}
       </motion.div> */}
 
-      <h1 className="mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:mt-5 tab:text-5xl">
+      <h1
+        className={cn(
+          "mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:mt-5 tab:text-5xl",
+          titleClassName,
+        )}
+      >
         {stacked ? (
           <>
             <motion.span {...enter({ x: -80 }, 0.15)} className="block">
@@ -79,7 +87,7 @@ export function ChapterNote({
 }) {
   return (
     <motion.div {...enter({ y: 30 }, delay)}>
-      <div className="mt-4 flex gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-[13px] backdrop-blur-lg leading-relaxed tab:p-6 tab:text-base">
+      <div className="mt-4 flex gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-t13 backdrop-blur-lg leading-relaxed tab:p-6 tab:text-base">
         <p className="text-white">{children}</p>
       </div>
     </motion.div>

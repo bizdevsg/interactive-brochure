@@ -50,7 +50,7 @@ export function QuizOption({
       >
         {result === "wrong" ? <X className="size-4" /> : (checked || result === "correct") && <Check className="size-4" />}
       </span>
-      <span className="flex-1 text-[15px] font-semibold leading-snug">{label}</span>
+      <span className="flex-1 text-t15 font-semibold leading-snug">{label}</span>
       {result === "correct" && <span className="text-xs font-bold text-gold">Benar</span>}
       {result === "wrong" && <span className="text-xs font-bold text-danger">Kurang tepat</span>}
     </label>

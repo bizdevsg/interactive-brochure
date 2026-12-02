@@ -44,7 +44,7 @@ export function ExpandableCard({ number, title, tagline, badge, open, onToggle, 
       </button>
       <div id={panelId} role="region" aria-label={title} className="expand" data-open={open}>
         <div>
-          <div className="px-4 pb-4 pl-[3.25rem] text-[15px] leading-relaxed text-muted">{children}</div>
+          <div className="px-4 pb-4 pl-[3.25rem] text-t15 leading-relaxed text-muted">{children}</div>
         </div>
       </div>
     </div>

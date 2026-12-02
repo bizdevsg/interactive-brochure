@@ -143,10 +143,10 @@ export function EcosystemSlide() {
               // margin negatif memangkas ruang kosong bawaan gambar
               className="-mb-2 -mt-3 size-[62%]"
             />
-            <span className="text-[13px] font-bold text-white tab:text-lg">
+            <span className="text-t13 font-bold text-white tab:text-lg">
               {c.customer.name}
             </span>
-            <span className="w-3/4 text-[13px] leading-tight text-gold tab:text-lg">
+            <span className="w-3/4 text-t13 leading-tight text-gold tab:text-lg">
               {c.customer.role}
             </span>
           </div>
@@ -164,30 +164,45 @@ export function EcosystemSlide() {
               })}
               className={cn("absolute w-[23.4%]", cardPositions[item.id])}
             >
-              <button
-                type="button"
-                aria-pressed={active}
-                aria-label={item.title}
-                onClick={() => setSelected(item.id)}
-                className={cn(
-                  "grid aspect-square w-full place-items-center rounded-[22%] transition-transform active:scale-95",
-                  goldFrame,
-                )}
+              {/* Peran yang tidak dipilih melayang pelan (mengajak diketuk); durasi dan fase tiap kartu
+                  dibuat berbeda agar tidak serempak. Wadah tersendiri agar transform animasi tidak
+                  bertabrakan dengan efek tekan tombol dan animasi masuk. Mati saat "kurangi gerakan". */}
+              <div
+                className={cn(!active && "float-slow")}
+                style={
+                  active
+                    ? undefined
+                    : {
+                        animationDuration: `${3.4 + (i % 3) * 0.6}s`,
+                        animationDelay: `-${(i * 1.3) % 4}s`,
+                      }
+                }
               >
-                {/* Peran yang tidak dipilih diredupkan, bingkainya tetap emas */}
-                <span
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={item.title}
+                  onClick={() => setSelected(item.id)}
                   className={cn(
-                    "grid size-[86%] place-items-center transition-opacity",
-                    !active && "opacity-45",
+                    "grid aspect-square w-full place-items-center rounded-[22%] transition-transform active:scale-95",
+                    goldFrame,
                   )}
                 >
-                  <RoleIcon
-                    image={item.image}
-                    Icon={fallbackIcons[item.id]}
-                    className="size-full"
-                  />
-                </span>
-              </button>
+                  {/* Peran yang tidak dipilih diredupkan, bingkainya tetap emas */}
+                  <span
+                    className={cn(
+                      "grid size-[86%] place-items-center transition-opacity",
+                      !active && "opacity-45",
+                    )}
+                  >
+                    <RoleIcon
+                      image={item.image}
+                      Icon={fallbackIcons[item.id]}
+                      className="size-full"
+                    />
+                  </span>
+                </button>
+              </div>
             </motion.div>
           );
         })}
@@ -218,11 +233,11 @@ export function EcosystemSlide() {
                 <h2 className="text-sm font-bold leading-tight text-white tab:text-xl">
                   {role.title}
                 </h2>
-                <p className="mt-1 text-[13px] leading-tight text-muted tab:mt-2 tab:text-lg tab:leading-snug">
+                <p className="mt-1 text-t13 leading-tight text-muted tab:mt-2 tab:text-lg tab:leading-snug">
                   {role.body}
                 </p>
                 {!role.verified && (
-                  <span className="mt-2 inline-block rounded-full border border-gold/40 px-2 text-[9px] font-bold leading-4 tracking-wider text-gold/80">
+                  <span className="mt-2 inline-block rounded-full border border-gold/40 px-2 text-t9 font-bold leading-4 tracking-wider text-gold/80">
                     {c.verifyBadge}
                   </span>
                 )}

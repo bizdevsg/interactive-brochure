@@ -32,6 +32,47 @@
   --font-sans: var(--font-brand);
 }
 
+/*
+ * Ukuran teks kecil yang dulu ditulis text-[13px] dst., kini jadi token (text-t13, ...) supaya
+ * nilainya bisa dibesarkan di tablet lewat variabel CSS (lihat blok @media di bawah).
+ */
+@theme {
+  --text-t7: 0.7rem;
+  --text-t9: 9px;
+  --text-t10: 10px;
+  --text-t11: 11px;
+  --text-t13: 13px;
+  --text-t15: 15px;
+  --text-t17: 17px;
+}
+
+/*
+ * Tablet (lebar >= 600px dan tinggi >= 700px, sama dengan FitHeight): layout tetap seperti HP,
+ * tapi teks dibesarkan ±12% (token di atas, ukuran bawaan Tailwind, dan judul h1 lewat zoom).
+ * FitHeight tetap menyusutkan slide bila isinya jadi terlalu tinggi.
+ */
+@media (min-width: 600px) and (min-height: 700px) {
+  :root {
+    --text-t7: 0.8rem;
+    --text-t9: 10px;
+    --text-t10: 11px;
+    --text-t11: 12.5px;
+    --text-t13: 14.5px;
+    --text-t15: 17px;
+    --text-t17: 19px;
+    --text-xs: 0.84rem;
+    --text-sm: 0.98rem;
+    --text-base: 1.12rem;
+    --text-lg: 1.26rem;
+    --text-xl: 1.4rem;
+    --text-3xl: 2.1rem;
+  }
+
+  main h1 {
+    zoom: 1.12;
+  }
+}
+
 html,
 body {
   background: #000000;
@@ -163,6 +204,9 @@ body::-webkit-scrollbar,
  */
 @custom-variant tab (@media (min-width: 100000px));
 
+/* Varian untuk penyesuaian ringan khusus tablet (layout tetap HP): rapatkan spasi, bukan teks */
+@custom-variant fit (@media (min-width: 600px) and (min-height: 700px));
+
 /* Accordion tanpa animasi layout berat: grid-rows trick */
 .expand {
   display: grid;
@@ -185,8 +229,8 @@ dialog.sheet {
   max-width: 64.5rem;
   max-height: 85dvh;
   background: transparent;
-  /* Selebar kolom brosur (40rem = 640px, lihat max-w-160 di BrochureShell) */
-  max-width: min(40rem, 100%);
+  /* Popup tidak perlu selebar kolom brosur (640px): 30rem = 480px, cukup agar isinya tidak terlalu besar di tablet */
+  max-width: min(30rem, 100%);
   color: inherit;
   padding: 0;
   border: 0;

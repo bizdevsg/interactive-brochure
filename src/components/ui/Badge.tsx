@@ -13,7 +13,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]",
+        "inline-flex items-center rounded-full border px-2.5 py-1 text-t10 font-bold uppercase tracking-[0.14em]",
         tone === "gold" ? "border-gold/50 text-gold" : "border-danger/60 text-danger",
         className,
       )}

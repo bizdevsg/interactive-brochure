@@ -116,7 +116,8 @@ export const videoContent = {
     {
       id: "tutorial-1",
       title: "Mulai Registrasi Akun Solid Gold Berjangka",
-      summary: "Ikuti langkah-langkah pendaftaran akun Solid Gold Berjangka dengan mudah.",
+      summary:
+        "Ikuti langkah-langkah pendaftaran akun Solid Gold Berjangka dengan mudah.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.webm",
     },
     // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
@@ -248,7 +249,8 @@ export const costContent = {
   faqs: [
     {
       id: "beda",
-      question: "Apa perbedaan Solid Gold Berjangka Mini dan aplikasi Solid Gold Berjangka?",
+      question:
+        "Apa perbedaan Solid Gold Berjangka Mini dan aplikasi Solid Gold Berjangka?",
       answer:
         "Solid Gold Berjangka adalah aplikasinya, sedangkan Solid Gold Berjangka Mini merujuk pada pilihan akun yang diperkenalkan brosur ini. Periksa rincian terbaru melalui kanal resmi.",
     },
@@ -343,13 +345,15 @@ export const quizContent = {
   qrTitle: "Download Aplikasi Solid Gold Berjangka",
   qrAlt: "Kode QR untuk mengunduh aplikasi Solid Gold Berjangka",
   qrDescription:
-    "Untuk login atau registrasi akun, silakan download aplikasi Solid Gold Berjangka terlebih dahulu melalui store pilihan Anda.",};
+    "Untuk login atau registrasi akun, silakan download aplikasi Solid Gold Berjangka terlebih dahulu melalui store pilihan Anda.",
+};
 
 export const closingContent = {
-  titleLead: "Terhubung dengan",
-  titleHighlight: "Solid Gold Berjangka",
+  titleLead: "Solid Gold",
+  titleHighlight: "Hub",
   description:
     "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi Solid Gold Berjangka.",
+  socialLabel: "Media sosial resmi",
   legal: {
     cta: "Baca informasi hukum lengkap",
     title: "Informasi hukum",

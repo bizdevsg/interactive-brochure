@@ -107,12 +107,8 @@ export const products: Product[] = [
   },
 ];
 
-export type SimulationProductId = Exclude<ProductId, "reguler">;
-
-/** Produk yang tersedia di simulasi harga (Standard belum punya data lot) */
-export const simulationProducts = products.filter(
-  (p): p is Product & { id: SimulationProductId } => p.id !== "reguler",
-);
+/** Akun yang bisa dipilih di simulasi harga: semua akun, urut sama dengan slide Produk */
+export const simulationProducts = products;
 
 export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
   { key: "contractSize", label: "Ukuran kontrak (oz/lot)" },
@@ -142,14 +138,17 @@ export const productsContent = {
 export const simulationContent = {
   titleLead: "Harga Berubah.",
   titleHighlight: "Apa Dampaknya?",
-  productNames: { mini: "Mini Account", mikro: "Mikro Account" } as Record<
-    SimulationProductId,
-    string
-  >,
+  accountLabel: "Jenis akun",
+  productNames: {
+    mikro: "Mikro Account",
+    mini: "Mini Account",
+    reguler: "Standard Account",
+  } as Record<ProductId, string>,
+  /** Gambar kecil per akun di pemilih akun; akun tanpa gambar memakai ikon cadangan. */
   productImages: {
-    mini: "/images/akun-mini.webp",
     mikro: "/images/akun-mikro.webp",
-  } as Record<SimulationProductId, string>,
+    mini: "/images/akun-mini.webp",
+  } as Partial<Record<ProductId, string>>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [
     { move: 10, label: "Naik +10" },
@@ -175,16 +174,15 @@ export const simulationContent = {
   practiceDescription:
     "Simulasikan posisi BUY dan SELL untuk memahami bagaimana perubahan harga memengaruhi hasil transaksi.",
   practiceNotice:
-    "Latihan hitung. Harga contoh bersifat hipotetis, bukan saran dan bukan harga pasar. Tidak ada order sungguhan yang dikirim.",
-  buyHint: "Beli, profit bila harga naik",
-  sellHint: "Jual, profit bila harga turun",
+    "Simulasi perhitungan menggunakan harga ilustrasi, bukan harga pasar aktual atau rekomendasi transaksi.",
+  buyHint: "Entry",
+  sellHint: "Entry",
   openLabel: "Harga buka (USD/oz)",
   closeLabel: "Harga tutup (USD/oz)",
   lotLabel: "Lot",
   rolloverLabel: "Malam rollover",
   grossLabel: "SELISIH KOTOR · CONTOH",
-  locked:
-    "Belum termasuk komisi, rollover, dan pajak. Hasil bersih belum dapat dihitung karena parameter biaya belum diverifikasi.",
+  locked: "Belum termasuk komisi, rollover, pajak, dan biaya lainnya.",
   invalid:
     "Masukkan harga positif, lot dalam rentang produk, dan malam rollover berupa bilangan bulat nol atau lebih.",
   methodTitle: "CARA MENGHITUNG",

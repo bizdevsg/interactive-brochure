@@ -65,7 +65,7 @@ function FaqList() {
         onClose={() => setActiveId(null)}
         title={faq.question}
       >
-        <p className="text-[15px] leading-relaxed text-muted">{faq.answer}</p>
+        <p className="text-t15 leading-relaxed text-muted">{faq.answer}</p>
       </BottomSheet>
     </motion.section>
   );
@@ -131,17 +131,20 @@ export function CostSlide() {
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setOpenId(open ? null : item.id)}
-                  className="flex w-full items-center gap-3 px-3.5 py-3 text-left tab:gap-5 tab:px-8 tab:py-10"
+                  className="flex w-full items-center gap-3 px-3.5 py-3 fit:py-3.5 text-left tab:gap-5 tab:px-8 tab:py-10"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold tab:size-16">
-                    <Image src={item.icon} alt="" className="size-7 tab:size-10" />
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold tab:size-16">
+                    <Image
+                      src={item.icon}
+                      alt=""
+                      className="size-10 tab:size-10"
+                    />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-bold leading-tight text-white tab:text-xl">
+                    <span className="block text-t13 fit:text-lg font-bold leading-tight text-white tab:text-xl">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block text-[13px] leading-tight text-gold tab:mt-1 tab:text-lg">
-
+                    <span className="mt-0.5 block text-t13 fit:text-base leading-tight text-gold tab:mt-1 tab:text-lg">
                       {item.tagline}
                     </span>
                   </span>
@@ -167,7 +170,7 @@ export function CostSlide() {
                 }}
                 className="overflow-hidden"
               >
-                <p className="whitespace-pre-line pb-4 pl-18.5 pr-4 text-[13px] leading-snug text-muted tab:pb-8 tab:pl-29 tab:pr-8 tab:text-lg">
+                <p className="whitespace-pre-line pb-4 pl-18.5 pr-4 text-t13 fit:text-base leading-snug text-muted tab:pb-8 tab:pl-29 tab:pr-8 tab:text-lg">
                   {item.body}
                 </p>
               </motion.div>

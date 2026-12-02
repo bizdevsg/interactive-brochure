@@ -224,7 +224,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           </h1>
           <motion.p
             {...enter({ x: -60 }, 1.3)}
-            className="mt-2 text-[15px] leading-snug text-white tab:mx-auto tab:mt-4 tab:max-w-2xl tab:text-xl"
+            className="mt-2 text-t15 leading-snug text-white tab:mx-auto tab:mt-4 tab:max-w-2xl tab:text-xl"
           >
             {c.description}
           </motion.p>

@@ -37,7 +37,7 @@ export function ProductsSlide() {
 
       {/* Tablet: kartu akun ditumpuk di kiri, tabel di kanan (lebih rendah, memakai lebar layar) */}
       <div className="tab:mt-8 tab:grid tab:grid-cols-[2fr_3fr] tab:items-start tab:gap-8">
-        <div className="mt-5 grid grid-cols-2 gap-2.5 tab:mt-0 tab:grid-cols-1 tab:gap-4">
+        <div className="mt-5 fit:mt-4 grid grid-cols-2 gap-2.5 tab:mt-0 tab:grid-cols-1 tab:gap-4">
           {products.map((product, i) => {
             const active = selected === product.id;
             return (
@@ -63,7 +63,7 @@ export function ProductsSlide() {
                   disabled={product.comingSoon}
                   onClick={() => setSelected(product.id)}
                   className={cn(
-                    "flex h-full w-full flex-col items-start rounded-[1.25rem] border border-gold/50 px-3.5 py-3.5 text-left transition-[box-shadow,transform] active:scale-95 tab:rounded-3xl tab:px-6 tab:py-5",
+                    "flex h-full w-full flex-col items-start rounded-[1.25rem] border border-gold/50 px-3.5 py-3.5 fit:py-2.5 text-left transition-[box-shadow,transform] active:scale-95 tab:rounded-3xl tab:px-6 tab:py-5",
                     // Kartu terpilih dibedakan dengan bingkai tebal dan cahaya
                     active &&
                       "ring-1 ring-gold shadow-[0_0_20px_rgb(240_177_0/0.35)]",
@@ -74,13 +74,13 @@ export function ProductsSlide() {
                 >
                   <span
                     className={cn(
-                      "text-[17px] font-bold leading-tight tab:text-2xl",
+                      "text-t17 font-bold leading-tight tab:text-2xl",
                       product.comingSoon ? "text-muted" : "text-white",
                     )}
                   >
                     {product.name}
                   </span>
-                  <span className="mt-2 text-[10px] font-bold text-muted/70 tab:mt-4 tab:text-xs">
+                  <span className="mt-2 text-t10 font-bold text-muted/70 tab:mt-4 tab:text-xs">
                     {c.minOpeningLabel}
                   </span>
                   <span className="mt-1 whitespace-nowrap text-[clamp(1.15rem,6vw,1.45rem)] font-bold leading-tight text-[#f2c94c] tab:text-3xl">
@@ -90,18 +90,18 @@ export function ProductsSlide() {
                     )}
                   </span>
                   {product.minOpeningIdr && (
-                    <span className="mt-1 text-[13px] font-bold text-muted tab:text-base">
+                    <span className="mt-1 text-t13 font-bold text-muted tab:text-base">
                       {product.minOpeningIdr}
                     </span>
                   )}
                   {(product.comingSoon || product.unitRange) && (
-                    <span className="mt-2 text-[13px] text-muted tab:text-base">
+                    <span className="mt-2 text-t13 text-muted tab:text-base">
                       {c.unitLabel}{" "}
                       {product.comingSoon ? c.comingSoon : product.unitRange}
                     </span>
                   )}
                   {/* {!product.verified && (
-                  <span className="mt-2 rounded-full border border-gold/40 px-2 text-[9px] font-bold leading-4 tracking-wider text-gold/80">
+                  <span className="mt-2 rounded-full border border-gold/40 px-2 text-t9 font-bold leading-4 tracking-wider text-gold/80">
                     {c.tempBadge}
                   </span>
                 )} */}
@@ -113,31 +113,30 @@ export function ProductsSlide() {
 
         <motion.div
           {...enter({ y: 40 }, 0.75)}
-          className="mt-5 overflow-hidden rounded-[1.25rem] border border-gold bg-[#17130d] tab:mt-0 tab:rounded-3xl"
+          className="mt-5 fit:mt-4 overflow-hidden rounded-[1.25rem] border border-gold/40 bg-linear-to-b from-[#1c1810] to-[#0d0b07] tab:mt-0 tab:rounded-3xl"
         >
           <table className="w-full table-fixed text-left">
-            <thead className="bg-[#f7d117] text-[13px] uppercase text-black tab:text-base">
+            {/* Judul emas tipis menggantikan bar kuning solid; nama akun yang dipilih */}
+            <caption className="px-4 pb-2.5 pt-3.5 text-left fit:pt-3 tab:px-6 tab:pt-5">
+              <motion.span
+                key={selectedProduct.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2 }}
+                className="block text-t13 font-bold uppercase tracking-[0.14em] text-gold tab:text-base"
+              >
+                {selectedProduct.name}
+              </motion.span>
+              <span
+                aria-hidden
+                className="mt-2.5 block h-px w-full bg-linear-to-r from-gold/70 via-gold/25 to-transparent"
+              />
+            </caption>
+            {/* Header kolom tetap ada untuk pembaca layar, tidak ditampilkan */}
+            <thead className="sr-only">
               <tr>
-                <th
-                  scope="col"
-                  className="py-3 pl-4 pr-2 font-bold tab:py-4 tab:pl-6"
-                >
-                  {c.parameterLabel}
-                </th>
-                <th
-                  scope="col"
-                  className="w-28 py-3 pr-4 text-right text-[13px] font-bold tab:w-40 tab:py-4 tab:pr-6 tab:text-base"
-                >
-                  <motion.span
-                    key={selectedProduct.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                    className="inline-block"
-                  >
-                    {selectedProduct.shortName}
-                  </motion.span>
-                </th>
+                <th scope="col">{c.parameterLabel}</th>
+                <th scope="col">{selectedProduct.shortName}</th>
               </tr>
             </thead>
             <tbody>
@@ -145,17 +144,17 @@ export function ProductsSlide() {
                 <motion.tr
                   key={row.key}
                   {...enter({}, 0.95 + i * 0.07, { duration: 0.4 })}
-                  className="border-t border-gold/20"
+                  className="border-t border-gold/10 first:border-t-0"
                 >
                   <th
                     scope="row"
-                    className="py-3 pl-4 pr-2 text-[13px] font-normal leading-snug text-muted tab:py-4 tab:pl-6 tab:text-base"
+                    className="py-3 fit:py-2 pl-4 pr-2 text-t13 font-normal leading-snug text-muted tab:py-4 tab:pl-6 tab:text-base"
                   >
                     {row.label}
                   </th>
                   <td
                     className={cn(
-                      "py-3 pr-4 text-right text-sm font-bold text-white tab:py-4 tab:pr-6 tab:text-lg",
+                      "py-3 fit:py-2 pr-4 text-right text-sm font-bold text-[#f2c94c] tab:py-4 tab:pr-6 tab:text-lg",
                       selectedProduct.comingSoon && "text-gold",
                     )}
                   >

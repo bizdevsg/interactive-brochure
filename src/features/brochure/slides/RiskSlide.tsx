@@ -53,7 +53,7 @@ export function RiskSlide() {
         <div className="min-w-0 flex-1">
           <h2
             id="risk-statement-title"
-            className="text-[13px] font-bold leading-tight text-white tab:text-xl"
+            className="text-t13 font-bold leading-tight text-white tab:text-xl"
           >
             {c.statementTitle}
           </h2>
@@ -74,10 +74,10 @@ export function RiskSlide() {
               <Image src={item.icon} alt="" className="size-10 tab:size-14" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="text-[13px] font-bold leading-tight text-white tab:text-xl">
+              <h2 className="text-t13 font-bold leading-tight text-white tab:text-xl">
                 {item.title}
               </h2>
-              <p className="mt-1 text-[13px] leading-tight text-gold tab:text-lg">
+              <p className="mt-1 text-t13 leading-tight text-gold tab:text-lg">
                 {item.tagline}
               </p>
               <p className="mt-1 text-xs leading-snug text-muted tab:mt-2 tab:text-lg">

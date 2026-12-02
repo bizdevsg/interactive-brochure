@@ -348,7 +348,7 @@ export function BrochureShell() {
               onClose={() => setRiskOpen(false)}
               title={globalRiskSheet.title}
             >
-              <p className="text-[15px] leading-relaxed text-muted">
+              <p className="text-t15 leading-relaxed text-muted">
                 {riskContent.statement}
               </p>
               <GoldButton

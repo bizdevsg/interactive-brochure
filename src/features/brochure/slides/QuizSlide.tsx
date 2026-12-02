@@ -58,6 +58,8 @@ export function QuizSlide() {
           description={c.description}
           // Ruang kanan disisakan untuk gambar clipboard
           descriptionClassName="pr-32"
+          // Di kolom lebar judul tidak boleh sampai ke area gambar (di HP sudah pecah dua baris)
+          titleClassName="min-[480px]:pr-36"
         />
         <motion.div
           {...enter({ x: 60, scale: 0.8 }, 0.4)}
@@ -78,7 +80,7 @@ export function QuizSlide() {
         {...enter({ y: 30 }, 0.5)}
         className={`${cardStyle} mt-6 px-3.5 pb-3 pt-3 tab:mt-8 tab:px-8 tab:pb-7 tab:pt-7`}
       >
-        <div className="flex items-center justify-between gap-3 text-[13px] font-bold tab:text-xl">
+        <div className="flex items-center justify-between gap-3 text-t13 font-bold tab:text-xl">
           <span id="readiness-label" className="text-white">
             {c.progressLabel}
           </span>
@@ -131,7 +133,7 @@ export function QuizSlide() {
                 />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-bold leading-tight text-white tab:text-xl">
+                <span className="block text-t13 font-bold leading-tight text-white tab:text-xl">
                   {item.title}
                 </span>
                 <span className="mt-1 block text-xs leading-tight text-muted tab:mt-2 tab:text-lg">
@@ -175,11 +177,11 @@ export function QuizSlide() {
             className="size-55 [image-rendering:pixelated]"
           />
         </div>
-        <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
+        <p className="mt-4 text-center text-t13 leading-relaxed text-muted">
           {c.qrDescription}
         </p>
         {/* Di HP, QR di layar sendiri sulit dipindai: tombol toko jadi jalan utamanya */}
-        <ul className="mt-5 grid grid-cols-2 gap-3">
+        <ul className="mx-auto mt-5 grid max-w-xs grid-cols-2 gap-3">
           {stores.map(({ id, alt, image, height, href }) => (
             <li key={id}>
               <a

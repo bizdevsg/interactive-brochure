@@ -23,7 +23,7 @@ export const officialLinks: OfficialLink[] = [
   {
     id: "website",
     title: "Website Resmi",
-    subtitle: "Baca informasi hukum lengkap",
+    subtitle: "Informasi dari kanal resmi",
     href: "https://sg-berjangka.com/id",
   },
   {
@@ -37,6 +37,28 @@ export const officialLinks: OfficialLink[] = [
     title: "Unduh untuk iOS",
     subtitle: "App Store",
     href: "https://apps.apple.com/id/app/solid/id6756168987?l=id",
+  },
+];
+
+/** Akun sosial media resmi. href null = alamat belum diverifikasi (UI menampilkan penjelasan, bukan tautan karangan). */
+export const socialLinks: OfficialLink[] = [
+  {
+    id: "tiktok",
+    title: "TikTok",
+    subtitle: "",
+    href: "https://www.tiktok.com/@solid.prime",
+  },
+  {
+    id: "instagram",
+    title: "Instagram",
+    subtitle: "",
+    href: "https://www.instagram.com/solidgoldberjangka.official/",
+  },
+  {
+    id: "youtube",
+    title: "YouTube",
+    subtitle: "",
+    href: "https://www.youtube.com/@Ptsolidgoldberjangka",
   },
 ];
 

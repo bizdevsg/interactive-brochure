@@ -40,7 +40,7 @@ export function CoverSlide() {
       aria-label="Sampul"
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 tab:pb-24"
+      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 fit:pb-28 tab:pb-24"
     >
       {/* Hero berada di belakang header dan judul, memudar ke hitam di tepinya */}
       {/* overflow-hidden: foto yang diperbesar saat animasi tidak melewati gradien tepi */}
@@ -109,7 +109,7 @@ export function CoverSlide() {
         </motion.div>
       </header>
 
-      <div className="px-6 pt-52 tab:max-w-xl tab:px-12 tab:pt-24">
+      <div className="px-6 pt-52 fit:pt-40 tab:max-w-xl tab:px-12 tab:pt-24">
         {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
@@ -127,7 +127,7 @@ export function CoverSlide() {
         </h1>
         <motion.p
           {...enter({ y: 24 }, 0.88)}
-          className="mt-4 text-[15px] leading-relaxed text-muted tab:mt-4 tab:max-w-2xl tab:text-lg"
+          className="mt-4 text-t15 leading-relaxed text-muted tab:mt-4 tab:max-w-2xl tab:text-lg"
         >
           {c.description}
         </motion.p>
@@ -135,7 +135,7 @@ export function CoverSlide() {
 
       <ul
         aria-label={c.chaptersLabel}
-        className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-5 px-6 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
+        className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-5 fit:gap-y-4 px-6 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
       >
         {CHAPTERS.map((slide, offset) => {
           const image = chapterImages[slide.id];
@@ -181,7 +181,7 @@ export function CoverSlide() {
                     onClick={() => goTo(FIRST_CONTENT_INDEX + offset)}
                     className="relative flex h-full min-h-[5.25rem] w-full flex-col items-start justify-center overflow-hidden rounded-2xl border border-gold bg-linear-to-b from-[#1f1805] to-[#0c0a05] py-2.5 pl-3.5 pr-[38%] text-left transition-transform active:scale-95 tab:min-h-28 tab:rounded-3xl tab:pl-6"
                   >
-                    <span className="rounded-full bg-gold px-2 text-[10px] font-extrabold leading-4 text-black tab:px-3 tab:text-sm tab:leading-6">
+                    <span className="rounded-full bg-gold px-2 text-t10 font-extrabold leading-4 text-black tab:px-3 tab:text-sm tab:leading-6">
                       {String(offset + 1).padStart(2, "0")}
                     </span>
                     <span className="mt-1 block text-xs font-bold leading-[1.15] text-white tab:mt-2 tab:text-xl">

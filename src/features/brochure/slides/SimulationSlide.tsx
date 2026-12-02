@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useAnimationControls } from "motion/react";
 import {
   ArrowDownRight,
@@ -6,6 +6,7 @@ import {
   Calculator,
   Check,
   ChevronDown,
+  Gem,
   ChevronRight,
   Info,
   Minus,
@@ -15,7 +16,14 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
-import { formatNumber, formatPrice, parseNumber } from "@/lib/format";
+import {
+  formatNumber,
+  formatNumberEn,
+  formatPriceEn,
+  formatPriceInputEn,
+  parseNumber,
+  parsePriceEn,
+} from "@/lib/format";
 import { simulate, type Position } from "@/lib/simulation";
 import { ChapterIntro, ChapterNote } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
@@ -29,6 +37,8 @@ import type { ProductId } from "../types/brochure";
 const DEFAULT_ENTRY = 0;
 const DEFAULT_EXIT = 0;
 const MAX_NIGHTS = 30;
+/** Akun tanpa batas lot (maxOpenLot "∞"): dropdown lot dibatasi sebanyak ini kelipatan lot minimum */
+const UNLIMITED_LOT_STEPS = 10;
 
 const fieldClass =
   "mt-2 flex h-11 items-center rounded-2xl border border-gold/25 bg-black/60 focus-within:border-gold tab:mt-3 tab:h-14";
@@ -43,24 +53,24 @@ function PriceField({
   value: string;
   onChange: (value: string) => void;
 }) {
-  const parsed = parseNumber(value);
+  const parsed = parsePriceEn(value);
   const step = (delta: number) => {
     const nextValue = Math.round((parsed + delta) * 100) / 100;
-    if (nextValue > 0) onChange(formatPrice(nextValue));
+    if (nextValue > 0) onChange(formatPriceEn(nextValue));
   };
 
   return (
     <div className="min-w-0">
-      <label className="block text-[13px] text-white tab:text-base">
+      <label className="block text-t13 text-white tab:text-base">
         {label}
         <span className={cn(fieldClass, "pl-3 pr-1")}>
           <input
             className="w-full min-w-0 flex-1 bg-transparent text-sm font-bold text-white outline-none tab:text-lg"
             inputMode="decimal"
             value={value}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={(e) => onChange(formatPriceInputEn(e.target.value))}
             onBlur={() => {
-              if (Number.isFinite(parsed)) onChange(formatPrice(parsed));
+              if (Number.isFinite(parsed)) onChange(formatPriceEn(parsed));
             }}
           />
           {[
@@ -87,6 +97,141 @@ function PriceField({
   );
 }
 
+/** Isi kartu akun: gambar (atau ikon cadangan), nama, dan rentang lot. */
+function AccountCardBody({ item }: { item: (typeof products)[number] }) {
+  const image = c.productImages[item.id];
+  return (
+    <span className="flex min-w-0 flex-1 items-center gap-2">
+      {image ? (
+        <Image
+          src={image}
+          alt=""
+          className="size-9 shrink-0 object-contain tab:size-10"
+        />
+      ) : (
+        // Akun tanpa gambar (mis. Standard): ikon emas sebagai pengganti
+        <span
+          aria-hidden
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold tab:size-10"
+        >
+          <Gem className="size-5" />
+        </span>
+      )}
+      <span className="min-w-0 leading-tight">
+        <span className="block text-sm font-bold text-white tab:text-base">
+          {c.productNames[item.id]}
+        </span>
+        <span className="block text-t7 text-white/90 tab:text-xs">
+          {item.unitRange}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+const accountCardClass =
+  "relative flex min-h-12 w-full min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black p-3 text-left transition-[border-color,box-shadow,transform] active:scale-[0.98] tab:min-h-14";
+
+/**
+ * Dropdown jenis akun (Mikro, Mini, Standard). Pemicunya menampilkan kartu akun terpilih; daftar kartu
+ * terbuka di bawahnya. Pola disclosure: tombol biasa, bisa dijangkau dengan Tab/Enter, Esc atau ketuk di luar menutup.
+ */
+function AccountSelect({
+  value,
+  onChange,
+}: {
+  value: ProductId;
+  onChange: (id: ProductId) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selected = products.find((item) => item.id === value)!;
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative min-w-0">
+      <span
+        id="sim-account-label"
+        className="block text-t13 text-white tab:text-base"
+      >
+        {c.accountLabel}
+      </span>
+      <button
+        type="button"
+        id="sim-account"
+        aria-labelledby="sim-account-label sim-account"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls="sim-account-list"
+        onClick={() => setOpen((isOpen) => !isOpen)}
+        className={cn(
+          accountCardClass,
+          "mt-2 tab:mt-3 border-gold",
+          open && "shadow-[0_0_14px_rgb(240_177_0/0.4)]",
+        )}
+      >
+        <AccountCardBody item={selected} />
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            "size-5 shrink-0 text-white transition-transform duration-200 motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
+      </button>
+
+      {open && (
+        <ul
+          id="sim-account-list"
+          className="absolute inset-x-0 top-full z-30 mt-2 space-y-2 rounded-2xl border border-gold/40 bg-[#0d0b07] p-2 shadow-[0_14px_32px_rgb(0_0_0/0.75)]"
+        >
+          {products.map((item) => {
+            const active = item.id === value;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    onChange(item.id);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    accountCardClass,
+                    active ? "border-gold" : "border-gold/20",
+                  )}
+                >
+                  <AccountCardBody item={item} />
+                  {active && (
+                    <span className="ml-1 grid size-4 shrink-0 place-items-center rounded-full bg-gold text-black">
+                      <Check aria-hidden className="size-3" strokeWidth={4} />
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function SelectField({
   id,
   label,
@@ -105,7 +250,7 @@ function SelectField({
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-1.5">
-        <label htmlFor={id} className="text-[13px] text-white tab:text-base">
+        <label htmlFor={id} className="text-t13 text-white tab:text-base">
           {label}
         </label>
         {extra}
@@ -135,8 +280,8 @@ function SelectField({
 export function SimulationSlide() {
   const [productId, setProductId] = useState<ProductId>("mini");
   const [position, setPosition] = useState<Position>("BUY");
-  const [entry, setEntry] = useState(formatPrice(DEFAULT_ENTRY));
-  const [exit, setExit] = useState(formatPrice(DEFAULT_EXIT));
+  const [entry, setEntry] = useState(formatPriceEn(DEFAULT_ENTRY));
+  const [exit, setExit] = useState(formatPriceEn(DEFAULT_EXIT));
   const [lots, setLots] = useState(
     () => products.find((item) => item.id === "mini")!.spec.lots,
   );
@@ -146,15 +291,19 @@ export function SimulationSlide() {
 
   const product = products.find((item) => item.id === productId)!;
   const minLot = product.spec.lots;
-  const maxLot = parseNumber(product.rows.maxOpenLot);
+  const parsedMax = parseNumber(product.rows.maxOpenLot);
+  // Batas lot terbuka; "∞" (tak terbatas) tidak bisa dibaca, jadi dibatasi UNLIMITED_LOT_STEPS kelipatan
+  const maxLot = Number.isFinite(parsedMax)
+    ? parsedMax
+    : minLot * UNLIMITED_LOT_STEPS;
   // Pilihan lot kelipatan minimum sampai batas lot terbuka, tanpa sisa pecahan float
   const lotOptions = Array.from(
     { length: Math.round(maxLot / minLot) },
     (_, i) => Math.round((i + 1) * minLot * 100) / 100,
   );
 
-  const entryValue = parseNumber(entry);
-  const exitValue = parseNumber(exit);
+  const entryValue = parsePriceEn(entry);
+  const exitValue = parsePriceEn(exit);
   const result = simulate({
     spec: { ...product.spec, lots },
     position,
@@ -172,8 +321,8 @@ export function SimulationSlide() {
   // Hasil selalu diperbarui langsung; tombol ini merapikan angka dan menyorot hasil
   const showResult = () => {
     interact();
-    if (Number.isFinite(entryValue)) setEntry(formatPrice(entryValue));
-    if (Number.isFinite(exitValue)) setExit(formatPrice(exitValue));
+    if (Number.isFinite(entryValue)) setEntry(formatPriceEn(entryValue));
+    if (Number.isFinite(exitValue)) setExit(formatPriceEn(exitValue));
     resultRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
     resultPulse.start({
       scale: [1, 1.04, 1],
@@ -184,7 +333,7 @@ export function SimulationSlide() {
   const applyScenario = (move: number) => {
     interact();
     if (Number.isFinite(entryValue) && entryValue + move > 0) {
-      setExit(formatPrice(entryValue + move));
+      setExit(formatPriceEn(entryValue + move));
     }
   };
 
@@ -213,56 +362,16 @@ export function SimulationSlide() {
       >
         {/* Tablet: kiri = pengaturan, kanan = hasil (dua kolom agar tidak terlalu tinggi) */}
         <div className="tab:min-w-0">
-        {/* Pilihan akun */}
-        <div className="grid grid-cols-2 gap-3 tab:gap-3">
-          {products.map((item) => {
-            const active = productId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  interact();
-                  track("product_select", { product: item.id });
-                  setProductId(item.id);
-                  setLots(item.spec.lots);
-                }}
-                className={cn(
-                  "relative flex min-h-12 min-w-0 items-center gap-1.5 rounded-2xl border bg-linear-to-b from-[#1f1805] to-black p-3 text-left transition-[border-color,box-shadow,transform] active:scale-95 tab:min-h-14 tab:p-3",
-                  active
-                    ? "border-gold shadow-[0_0_14px_rgb(240_177_0/0.4)]"
-                    : "border-gold/20",
-                )}
-              >
-                <div className="flex items-center justify-between w-full">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <Image
-                      src={c.productImages[item.id]}
-                      alt=""
-                      className="size-9 shrink-0 object-contain tab:size-10"
-                    />
-
-                    <span className="min-w-0 leading-tight">
-                      <span className="block text-sm font-bold text-white tab:text-base">
-                        {c.productNames[item.id]}
-                      </span>
-                      <span className="block text-[0.7rem] text-white/90 tab:text-xs">
-                        {item.unitRange}
-                      </span>
-                    </span>
-                  </div>
-
-                  {active && (
-                    <span className="ml-1 grid size-4 shrink-0 place-items-center rounded-full bg-gold text-black">
-                      <Check aria-hidden className="size-3" strokeWidth={4} />
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        {/* Pilihan akun (dropdown) */}
+        <AccountSelect
+          value={productId}
+          onChange={(id) => {
+            interact();
+            track("product_select", { product: id });
+            setProductId(id);
+            setLots(products.find((item) => item.id === id)!.spec.lots);
+          }}
+        />
 
         {/* BUY / SELL */}
         <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1 tab:mt-5 tab:gap-5 tab:p-1.5">
@@ -289,7 +398,7 @@ export function SimulationSlide() {
                   <Arrow aria-hidden className="size-4 tab:size-6" strokeWidth={3} />
                   {choice}
                 </span>
-                <span className="block pl-5 text-[11px] tab:pl-7 tab:text-sm">
+                <span className="block pl-5 text-t11 tab:pl-7 tab:text-sm">
                   {choice === "BUY" ? c.buyHint : c.sellHint}
                 </span>
               </button>
@@ -340,7 +449,7 @@ export function SimulationSlide() {
 
         {/* Skenario cepat: harga tutup dihitung dari harga buka */}
         {/* <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="text-[13px] font-bold text-white">
+          <span className="text-t13 font-bold text-white">
             {c.scenarioLabel}
           </span>
           {c.scenarios.map(({ move, label }) => (
@@ -350,7 +459,7 @@ export function SimulationSlide() {
               aria-pressed={Math.abs(exitValue - entryValue - move) < 0.001}
               onClick={() => applyScenario(move)}
               className={cn(
-                "min-h-9 rounded-full border px-3.5 text-[13px] font-bold text-white transition-transform active:scale-95 aria-pressed:ring-1",
+                "min-h-9 rounded-full border px-3.5 text-t13 font-bold text-white transition-transform active:scale-95 aria-pressed:ring-1",
                 move > 0
                   ? "border-emerald-500 bg-emerald-950/70 ring-emerald-400"
                   : "border-red-400 bg-red-950/60 ring-red-300",
@@ -369,7 +478,7 @@ export function SimulationSlide() {
           className="mt-3.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#2a1f08] to-[#14100a] p-4 tab:mt-0 tab:p-6"
           aria-live="polite"
         >
-          <p className="text-[11px] font-bold tracking-wide text-gold tab:text-sm">
+          <p className="text-t11 font-bold tracking-wide text-gold tab:text-sm">
             {c.grossLabel}
           </p>
           {result ? (
@@ -381,17 +490,17 @@ export function SimulationSlide() {
                 )}
               >
                 {result.grossPnl > 0 ? "+ " : result.grossPnl < 0 ? "− " : ""}
-                USD {formatPrice(Math.abs(result.grossPnl))}
+                USD {formatPriceEn(Math.abs(result.grossPnl))}
               </p>
               <p className="mt-1 text-xs text-muted tab:mt-2 tab:text-base">
-                ({formatNumber(to)} − {formatNumber(from)}) ×{" "}
+                ({formatNumberEn(to)} − {formatNumberEn(from)}) ×{" "}
                 {product.spec.ouncesPerLot} oz × {formatNumber(lots)} lot
               </p>
             </>
           ) : (
             <p className="mt-2 text-sm text-red-300 tab:text-lg">{c.invalid}</p>
           )}
-          <p className="mt-3 flex items-center gap-2.5 text-[13px] leading-snug text-white tab:mt-5 tab:text-base">
+          <p className="mt-3 flex items-center gap-2.5 text-t13 leading-snug text-white tab:mt-5 tab:text-base">
             <Info aria-hidden className="size-4 shrink-0 text-gold tab:size-5" />
             {c.locked}
           </p>
@@ -402,7 +511,7 @@ export function SimulationSlide() {
         {/* <button
           type="button"
           onClick={showResult}
-          className="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-linear-to-b from-[#ffe680] to-[#fbbc1f] text-[15px] font-bold text-black transition-transform active:scale-95"
+          className="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-linear-to-b from-[#ffe680] to-[#fbbc1f] text-t15 font-bold text-black transition-transform active:scale-95"
         >
           <Calculator aria-hidden className="size-5" />
           {c.calculate}
@@ -411,7 +520,7 @@ export function SimulationSlide() {
         <button
           type="button"
           onClick={() => setMethodOpen(true)}
-          className="mx-auto mt-1 flex min-h-11 items-center gap-1.5 px-3 text-[13px] text-gold tab:min-h-14 tab:text-base"
+          className="mx-auto mt-1 flex min-h-11 items-center gap-1.5 px-3 text-t13 text-gold tab:min-h-14 tab:text-base"
         >
           <Info aria-hidden className="size-4" />
           {c.methodLink}
@@ -423,10 +532,10 @@ export function SimulationSlide() {
         onClose={() => setMethodOpen(false)}
         title={c.methodLink}
       >
-        <p className="text-[15px] leading-relaxed text-white">
+        <p className="text-t15 leading-relaxed text-white">
           {c.methodGross}
         </p>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted">
+        <p className="mt-3 text-t15 leading-relaxed text-muted">
           {c.methodNet}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted">

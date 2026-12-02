@@ -66,7 +66,7 @@ function PopupVideo({ item }: { item: VideoItem }) {
           />
         )}
       </div>
-      <p className="mt-3 text-center text-[13px] leading-snug text-muted">
+      <p className="mt-3 text-center text-t13 leading-snug text-muted">
         {item.summary}
       </p>
     </>
