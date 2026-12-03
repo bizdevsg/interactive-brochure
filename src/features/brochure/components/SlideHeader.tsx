@@ -75,14 +75,14 @@ export function SlideHeader({ index }: { index: number }) {
             Solid Gold Berjangka
           </span>
         </div>
-        {/* <button
+        <button
           type="button"
           onClick={openRisk}
           className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:px-5 tab:py-3.5 tab:text-sm"
         >
           <TriangleExclamationPoint className="h-4 tab:h-5" />
           <span>Risiko</span>
-        </button> */}
+        </button>
       </div>
       {/* <p className="relative mt-4 text-xs font-bold uppercase tracking-[0.2em] text-muted">
         {pad(chapterNumber(index))} / {CONTENT_SLIDE_COUNT} ·{" "}

@@ -5,8 +5,8 @@
  */
 
 export const coverContent = {
-  titleLead: "Langkah kecil.",
-  titleHighlight: "Pemahaman lebih besar.",
+  titleLead: "Sesuaikan Gaya Tradingmu",
+  titleHighlight: "Melalui Aplikasi Solid",
   description:
     "Kenali akun Mikro, Mini, dan Standard melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
@@ -45,60 +45,144 @@ export const chapterCardTitles: Record<string, string> = {
   closing: "Lanjut lewat kanal kami",
 };
 
-export type EcosystemRoleId = "dana" | "pengawasan" | "pialang" | "aplikasi";
-
-export interface EcosystemRole {
-  id: EcosystemRoleId;
+/** Satu lembaga dalam diagram. logo: path gambar resmi di public/images; null = tampil nama teks. */
+export interface EcosystemNode {
+  name: string;
+  logo: string | null;
+  /** Nama lengkap, dipakai sebagai judul popup. */
   title: string;
-  body: string;
-  /** Path ikon 3D, mis. "/images/ekosistem/dana.webp". null = pakai ikon garis. */
-  image: string | null;
-  verified: boolean;
+  /** Penjelasan singkat di popup. Perlu diverifikasi sebelum rilis. */
+  description: string;
+  /** true bila logo berwarna terang (mis. tulisan putih), jadi di popup ditampilkan di kotak gelap. */
+  logoOnDark?: boolean;
 }
 
+export type EcosystemStep =
+  | { kind: "single"; node: EcosystemNode }
+  | {
+      kind: "group";
+      label: string;
+      labelImage: string;
+      labelClassName: string;
+      nodes: EcosystemNode[];
+    }
+  | {
+      kind: "brand";
+      name: string;
+      image: string;
+      title: string;
+      description: string;
+    }
+  | {
+      kind: "party";
+      name: string;
+      image: string | null;
+      title: string;
+      description: string;
+    };
+
 export const ecosystemContent = {
-  titleLead: "Siapa berperan di balik",
-  titleHighlight: "transaksi?",
+  titleLead: "Ekosistem Perdagangan",
+  titleHighlight: "Berjangka",
   description:
-    "Setiap transaksi melibatkan peran yang berbeda. Kenali fungsi aplikasi, pialang, pengawasan, dan alur dana.",
-  customer: {
-    name: "Anda",
-    role: "Calon Nasabah",
-    image: "/images/icon-user.webp" as string | null,
-  },
-  /** Urutan = posisi kartu dari kiri ke kanan; yang pertama terpilih di awal. */
-  roles: [
+    "Alur dari regulator hingga rekening terpisah nasabah dalam perdagangan berjangka.",
+  /** Urutan = alur dari atas ke bawah; panah ditambahkan di antara langkah. Verifikasi nama lembaga sebelum rilis. */
+  steps: [
     {
-      id: "dana",
-      title: "Pengelolaan Dana Nasabah",
-      body: "Menjaga dana nasabah secara terpisah di rekening khusus (Segregated Account).",
-      image: "/images/icon-dompet.webp",
-      verified: true,
+      kind: "single",
+      node: {
+        name: "Kementerian Perdagangan RI",
+        logo: "/images/slide-1/kemendag.webp",
+        title: "Kementerian Perdagangan Republik Indonesia",
+        description:
+          "Kementerian yang menyusun dan menjalankan kebijakan di bidang perdagangan nasional. Perdagangan berjangka komoditi berada dalam lingkup kebijakan ini, dan pengawasannya dilakukan melalui Bappebti.",
+      },
     },
     {
-      id: "pengawasan",
-      title: "Pengawasan & Regulasi",
-      body: "Mengawasi dan mengatur perdagangan berjangka.",
+      kind: "group",
+      label: "Regulator & Otoritas Terkait",
+      labelImage: "/images/slide-1/label-regulator.webp",
+      /** Lebar gambar diatur per label agar tinggi pill-nya sama (gambar punya proporsi berbeda). */
+      labelClassName: "w-[15.4rem] tab:w-[19rem]",
+      nodes: [
+        {
+          name: "OJK",
+          logo: "/images/slide-1/ojk.webp",
+          title: "Otoritas Jasa Keuangan",
+          description:
+            "Lembaga independen yang mengatur dan mengawasi kegiatan jasa keuangan di Indonesia agar berjalan teratur, adil, transparan, dan akuntabel serta melindungi kepentingan konsumen.",
+        },
+        {
+          name: "BAPPEBTI",
+          logo: "/images/slide-1/bappebti.webp",
+          title: "Badan Pengawas Perdagangan Berjangka Komoditi",
+          description:
+            "Badan di bawah Kementerian Perdagangan yang membina, mengatur, dan mengawasi kegiatan perdagangan berjangka komoditi, termasuk perizinan pialang berjangka dan penyelenggara perdagangan.",
+        },
+        {
+          name: "Bank Indonesia",
+          logo: "/images/slide-1/bank-indonesia.webp",
+          title: "Bank Indonesia",
+          description:
+            "Bank sentral Republik Indonesia yang bertugas menjaga stabilitas nilai rupiah, sistem pembayaran, dan stabilitas sistem keuangan.",
+        },
+        {
+          name: "ASPEBTINDO",
+          logo: "/images/slide-1/aspebtindo.webp",
+          title: "Asosiasi Pialang Berjangka Indonesia",
+          description:
+            "Asosiasi yang menghimpun para pialang berjangka di Indonesia dan mendorong praktik usaha yang tertib dan profesional di antara anggotanya.",
+        },
+      ],
+    },
+    {
+      kind: "group",
+      label: "Infrastruktur Pasar",
+      labelImage: "/images/slide-1/label-infrastruktur.webp",
+      labelClassName: "w-[12.2rem] tab:w-[15rem]",
+      nodes: [
+        {
+          name: "JFX",
+          logo: "/images/slide-1/jfx.webp",
+          title: "Jakarta Futures Exchange (Bursa Berjangka Jakarta)",
+          description:
+            "Bursa berjangka tempat kontrak berjangka diperdagangkan. Bursa menyediakan sarana dan aturan agar transaksi berlangsung teratur, wajar, dan efisien.",
+        },
+        {
+          name: "Kliring Berjangka Indonesia",
+          logo: "/images/slide-1/kbi.webp",
+          title: "PT Kliring Berjangka Indonesia (KBI)",
+          description:
+            "Lembaga kliring yang menyelesaikan dan menjamin transaksi kontrak berjangka yang dilakukan di bursa, sehingga hak dan kewajiban para pihak terpenuhi.",
+        },
+      ],
+    },
+    {
+      kind: "brand",
+      name: "Solid Gold Berjangka",
+      image: "/images/slide-1/logo-sgb.webp",
+      title: "PT Solid Gold Berjangka",
+      description:
+        "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi Solid Gold Berjangka.",
+    },
+    {
+      kind: "party",
+      name: "Nasabah",
+      image: "/images/icon-user.webp",
+      title: "Nasabah",
+      description:
+        "Pihak yang membuka rekening dan bertransaksi melalui pialang berjangka. Nasabah perlu memahami karakteristik kontrak dan risikonya sebelum bertransaksi.",
+    },
+    {
+      kind: "party",
+      name: "Rekening Terpisah",
       image: "/images/icon-sheild-law.webp",
-      verified: true,
+      title: "Rekening Terpisah",
+      description:
+        "Rekening khusus di bank yang terpisah dari dana milik perusahaan pialang, tempat dana nasabah disimpan agar tidak bercampur dengan dana operasional pialang.",
     },
-    {
-      id: "pialang",
-      title: "Pialang Berjangka SGB",
-      body: "Penyelenggara layanan perdagangan berjangka.",
-      image: "/images/icon-hand-shake.webp",
-      verified: true,
-    },
-    {
-      id: "aplikasi",
-      title: "Aplikasi Solid Gold Berjangka",
-      body: "Platform untuk mengakses informasi dan layanan transaksi.",
-      image: "/images/icon-hp-sg.webp",
-      verified: true,
-    },
-  ] as EcosystemRole[],
+  ] as EcosystemStep[],
   note: "Ini merupakan gambaran umum ekosistem perdagangan berjangka. Periksa legalitas, izin, dan status rekening melalui kanal resmi perusahaan serta regulator terkait sebelum melakukan transaksi.",
-  verifyBadge: "PERLU VERIFIKASI",
 };
 
 export const videoContent = {
@@ -106,6 +190,12 @@ export const videoContent = {
   titleHighlight: "Promo",
   description:
     "Lihat video pengenalan untuk memahami layanan dan fitur Solid Gold Berjangka.",
+  banner: {
+    lead: "Video & Promo,",
+    highlight: "Lengkap untuk Kamu",
+    body: "Tonton berbagai video edukasi, panduan fitur, dan dapatkan informasi promo terbaru.",
+    image: "/images/slide-4/clapperboard.webp",
+  },
   carouselLabel: "Video tutorial",
   previous: "Sebelumnya",
   next: "Berikutnya",

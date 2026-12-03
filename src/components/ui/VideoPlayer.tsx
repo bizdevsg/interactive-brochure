@@ -162,9 +162,14 @@ export function VideoPlayer({
         playsInline
         muted={muted}
         aria-label={title}
-        className="size-full object-contain"
-        // Sentuhan pertama saat kontrol tersembunyi hanya memunculkan kontrol
-        onClick={() => (controlsVisible ? toggle() : wake())}
+        // Tanpa menu unduh: nodownload untuk kontrol bawaan (mis. layar penuh iPhone),
+        // klik kanan / tekan lama ("Simpan video") ditahan, dan PiP dimatikan
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        onContextMenu={(e) => e.preventDefault()}
+        // Tidak menerima sentuhan: tekan lama langsung pada <video> memunculkan menu "Download video".
+        // Sentuhan ditangkap lapisan transparan di bawah.
+        className="pointer-events-none size-full select-none object-contain [-webkit-touch-callout:none]"
         onPlaying={() => {
           setStatus("playing");
           wake();
@@ -175,6 +180,14 @@ export function VideoPlayer({
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onError={onError}
+      />
+
+      {/* Lapisan sentuh di atas video. Sentuhan pertama saat kontrol tersembunyi hanya memunculkan kontrol */}
+      <div
+        aria-hidden
+        className="absolute inset-0 select-none [-webkit-touch-callout:none]"
+        onClick={() => (controlsVisible ? toggle() : wake())}
+        onContextMenu={(e) => e.preventDefault()}
       />
 
       {status === "loading" ? (

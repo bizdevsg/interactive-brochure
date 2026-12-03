@@ -18,7 +18,9 @@ export function OpeningSlide() {
   const [atCover, setAtCover] = useState(coverRevealed);
 
   const scrollTo = (top: number) => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     scroller.current?.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
 

@@ -109,7 +109,7 @@ export function CoverSlide() {
         </motion.div>
       </header>
 
-      <div className="px-6 pt-52 fit:pt-40 tab:max-w-xl tab:px-12 tab:pt-24">
+      <div className="px-6 pt-64 fit:pt-52 tab:max-w-xl tab:px-12 tab:pt-24">
         {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
@@ -125,12 +125,12 @@ export function CoverSlide() {
             {c.titleBreak} <span className="text-gold">{c.titleHighlight}</span>
           </motion.span>
         </h1>
-        <motion.p
+        {/* <motion.p
           {...enter({ y: 24 }, 0.88)}
           className="mt-4 text-t15 leading-relaxed text-muted tab:mt-4 tab:max-w-2xl tab:text-lg"
         >
           {c.description}
-        </motion.p>
+        </motion.p> */}
       </div>
 
       <ul

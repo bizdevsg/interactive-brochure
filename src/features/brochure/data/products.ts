@@ -15,6 +15,8 @@ export interface Product {
   minOpeningIdr?: string;
   /** Kosong: baris "Satuan" pada kartu disembunyikan */
   unitRange?: string;
+  /** Teks kartu di slide Produk */
+  card: { name: string; opening: string; unit: string };
   verified: boolean;
   /** true: di slide pilihan akun, semua nilainya diganti "Coming Soon" */
   comingSoon?: boolean;
@@ -37,6 +39,7 @@ export const products: Product[] = [
     id: "mikro",
     name: "Micro Account",
     shortName: "Mikro",
+    card: { name: "Mikro", opening: "$ 50", unit: "Satuan 0,01 – 0,05 lot" },
     comingSoon: false,
     minOpening: "USD 50,00",
     unitRange: "0,01 - 0,05 lot",
@@ -44,15 +47,15 @@ export const products: Product[] = [
     spec: {
       ouncesPerLot: 100,
       lots: 0.01,
-      marginPerLot: 100,
+      marginPerLot: 10,
       commissionPerLot: null,
     },
     rows: {
-      contractSize: "100",
+      contractSize: "100 oz t",
       minLot: "0,01",
       maxOpenLot: "0,05",
-      margin: "100",
-      commission: "—",
+      margin: "10",
+      commission: "0,01",
       rollover: "0,5",
       tick: "0,01",
     },
@@ -61,6 +64,7 @@ export const products: Product[] = [
     id: "mini",
     name: "Mini Account",
     shortName: "Mini",
+    card: { name: "Mini", opening: "$ 500", unit: "Satuan 0,1 – 0,5 lot" },
     comingSoon: false,
     minOpening: "USD 500,00",
     unitRange: "0,1 - 0,5 lot",
@@ -72,11 +76,11 @@ export const products: Product[] = [
       commissionPerLot: null,
     },
     rows: {
-      contractSize: "100",
+      contractSize: "100 oz t",
       minLot: "0,1",
       maxOpenLot: "0,5",
       margin: "100",
-      commission: "-",
+      commission: "0,1",
       rollover: "0,5",
       tick: "0,01",
     },
@@ -85,6 +89,7 @@ export const products: Product[] = [
     id: "reguler",
     name: "Standard Account",
     shortName: "Standard",
+    card: { name: "Standard", opening: "$ 10,000", unit: "> 1 lot" },
     comingSoon: false,
     minOpening: "USD 10.000,00",
     unitRange: "1 lot - ∞ lot",
@@ -96,10 +101,10 @@ export const products: Product[] = [
       commissionPerLot: 15,
     },
     rows: {
-      contractSize: "100",
+      contractSize: "100 oz t",
       minLot: "1",
-      maxOpenLot: "∞",
-      margin: "1.000",
+      maxOpenLot: "> 1",
+      margin: "1000",
       commission: "15",
       rollover: "5",
       tick: "0,01",
@@ -121,17 +126,17 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
 ];
 
 export const productsContent = {
-  titleLead: "Kenali Pilihan",
-  titleHighlight: "Akun Solid Gold Berjangka",
+  titleLead: "Pahami Pilihan",
+  titleHighlight: "Akun Solid",
   description:
     "Pahami kebutuhan pembukaan awal dan spesifikasi setiap jenis akun sebelum menentukan pilihan.",
-  minOpeningLabel: "MINIMAL PEMBUKAAN",
+  minOpeningLabel: "Minimal Pembukaan",
   unitLabel: "Satuan",
   parameterLabel: "Parameter",
   tempBadge: "SEMENTARA",
   comingSoon: "Coming Soon",
   selected: "Dipilih",
-  note: "Fixed Rate: konversi nilai kontrak ditetapkan tetap sebesar USD 1 = IDR 10.000.",
+  note: "Konversi ke rupiah menggunakan kurs tetap (fixed rate): USD 1 = IDR 10.000.",
 };
 
 /** Data simulasi edukatif (bukan harga pasar nyata). */

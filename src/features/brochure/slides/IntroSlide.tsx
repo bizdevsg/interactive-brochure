@@ -188,22 +188,22 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
                 float-slow, sehingga saat satu naik yang lain turun */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-250/316 w-[min(70cqw,73cqh)] -translate-x-1/2 -translate-y-1/2">
               <Image
-                src="/images/hp-intro-berita.webp"
+                src="/images/hp-intro-berita.png"
                 alt=""
                 width={544}
                 height={1076}
                 priority
-                className="float-slow absolute left-0 top-0 h-auto w-[58%]"
+                className="float-slow absolute bottom-0 right-0 h-auto w-[58%]"
               />
               {/* Ditulis belakangan agar tampil di depan */}
               <Image
-                src="/images/hp-intro-beranda.webp"
+                src="/images/hp-intro-beranda.png"
                 alt="Tampilan aplikasi Solid Gold Berjangka pada dua ponsel"
                 width={560}
                 height={1080}
                 priority
                 style={{ animationDelay: "-2.5s" }}
-                className="float-slow absolute bottom-0 right-0 h-auto w-[58%]"
+                className="float-slow absolute left-0 top-0 h-auto w-[58%]"
               />
             </div>
           </motion.div>
@@ -211,7 +211,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
 
         {/* 3. Judul masuk dari kiri dan kanan, deskripsi dari kiri */}
         <div>
-          <h1 className="text-[clamp(1.4rem,6.8vw,1.75rem)] font-extrabold leading-[1.3] tracking-tight tab:text-5xl">
+          <h1 className="font-extrabold leading-[1.3] tracking-tight text-3xl">
             <motion.span {...enter({ x: "-100%" }, 0.9)} className="block">
               {c.titleLead}
             </motion.span>
@@ -222,12 +222,6 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               {c.titleHighlight}
             </motion.span>
           </h1>
-          <motion.p
-            {...enter({ x: -60 }, 1.3)}
-            className="mt-2 text-t15 leading-snug text-white tab:mx-auto tab:mt-4 tab:max-w-2xl tab:text-xl"
-          >
-            {c.description}
-          </motion.p>
         </div>
 
         {/* 4. Indikator swipe up memantul masuk, catatan memudar paling akhir.

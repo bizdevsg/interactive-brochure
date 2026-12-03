@@ -232,7 +232,7 @@ export function DeckCarousel<T extends { id: string }>({
         }}
       >
         <div
-          className="relative isolate -mx-2 mt-4 grid pb-3 pt-1"
+          className="relative isolate -mx-2 grid"
           onTouchStart={(e) => {
             touch.current = {
               x: e.touches[0].clientX,
@@ -275,7 +275,9 @@ export function DeckCarousel<T extends { id: string }>({
                   tabIndex={front ? 0 : -1}
                   aria-hidden={!front}
                   aria-label={cardLabel(entry)}
-                  className="absolute inset-0 focus-visible:-outline-offset-4"
+                  // Tekan lama pada kartu tidak boleh memunculkan menu simpan/unduh bawaan browser
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="absolute inset-0 select-none focus-visible:-outline-offset-4 [-webkit-touch-callout:none]"
                 >
                   {renderFace(entry)}
                 </button>

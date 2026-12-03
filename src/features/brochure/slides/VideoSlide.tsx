@@ -2,12 +2,13 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Image } from "@/components/ui/Image";
 import { VideoPlayer, Watermark } from "@/components/ui/VideoPlayer";
 import { track } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
 import { ChapterIntro } from "../components/ChapterIntro";
 import { DeckCarousel } from "../components/DeckCarousel";
-import { useReplayOnView } from "../components/enter";
+import { enter, useReplayOnView } from "../components/enter";
 import { videoContent as c } from "../data/content";
 import { slideMeta } from "../data/slides";
 
@@ -27,7 +28,10 @@ function VideoFace({ item }: { item: VideoItem }) {
         playsInline
         tabIndex={-1}
         aria-hidden
-        className="pointer-events-none absolute inset-0 size-full object-cover"
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        onContextMenu={(e) => e.preventDefault()}
+        className="pointer-events-none absolute inset-0 size-full select-none object-cover [-webkit-touch-callout:none]"
       />
       <span
         aria-hidden
@@ -113,13 +117,39 @@ export function VideoSlide() {
         }}
         // Tinggi kartu = 100dvh dikurangi semua yang ada di atas dan bawahnya:
         // header ±62px + safe-top, judul ±50px, jarak carousel ±52px, jarak di atas navigasi 72px
-        // (±252px) ditambah ±12px cadangan = 16.5rem. Tanpa cadangan ini slide bisa digulir.
+        // (±252px) ditambah banner di bawah carousel ±7.5rem dan ±12px cadangan = 24rem. Tanpa cadangan ini slide bisa digulir.
         // Lebar dibatasi 78%; kartu samping tetap mengintip ±50px.
-        // Sisa tinggi layar (100dvh dikurangi 16,5rem di luar kartu dan 30,25rem tinggi kartu = 47rem)
+        // Sisa tinggi layar (100dvh dikurangi 24rem di luar kartu dan 30,25rem tinggi kartu = 54,5rem)
         // dibagi rata di atas dan di bawah carousel, supaya tampil di tengah dan bawahnya tidak kosong.
-        className="my-[max(0px,calc((100dvh-47rem)/2.2))]"
-        cardClassName="aspect-9/16 w-[min(78%,17rem,calc((100dvh-16.5rem-var(--safe-top))*9/16))] mt-5 tab:w-[min(46%,calc((100dvh-19.25rem-var(--safe-top))*9/16))]"
+        className="my-[max(0px,calc((100dvh-54.5rem)/2.2))]"
+        cardClassName="aspect-9/16 w-[min(78%,17rem,calc((100dvh-24rem-var(--safe-top))*9/16))] mt-5 tab:w-[min(46%,calc((100dvh-26.75rem-var(--safe-top))*9/16))]"
       />
+
+      {/* Blok penutup di bawah carousel; ukurannya sama dengan blok penutup slide Testimoni */}
+      <div className="mt-3 flex items-center gap-2 fit:gap-4 tab:mt-6 tab:gap-6">
+        <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
+          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
+            {c.banner.lead}
+            <span className="block text-gold">{c.banner.highlight}</span>
+          </h2>
+          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:mt-2 tab:text-lg">
+            {c.banner.body}
+          </p>
+        </motion.div>
+        {/* Gambar punya tepi kosong, jadi digeser sedikit ke kanan agar sejajar */}
+        <motion.div
+          {...enter({ x: 60, scale: 0.7 }, 0.85)}
+          className="-mr-2 shrink-0"
+        >
+          <Image
+            src={c.banner.image}
+            alt=""
+            width={512}
+            height={492}
+            className="h-auto w-[clamp(6rem,32vw,8rem)] fit:w-40 tab:w-52"
+          />
+        </motion.div>
+      </div>
 
       <BottomSheet
         open={open}

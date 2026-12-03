@@ -176,7 +176,8 @@ export function ClosingSlide() {
               {...enter({ y: 30 }, 0.45)}
               className="relative -mt-4 fit:-mt-14 tab:mt-0 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
             >
-              {c.titleLead} <span className="text-gold">{c.titleHighlight}</span>
+              {c.titleLead}{" "}
+              <span className="text-gold">{c.titleHighlight}</span>
             </motion.h1>
 
             <ul className="mt-5 space-y-3">
@@ -266,7 +267,6 @@ export function ClosingSlide() {
                 );
               })}
             </ul>
-
           </div>
         </div>
 
