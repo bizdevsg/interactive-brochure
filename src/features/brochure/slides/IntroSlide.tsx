@@ -12,7 +12,7 @@ import { ChevronUp } from "lucide-react";
 const decorations = [
   {
     src: "/images/icon-bab/1.webp",
-    position: "-right-8 top-12 size-32 tab:-right-12 tab:top-20 tab:size-56",
+    position: "-right-8 top-12 size-32 tab:size-56",
     opacity: "opacity-70",
     rotation: "rotate-330",
     fromX: 80,
@@ -20,7 +20,7 @@ const decorations = [
   },
   {
     src: "/images/icon-bab/7.webp",
-    position: "-left-14 top-[52%] size-36 tab:-left-20 tab:size-60",
+    position: "-left-14 top-[52%] size-36 tab:size-60",
     opacity: "opacity-70",
     rotation: "rotate-30",
     fromX: -80,
@@ -29,7 +29,7 @@ const decorations = [
   {
     src: "/images/icon-bab/3.webp",
     position:
-      "-right-9 bottom-24 size-32 tab:-right-14 tab:bottom-40 tab:size-56",
+      "-right-9 bottom-24 size-32 tab:size-56",
     opacity: "opacity-70",
     rotation: "rotate-330",
     fromX: 80,
@@ -146,7 +146,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
       ))}
 
       {/* overflow-clip: isi intro tidak bisa tergeser, sehingga jarak atas tetap utuh */}
-      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 tab:px-12 pb-[calc(1rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,7vh,4rem)+var(--safe-top))] text-center">
+      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 pb-[calc(1rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,7vh,4rem)+var(--safe-top))] text-center">
         {/* 1. Logo turun dari atas, lalu tulisan "Solid" menyusul */}
         <div className="flex flex-col items-center gap-2">
           <motion.div {...enter({ y: -40, scale: 0.6 }, 0.1)}>

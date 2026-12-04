@@ -14,9 +14,9 @@ export const coverContent = {
 };
 
 export const introContent = {
-  titleLead: "Kenali Trading.",
-  titleBreak: "Pahami",
-  titleHighlight: "caranya.",
+  titleLead: "Kenapa Pilih",
+  titleBreak: "Aplikasi",
+  titleHighlight: "Solid?",
   description:
     "Gold Mini & Gold Mikro melalui Solid Gold Berjangka. Mulai dari cara kerja, bukan janji hasil.",
   readMore: "Baca pengantar",
@@ -166,7 +166,7 @@ export const ecosystemContent = {
       label: "Regulator & Otoritas Terkait",
       labelImage: "/images/slide-1/label-regulator.webp",
       /** Lebar gambar diatur per label agar tinggi pill-nya sama (gambar punya proporsi berbeda). */
-      labelClassName: "w-[15.4rem] tab:w-[19rem]",
+      labelClassName: "w-[15.4rem]",
       nodes: [
         {
           name: "OJK",
@@ -202,7 +202,7 @@ export const ecosystemContent = {
       kind: "group",
       label: "Infrastruktur Pasar",
       labelImage: "/images/slide-1/label-infrastruktur.webp",
-      labelClassName: "w-[12.2rem] tab:w-[15rem]",
+      labelClassName: "w-[12.2rem]",
       nodes: [
         {
           name: "JFX",
@@ -472,29 +472,37 @@ export const riskContent = {
 };
 
 export const quizContent = {
-  titleLead: "Sudah Siap",
-  titleHighlight: "Belajar Lebih Lanjut?",
+  titleLead: "Cek Kesiapan",
+  titleHighlight: "Sebelum Trading",
   description:
     "Pastikan beberapa hal penting ini sudah dipahami sebelum melanjutkan.",
-  progressLabel: "Kesiapan Belajar",
+  progressLabel: "Kesiapan Bertransaksi",
+  yes: "Sudah",
+  no: "Belum",
   items: [
     {
+      id: "peran",
+      question:
+        "Apakah Anda sudah mengetahui peran Bappebti, JFX, dan KBI dalam perdagangan berjangka?",
+    },
+    {
       id: "buy-sell",
-      title: "Saya memahami BUY dan SELL.",
-      body: "Keduanya memiliki peluang dan risiko kerugian.",
+      question:
+        "Apakah Anda memahami cara membuka dan menutup posisi BUY dan SELL?",
     },
     {
       id: "biaya",
-      title: "Saya sudah mengenal biaya transaksi.",
-      body: "Termasuk spread, komisi, dan biaya lainnya.",
+      question:
+        "Apakah Anda sudah memahami komponen biaya transaksi, seperti spread, komisi, biaya inap, dan pajak?",
     },
     {
       id: "risiko",
-      title: "Saya sudah memahami risiko transaksi.",
-      body: "Pergerakan harga dapat menyebabkan kerugian.",
+      question:
+        "Apakah Anda memahami bahwa perdagangan berjangka memiliki peluang keuntungan sekaligus risiko kerugian?",
     },
   ],
-  demoCta: "Coba Demo Terlebih Dahulu",
+  learnFirst: "Pelajari Dasar Trading Terlebih Dahulu",
+  demoCta: "Coba Demonya Yuk....!",
   qrTitle: "Download Aplikasi Solid Gold Berjangka",
   qrAlt: "Kode QR untuk mengunduh aplikasi Solid Gold Berjangka",
   qrDescription:

@@ -119,7 +119,7 @@ function StepView({
               key={node.name}
               node={node}
               onSelect={onSelect}
-              className="min-h-16 rounded-2xl tab:min-h-20"
+              className="min-h-16 rounded-2xl"
               logoClassName={narrow ? "max-h-11" : "max-h-10 tab:max-h-14"}
             />
           ))}
@@ -209,7 +209,7 @@ export function EcosystemSlide() {
         description={c.description}
       />
 
-      <ol className="mt-8 flex w-full flex-col items-stretch tab:mt-12">
+      <ol className="mt-8 flex w-full flex-col items-stretch">
         {/* Urutan muncul: kotak, panah, kotak, panah, ... (panah punya animasi sendiri) */}
         {c.steps.map((step, i) => (
           <Fragment key={i}>

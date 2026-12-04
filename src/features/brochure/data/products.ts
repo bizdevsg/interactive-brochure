@@ -145,14 +145,21 @@ export const simulationContent = {
   titleHighlight: "Apa Dampaknya?",
   accountLabel: "Jenis akun",
   productNames: {
-    mikro: "Mikro Account",
-    mini: "Mini Account",
-    reguler: "Standard Account",
+    mikro: "Gold Mikro",
+    mini: "Gold Mini",
+    reguler: "Gold Standard",
+  } as Record<ProductId, string>,
+  /** Rentang lot singkat di kartu pemilih akun */
+  productRanges: {
+    mikro: "0,01–0,05 lot",
+    mini: "0,1–0,5 lot",
+    reguler: ">1 lot",
   } as Record<ProductId, string>,
   /** Gambar kecil per akun di pemilih akun; akun tanpa gambar memakai ikon cadangan. */
   productImages: {
     mikro: "/images/akun-mikro.webp",
     mini: "/images/akun-mini.webp",
+    reguler: "/images/akun-standard.png",
   } as Partial<Record<ProductId, string>>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [
@@ -160,7 +167,7 @@ export const simulationContent = {
     { move: -10, label: "Turun -10" },
   ],
   rolloverHint:
-    "Rollover adalah biaya untuk posisi yang menginap. Biaya ini belum dihitung dalam selisih kotor.",
+    "Jumlah malam yang dikenakan rollover menurut aturan cutoff, akhir pekan, dan libur yang terverifikasi, bukan jumlah tanggal kalender.",
   calculate: "Hitung Potensi",
   methodLink: "Cara Menghitung",
   description:
@@ -182,19 +189,17 @@ export const simulationContent = {
     "Simulasi perhitungan menggunakan harga ilustrasi, bukan harga pasar aktual atau rekomendasi transaksi.",
   buyHint: "Entry",
   sellHint: "Entry",
-  openLabel: "Harga buka (USD/oz)",
-  closeLabel: "Harga tutup (USD/oz)",
+  openLabel: "Harga buka/New (USD/oz)",
+  closeLabel: "Harga tutup/Liquid (USD/oz)",
   lotLabel: "Lot",
   rolloverLabel: "Malam rollover",
-  grossLabel: "Simulasi hasil P/L",
+  grossLabel: "Simulasi PERHITUNGAN",
   locked: "Belum termasuk komisi, rollover, pajak, dan biaya lainnya.",
   invalid:
     "Masukkan harga positif, lot dalam rentang produk, dan malam rollover berupa bilangan bulat nol atau lebih.",
   methodTitle: "CARA MENGHITUNG",
   methodGross:
-    "Selisih kotor = (tutup − buka untuk BUY, atau buka − tutup untuk SELL) × ukuran kontrak × lot.",
-  methodNet:
-    "Bersih = selisih kotor − komisi − rollover − biaya lain − pajak yang berlaku.",
+    "Simulasi Perhitungan = Jika BUY (Harga Liquid − Harga New), Jika SELL (Harga New - Harga Liquid) × ukuran kontrak × lot.",
   methodNote:
-    "Jika menggunakan harga eksekusi bid/ask, spread sudah tercermin pada harga dan tidak dikurangi lagi. Margin hanya dana jaminan, bukan batas kerugian. Spesifikasi kontrak masih sementara dan belum diverifikasi.",
+    "Harga eksekusi sudah memuat spread, sehingga spread tidak dikurangi lagi. Margin hanya dana jaminan, bukan batas kerugian.",
 };

@@ -63,8 +63,8 @@ export function BottomSheet({
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-b-0 border-gold/30 bg-surface-2 p-5 tab:p-8">
-        <div className="mb-3 flex items-center justify-between gap-3 tab:mb-5">
+      <div className="max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-b-0 border-gold/30 bg-surface-2 p-5">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-lg font-bold tab:text-2xl">{title}</h2>
           <button
             type="button"
@@ -76,7 +76,7 @@ export function BottomSheet({
           </button>
         </div>
         {/* Tablet: semua paragraf di popup dibesarkan sekaligus (selektor turunan menang atas class ukuran tiap paragraf) */}
-        <div className="sheet-body tab:[&_p]:text-lg">{rendered && children}</div>
+        <div className="sheet-body">{rendered && children}</div>
       </div>
     </dialog>
   );

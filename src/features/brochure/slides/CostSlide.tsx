@@ -97,7 +97,7 @@ export function CostSlide() {
         {/* Menumpang di tepi atas kartu pertama; tidak menghalangi ketukan */}
         <motion.div
           {...enter({ x: 60, scale: 0.8 }, 0.4)}
-          className="pointer-events-none absolute -bottom-9 -right-1 z-10 w-36 tab:-bottom-16 tab:w-60"
+          className="pointer-events-none absolute -bottom-9 -right-1 z-10 w-36"
         >
           <Image
             src="/images/slide-6/calculator.webp"
@@ -110,7 +110,7 @@ export function CostSlide() {
         </motion.div>
       </div>
 
-      <ul className="mt-6 space-y-4 tab:mt-10 tab:grid tab:grid-cols-2 tab:items-start tab:gap-6 tab:space-y-0">
+      <ul className="mt-6 space-y-4">
         {c.items.map((item, i) => {
           const open = openId === item.id;
           const panelId = `cost-panel-${item.id}`;
@@ -119,7 +119,7 @@ export function CostSlide() {
               key={item.id}
               {...enter({ y: 30 }, 0.5 + i * 0.12)}
               className={cn(
-                "overflow-hidden rounded-[1.25rem] border bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)] transition-[border-color,box-shadow] tab:last:odd:col-span-2",
+                "overflow-hidden rounded-[1.25rem] border bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)] transition-[border-color,box-shadow]",
                 open
                   ? "border-gold shadow-[0_0_14px_rgb(240_177_0/0.35)]"
                   : "border-gold/40",
@@ -131,7 +131,7 @@ export function CostSlide() {
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setOpenId(open ? null : item.id)}
-                  className="flex w-full items-center gap-3 px-3.5 py-3 fit:py-3.5 text-left tab:gap-5 tab:px-8 tab:py-10"
+                  className="flex w-full items-center gap-3 px-3.5 py-3 fit:py-3.5 text-left"
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold tab:size-16">
                     <Image
@@ -144,7 +144,7 @@ export function CostSlide() {
                     <span className="block text-t13 fit:text-lg font-bold leading-tight text-white tab:text-xl">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block text-t13 fit:text-base leading-tight text-gold tab:mt-1 tab:text-lg">
+                    <span className="mt-0.5 block text-t13 fit:text-base leading-tight text-gold tab:text-lg">
                       {item.tagline}
                     </span>
                   </span>
@@ -170,7 +170,7 @@ export function CostSlide() {
                 }}
                 className="overflow-hidden"
               >
-                <p className="whitespace-pre-line pb-4 pl-18.5 pr-4 text-t13 fit:text-base leading-snug text-muted tab:pb-8 tab:pl-29 tab:pr-8 tab:text-lg">
+                <p className="whitespace-pre-line pb-4 pl-18.5 pr-4 text-t13 fit:text-base leading-snug text-muted tab:text-lg">
                   {item.body}
                 </p>
               </motion.div>

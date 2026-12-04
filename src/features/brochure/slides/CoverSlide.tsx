@@ -1,5 +1,5 @@
 import { Image } from "@/components/ui/Image";
-import { TriangleAlert } from "lucide-react";
+import { TriangleExclamationPoint } from "lucide-react";
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { coverFeatures, introContent as c } from "../data/content";
@@ -19,11 +19,11 @@ export function CoverSlide() {
       aria-label="Sampul"
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 fit:pb-28 tab:pb-24"
+      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 fit:pb-28"
     >
       {/* Hero berada di belakang header dan judul, memudar ke hitam di tepinya */}
       {/* overflow-hidden: foto yang diperbesar saat animasi tidak melewati gradien tepi */}
-      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)] tab:left-auto tab:right-0 tab:top-[calc(5rem+var(--safe-top))] tab:h-88 tab:w-[min(62%,40rem)] tab:[mask-image:linear-gradient(to_right,transparent,#000_30%)]">
+      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]">
         {/* Foto mengecil pelan ke ukuran asli; gradien tepinya tetap diam */}
         <motion.div
           {...enter({ scale: 1.15 }, 0.1, { duration: 1.6, ease: "easeOut" })}
@@ -58,10 +58,10 @@ export function CoverSlide() {
         className="pointer-events-none absolute right-0 top-0 -z-10 h-0.5 w-48 min-[640px]:hidden origin-right -rotate-[23deg] bg-linear-to-r from-transparent to-[#ffe08a]/70"
       />
 
-      <header className="flex items-center justify-between px-6 pt-3 tab:px-12 tab:pt-6">
+      <header className="flex items-center justify-between px-5 pt-[calc(1.25rem+var(--safe-top))]">
         <motion.div
           {...enter({ x: -60 }, 0.25)}
-          className="flex items-center gap-2"
+          className="flex items-center gap-3"
         >
           <Image
             src="/images/Logo SG-WEB111.webp"
@@ -80,15 +80,15 @@ export function CoverSlide() {
           <button
             type="button"
             onClick={openRisk}
-            className="flex min-h-9 items-center gap-2 rounded-full border border-danger/30 bg-[#1c0f0d]/90 px-3.5 text-xs font-bold text-red-500 tab:min-h-11 tab:px-5 tab:text-sm"
+            className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:text-sm"
           >
-            <TriangleAlert className="size-4" aria-hidden />
-            Risiko
+            <TriangleExclamationPoint className="h-4 tab:h-5" />
+            <span>Risiko</span>
           </button>
         </motion.div>
       </header>
 
-      <div className="px-6 pt-64 fit:pt-52 tab:max-w-xl tab:px-12 tab:pt-24">
+      <div className="px-6 pt-64 fit:pt-52">
         {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
@@ -101,12 +101,13 @@ export function CoverSlide() {
             {c.titleLead}
           </motion.span>
           <motion.span {...enter({ x: 120 }, 0.72)} className="block">
-            {c.titleBreak} <span className="text-gold">{c.titleHighlight}</span>
+            {c.titleBreak}{" "}
+            <span className="text-gold italic">{c.titleHighlight}</span>
           </motion.span>
         </h1>
         {/* <motion.p
           {...enter({ y: 24 }, 0.88)}
-          className="mt-4 text-t15 leading-relaxed text-muted tab:mt-4 tab:max-w-2xl tab:text-lg"
+          className="mt-4 text-t15 leading-relaxed text-muted tab:text-lg"
         >
           {c.description}
         </motion.p> */}
@@ -114,7 +115,7 @@ export function CoverSlide() {
 
       <ul
         aria-label={c.featuresLabel}
-        className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3.5 px-5 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
+        className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3.5 px-5"
       >
         {coverFeatures.map((feature, i) => {
           const isLeft = i % 2 === 0;
@@ -130,7 +131,7 @@ export function CoverSlide() {
                 background:
                   "linear-gradient(135deg,#3d2c12 0%,#1b1309 50%,#0a0805 100%) padding-box, linear-gradient(135deg,#f0b100 0%,#7a5614 35%,#3a2a10 60%,#d9a000 100%) border-box",
               }}
-              className="flex min-h-[5.5rem] items-center gap-2 rounded-[1.6rem] border-[1.5px] border-transparent px-3 py-3 text-shadow-none tab:min-h-28 tab:gap-4 tab:px-5"
+              className="flex min-h-[5.5rem] items-center gap-2 rounded-[1.6rem] border-[1.5px] border-transparent px-3 py-3 text-shadow-none"
             >
               <span className="grid size-18 shrink-0 place-items-center tab:size-20">
                 <Image

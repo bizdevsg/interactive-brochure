@@ -197,12 +197,10 @@ body::-webkit-scrollbar,
 }
 
 /*
- * Varian `tab:` = layout tablet khusus (2 kolom, teks lebih besar) yang pernah dibuat untuk
- * layar >= 768px, lalu dinonaktifkan karena tampilannya terasa bukan brosur HP.
- * Class `tab:*` masih ada di komponen. Untuk menyalakannya lagi, ubah 100000px di bawah
- * menjadi 768px (dan perlebar kontainer di BrochureShell, mis. max-w-258).
+ * Varian `tab:` aktif di layar >= 768px dan HANYA dipakai untuk teks (tab:text-*, tab:leading-*,
+ * tab:tracking-*). Layout (lebar, padding, grid, ukuran ikon) sama persis dengan HP.
  */
-@custom-variant tab (@media (min-width: 100000px));
+@custom-variant tab (@media (min-width: 768px));
 
 /* Varian untuk penyesuaian ringan khusus tablet (layout tetap HP): rapatkan spasi, bukan teks */
 @custom-variant fit (@media (min-width: 600px) and (min-height: 700px));

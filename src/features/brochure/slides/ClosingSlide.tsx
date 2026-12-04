@@ -123,15 +123,15 @@ const socialIcons: Record<string, () => ReactNode> = {
 const linkLooks: Record<string, { Icon: () => ReactNode; gradient: string }> = {
   website: {
     Icon: WebsiteIcon,
-    gradient: "from-[#ffd90f] to-[#ffa305]",
+    gradient: "from-[#FED057] to-[#FFCC00]",
   },
   android: {
     Icon: PlayIcon,
-    gradient: "from-[#ff9f05] to-[#ffd90f]",
+    gradient: "from-[#FED057] to-[#FFCC00]",
   },
   ios: {
     Icon: AppleIcon,
-    gradient: "from-[#ffd20c] to-[#ff9d03]",
+    gradient: "from-[#FED057] to-[#FFCC00]",
   },
 };
 
@@ -152,14 +152,14 @@ export function ClosingSlide() {
         initial="hidden"
         animate={shown ? "shown" : "hidden"}
         // Setinggi layar (dikurangi safe-area) agar tombol Back to Home bisa menempel di dasar (mt-auto)
-        className="relative flex min-h-[calc(100dvh-1rem-var(--safe-bottom))] flex-col pb-4 tab:px-7 tab:pt-10"
+        className="relative flex min-h-[calc(100dvh-1rem-var(--safe-bottom))] flex-col pb-4"
       >
         {/* Tablet: banner di kiri, judul dan tautan di kanan */}
-        <div className="tab:grid tab:grid-cols-[5fr_6fr] tab:items-center tab:gap-10">
+        <div>
           {/* -mx-5: gambar utama melebar sampai tepi layar. Bagian bawahnya sudah transparan. */}
           <motion.div
             {...enter({ y: 60, scale: 0.94 }, 0.35)}
-            className="pointer-events-none -mx-5 pt-[var(--safe-top)] min-[480px]:mx-auto min-[480px]:max-w-md min-[480px]:[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_62%,transparent_100%)] tab:mx-0"
+            className="pointer-events-none -mx-5 pt-[var(--safe-top)] min-[480px]:mx-auto min-[480px]:max-w-md min-[480px]:[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_62%,transparent_100%)]"
           >
             <Image
               src="/images/slide-9/banner.webp"
@@ -171,10 +171,10 @@ export function ClosingSlide() {
             />
           </motion.div>
 
-          <div className="tab:min-w-0">
+          <div>
             <motion.h1
               {...enter({ y: 30 }, 0.45)}
-              className="relative -mt-4 fit:-mt-14 tab:mt-0 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
+              className="relative -mt-4 fit:-mt-14 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
             >
               {c.titleLead}{" "}
               <span className="text-gold">{c.titleHighlight}</span>

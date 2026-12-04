@@ -39,7 +39,7 @@ export function ChapterIntro({
 
       <h1
         className={cn(
-          "mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:mt-5 tab:text-5xl",
+          "mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:text-5xl",
           titleClassName,
         )}
       >
@@ -87,7 +87,7 @@ export function ChapterNote({
 }) {
   return (
     <motion.div {...enter({ y: 30 }, delay)}>
-      <div className="mt-4 flex gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-t13 backdrop-blur-lg leading-relaxed tab:p-6 tab:text-base">
+      <div className="mt-4 flex gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-t13 backdrop-blur-lg leading-relaxed tab:text-base">
         <p className="text-white">{children}</p>
       </div>
     </motion.div>

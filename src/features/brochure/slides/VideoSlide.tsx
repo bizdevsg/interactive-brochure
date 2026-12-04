@@ -122,17 +122,17 @@ export function VideoSlide() {
         // Sisa tinggi layar (100dvh dikurangi 24rem di luar kartu dan 30,25rem tinggi kartu = 54,5rem)
         // dibagi rata di atas dan di bawah carousel, supaya tampil di tengah dan bawahnya tidak kosong.
         className="my-[max(0px,calc((100dvh-54.5rem)/2.2))]"
-        cardClassName="aspect-9/16 w-[min(78%,17rem,calc((100dvh-24rem-var(--safe-top))*9/16))] mt-5 tab:w-[min(46%,calc((100dvh-26.75rem-var(--safe-top))*9/16))]"
+        cardClassName="aspect-9/16 w-[min(78%,17rem,calc((100dvh-24rem-var(--safe-top))*9/16))] mt-5"
       />
 
       {/* Blok penutup di bawah carousel; ukurannya sama dengan blok penutup slide Testimoni */}
-      <div className="mt-3 flex items-center gap-2 fit:gap-4 tab:mt-6 tab:gap-6">
+      <div className="mt-3 flex items-center gap-2 fit:gap-4">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
           <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
             {c.banner.lead}
             <span className="block text-gold">{c.banner.highlight}</span>
           </h2>
-          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:mt-2 tab:text-lg">
+          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:text-lg">
             {c.banner.body}
           </p>
         </motion.div>

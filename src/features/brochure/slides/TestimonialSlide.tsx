@@ -29,7 +29,7 @@ function CardFace({ entry }: { entry: Testimonial }) {
         {c.cardBadge}
       </span> */}
       <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
-        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-xl">
+        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-base">
           <span
             aria-hidden
             className="mr-1 inline-block align-[-0.25em] text-3xl font-bold leading-[0] text-gold"
@@ -74,7 +74,7 @@ export function TestimonialSlide() {
         <span aria-hidden className="h-0.5 w-3 rounded-full bg-gold" />
         {slideMeta("testimonial").category}
       </motion.div> */}
-      <h1 className="mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:mt-5 tab:text-5xl">
+      <h1 className="mt-3 text-[clamp(1.7rem,8.4vw,2.15rem)] font-bold leading-[1.15] tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
@@ -113,16 +113,16 @@ export function TestimonialSlide() {
         // blok penutup di tablet sedikit lebih tinggi karena teksnya dibesarkan) dibagi rata di atas
         // dan di bawah carousel agar tidak menumpuk kosong di bawah.
         className="my-[max(0px,calc((100dvh-50.25rem)/2.2))]"
-        cardClassName="aspect-2/3 w-[min(70%,15.5rem,calc((100dvh-25rem-var(--safe-top))*2/3))] tab:w-[min(50%,calc((100dvh-31rem-var(--safe-top))*2/3))]"
+        cardClassName="aspect-2/3 w-[min(70%,15.5rem,calc((100dvh-25rem-var(--safe-top))*2/3))]"
       />
 
-      <div className="mt-3 flex items-center gap-2 fit:gap-4 tab:mt-6 tab:gap-6">
+      <div className="mt-3 flex items-center gap-2 fit:gap-4">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
           <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
             {c.closingLead}
             <span className="block text-gold">{c.closingHighlight}</span>
           </h2>
-          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:mt-2 tab:text-lg">
+          <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:text-lg">
             {c.closingBody}
           </p>
         </motion.div>

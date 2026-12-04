@@ -62,6 +62,9 @@ export const socialLinks: OfficialLink[] = [
   },
 ];
 
+/** Halaman e-book edukasi resmi, tujuan tautan "Pelajari Dasar Trading" di slide kuis. */
+export const ebookUrl = "https://sg-berjangka.com/id/education/ebook";
+
 /** Halaman akun demo resmi. null = belum diverifikasi. */
 export const demoAccountUrl: string | null = null;
 

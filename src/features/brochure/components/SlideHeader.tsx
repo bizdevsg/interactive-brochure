@@ -23,7 +23,7 @@ export function SlideNumber({
       // px-[0.3em]: mask memotong isi di batas kotaknya, jadi kotak dilebarkan agar angka yang lebih lebar
       // (font cadangan di Android, miring) tidak terpotong. -right-5 (-20px) dikurangi padding 0,3em (48px)
       // = angka tetap 28px dari tepi kanan, sama seperti semula (dulu right-7).
-      className="pointer-events-none absolute -top-[calc(3.25rem+var(--safe-top))] -right-5 px-[0.3em] -z-10 isolate flex h-[10rem] select-none text-[10rem] tab:-top-[calc(4rem+var(--safe-top))] tab:right-12 tab:h-60 tab:text-[15rem] font-black italic leading-none text-gold/[0.2] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]"
+      className="pointer-events-none absolute -top-[calc(3.25rem+var(--safe-top))] tab:-top-[calc(4rem+var(--safe-top))] -right-5 px-[0.3em] -z-10 isolate flex h-[10rem] select-none text-[10rem] tab:h-60 tab:text-[15rem] font-black italic leading-none text-gold/[0.2] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]"
     >
       {pad(index)
         .split("")
@@ -60,7 +60,7 @@ export function SlideNumber({
 export function SlideHeader({ index }: { index: number }) {
   const { openRisk } = useBrochure();
   return (
-    <header className="relative mx-auto w-full max-w-160 px-5 pt-[calc(1.25rem+var(--safe-top))] tab:px-12">
+    <header className="relative mx-auto w-full max-w-160 px-5 pt-[calc(1.25rem+var(--safe-top))]">
       <div className="relative flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Image
@@ -78,7 +78,7 @@ export function SlideHeader({ index }: { index: number }) {
         <button
           type="button"
           onClick={openRisk}
-          className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:px-5 tab:py-3.5 tab:text-sm"
+          className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:text-sm"
         >
           <TriangleExclamationPoint className="h-4 tab:h-5" />
           <span>Risiko</span>

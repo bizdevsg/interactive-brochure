@@ -303,14 +303,14 @@ export function BrochureShell() {
                           transition={slideEase}
                           // pb-14 + pb-4 milik slide = 72px: isi berhenti ±20px di atas tombol navigasi
                           // (navigasi 68px, puncak tombol 52px dari dasar). Selaras dengan .fade-under-nav.
-                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-14 tab:px-12 tab:pb-16"}`}
+                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-14"}`}
                         >
                           {Slide ? (
                             bare ? (
                               <Slide />
                             ) : (
                               // Tablet: slide diperkecil secukupnya agar muat tanpa digulir.
-                              // reserve 64 = tab:pb-16 di atas (jarak di atas navigasi).
+                              // reserve 64 = di atas (jarak di atas navigasi).
                               <FitHeight reserve={64}>
                                 <Slide />
                               </FitHeight>
