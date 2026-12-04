@@ -14,7 +14,7 @@ export const coverContent = {
 };
 
 export const introContent = {
-  titleLead: "Kenali emas.",
+  titleLead: "Kenali Trading.",
   titleBreak: "Pahami",
   titleHighlight: "caranya.",
   description:
@@ -29,8 +29,71 @@ export const introContent = {
     ],
   },
   imageHint: "Ketuk gambar untuk memperbesar",
-  chaptersLabel: "DAFTAR BAB",
+  featuresLabel: "KEUNGGULAN SOLID",
 };
+
+/**
+ * Kartu fitur di sampul. `parts` = potongan teks berurutan; gold: true berwarna emas.
+ * `image`: ilustrasi 3D di public/images/opening. Teks klaim wajib disetujui sebelum rilis.
+ */
+export interface CoverFeature {
+  id: string;
+  parts: { text: string; gold?: boolean }[];
+  image: string;
+}
+
+export const coverFeatures: CoverFeature[] = [
+  {
+    id: "market",
+    image: "/images/opening/01.webp",
+    parts: [{ text: "Realtime Market " }, { text: "Overview", gold: true }],
+  },
+  {
+    id: "education",
+    image: "/images/opening/02.webp",
+    parts: [{ text: "Edukasi & " }, { text: "Insight Lengkap", gold: true }],
+  },
+  {
+    id: "mini",
+    image: "/images/opening/03.webp",
+    parts: [{ text: "Akun Mini " }, { text: "Lebih Fleksibel", gold: true }],
+  },
+  {
+    id: "swap",
+    image: "/images/opening/04.webp",
+    parts: [{ text: "Tanpa Swap,", gold: true }, { text: " Biaya Inap Flat" }],
+  },
+  {
+    id: "vibes",
+    image: "/images/opening/05.webp",
+    parts: [{ text: "Trading Vibes " }, { text: "Real", gold: true }],
+  },
+  {
+    id: "cost",
+    image: "/images/opening/06.webp",
+    parts: [{ text: "Biaya Trading " }, { text: "Lebih Terukur", gold: true }],
+  },
+  {
+    id: "funds",
+    image: "/images/opening/07.webp",
+    parts: [{ text: "Dana " }, { text: "Terproteksi", gold: true }],
+  },
+  {
+    id: "withdraw",
+    image: "/images/opening/08.webp",
+    parts: [{ text: "Tarik Dana " }, { text: "Transparan", gold: true }],
+  },
+  {
+    id: "experience",
+    image: "/images/opening/09.webp",
+    parts: [{ text: "Berpengalaman " }, { text: "& Terpercaya", gold: true }],
+  },
+  {
+    id: "legal",
+    image: "/images/opening/10.webp",
+    parts: [{ text: "Legal & " }, { text: "Teregulasi", gold: true }],
+  },
+];
 
 /** Judul pendek pada kartu daftar bab di sampul. */
 export const chapterCardTitles: Record<string, string> = {

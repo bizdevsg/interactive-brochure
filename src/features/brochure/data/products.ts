@@ -186,7 +186,7 @@ export const simulationContent = {
   closeLabel: "Harga tutup (USD/oz)",
   lotLabel: "Lot",
   rolloverLabel: "Malam rollover",
-  grossLabel: "SELISIH KOTOR · CONTOH",
+  grossLabel: "Simulasi hasil P/L",
   locked: "Belum termasuk komisi, rollover, pajak, dan biaya lainnya.",
   invalid:
     "Masukkan harga positif, lot dalam rentang produk, dan malam rollover berupa bilangan bulat nol atau lebih.",

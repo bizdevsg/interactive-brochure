@@ -2,33 +2,12 @@ import { Image } from "@/components/ui/Image";
 import { TriangleAlert } from "lucide-react";
 import { useRef } from "react";
 import { motion } from "motion/react";
-import { chapterCardTitles, introContent as c } from "../data/content";
-import { FIRST_CONTENT_INDEX, SLIDES } from "../data/slides";
-import type { SlideId } from "../types/brochure";
+import { coverFeatures, introContent as c } from "../data/content";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
 
-/** Ilustrasi 3D per bab. */
-const chapterImages: Partial<Record<SlideId, string>> = {
-  ecosystem: "/images/icon-bab/1.webp",
-  products: "/images/icon-bab/2.webp",
-  simulation: "/images/icon-bab/3.webp",
-  video: "/images/icon-bab/4.webp",
-  testimonial: "/images/icon-bab/5.webp",
-  cost: "/images/icon-bab/6.webp",
-  risk: "/images/icon-bab/7.webp",
-  quiz: "/images/icon-bab/8.webp",
-  closing: "/images/icon-bab/9.webp",
-};
-
-/** Geseran horizontal (px) per kartu agar susunannya zig-zag. */
-const cardShiftX = [5, 4, -3, -3, 6, 5, -1, -1, 4];
-/** Kolom kiri diturunkan sejauh ini (px) dibanding kolom kanan. */
-const LEFT_COLUMN_DROP = 24;
-const CHAPTERS = SLIDES.slice(FIRST_CONTENT_INDEX);
-
 export function CoverSlide() {
-  const { goTo, openRisk } = useBrochure();
+  const { openRisk } = useBrochure();
 
   // Animasi diputar setiap kali section ini kembali ke layar.
   const sectionRef = useRef<HTMLElement>(null);
@@ -134,72 +113,45 @@ export function CoverSlide() {
       </div>
 
       <ul
-        aria-label={c.chaptersLabel}
-        className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-5 fit:gap-y-4 px-6 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
+        aria-label={c.featuresLabel}
+        className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3.5 px-5 tab:mt-16 tab:grid-cols-3 tab:gap-x-6 tab:gap-y-5 tab:px-12"
       >
-        {CHAPTERS.map((slide, offset) => {
-          const image = chapterImages[slide.id];
-          const isLeft = offset % 2 === 0;
-          // Kartu ganjil terakhir diletakkan di tengah
-          const isCentered = isLeft && offset === CHAPTERS.length - 1;
-          const from = isCentered
-            ? { y: 40, scale: 0.8 }
-            : { x: isLeft ? -90 : 90, scale: 0.9 };
+        {coverFeatures.map((feature, i) => {
+          const isLeft = i % 2 === 0;
           return (
-            <li
-              key={slide.id}
-              // Tablet: 3 kolom (9 bab = 3x3), jadi zig-zag dan penengahan kartu ganjil dimatikan
-              className={`tab:transform-none! ${
-                isCentered
-                  ? "col-span-2 mx-auto w-[calc(50%-7px)] tab:col-span-1 tab:mx-0 tab:w-auto"
-                  : ""
-              }`}
-              // Posisi zig-zag ada di <li>, animasi di dalamnya, agar transform tidak bertabrakan
+            <motion.li
+              key={feature.id}
+              {...enter({ x: isLeft ? -70 : 70, scale: 0.92 }, 0.9 + i * 0.08, {
+                type: "spring",
+                stiffness: 200,
+                damping: 20,
+              })}
               style={{
-                transform: `translate(${cardShiftX[offset] ?? 0}px, ${isLeft ? LEFT_COLUMN_DROP : 0}px)`,
+                background:
+                  "linear-gradient(135deg,#3d2c12 0%,#1b1309 50%,#0a0805 100%) padding-box, linear-gradient(135deg,#f0b100 0%,#7a5614 35%,#3a2a10 60%,#d9a000 100%) border-box",
               }}
+              className="flex min-h-[5.5rem] items-center gap-2 rounded-[1.6rem] border-[1.5px] border-transparent px-3 py-3 text-shadow-none tab:min-h-28 tab:gap-4 tab:px-5"
             >
-              <motion.div
-                {...enter(from, 1 + offset * 0.1, {
-                  type: "spring",
-                  stiffness: 200,
-                  damping: 20,
-                })}
-                className="h-full"
-              >
-                {/* Melayang di wadah tersendiri agar tidak bertabrakan dengan transform animasi masuk dan efek tekan.
-                    Durasi dan titik mulai dibuat berbeda supaya kartu tidak bergerak serempak. */}
-                <div
-                  className="float-slow h-full"
-                  style={{
-                    animationDuration: `${3.6 + (offset % 3) * 0.5}s`,
-                    animationDelay: `-${(offset * 1.3) % 4}s`,
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => goTo(FIRST_CONTENT_INDEX + offset)}
-                    className="relative flex h-full min-h-[5.25rem] w-full flex-col items-start justify-center overflow-hidden rounded-2xl border border-gold bg-linear-to-b from-[#1f1805] to-[#0c0a05] py-2.5 pl-3.5 pr-[38%] text-left transition-transform active:scale-95 tab:min-h-28 tab:rounded-3xl tab:pl-6"
+              <span className="grid size-18 shrink-0 place-items-center tab:size-20">
+                <Image
+                  src={feature.image}
+                  alt=""
+                  width={96}
+                  height={96}
+                  className="size-full object-contain"
+                />
+              </span>
+              <span className="min-w-0 text-lg font-bold leading-tight text-white tab:text-xl">
+                {feature.parts.map((part) => (
+                  <span
+                    key={part.text}
+                    className={part.gold ? "text-gold" : undefined}
                   >
-                    <span className="rounded-full bg-gold px-2 text-t10 font-extrabold leading-4 text-black tab:px-3 tab:text-sm tab:leading-6">
-                      {String(offset + 1).padStart(2, "0")}
-                    </span>
-                    <span className="mt-1 block text-xs font-bold leading-[1.15] text-white tab:mt-2 tab:text-xl">
-                      {chapterCardTitles[slide.id] ?? slide.title}
-                    </span>
-                    {image && (
-                      <Image
-                        src={image}
-                        alt=""
-                        width={96}
-                        height={96}
-                        className="pointer-events-none absolute right-2 top-1/2 aspect-square w-[35%] -translate-y-1/2 object-contain"
-                      />
-                    )}
-                  </button>
-                </div>
-              </motion.div>
-            </li>
+                    {part.text}
+                  </span>
+                ))}
+              </span>
+            </motion.li>
           );
         })}
       </ul>

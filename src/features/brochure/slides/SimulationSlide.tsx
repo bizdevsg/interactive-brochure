@@ -87,7 +87,11 @@ function PriceField({
               className="grid h-11 w-8 shrink-0 place-items-center disabled:opacity-40 tab:h-14 tab:w-11"
             >
               <span className="grid size-5 place-items-center rounded-full bg-gold text-black tab:size-7">
-                <Icon aria-hidden className="size-3.5 tab:size-5" strokeWidth={3} />
+                <Icon
+                  aria-hidden
+                  className="size-3.5 tab:size-5"
+                  strokeWidth={3}
+                />
               </span>
             </button>
           ))}
@@ -362,89 +366,93 @@ export function SimulationSlide() {
       >
         {/* Tablet: kiri = pengaturan, kanan = hasil (dua kolom agar tidak terlalu tinggi) */}
         <div className="tab:min-w-0">
-        {/* Pilihan akun (dropdown) */}
-        <AccountSelect
-          value={productId}
-          onChange={(id) => {
-            interact();
-            track("product_select", { product: id });
-            setProductId(id);
-            setLots(products.find((item) => item.id === id)!.spec.lots);
-          }}
-        />
-
-        {/* BUY / SELL */}
-        <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1 tab:mt-5 tab:gap-5 tab:p-1.5">
-          {(["BUY", "SELL"] as const).map((choice) => {
-            const active = position === choice;
-            const Arrow = choice === "BUY" ? ArrowUpRight : ArrowDownRight;
-            return (
-              <button
-                key={choice}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  interact();
-                  setPosition(choice);
-                }}
-                className={cn(
-                  "min-h-11 min-w-0 rounded-full border py-1 pl-3 pr-2 text-left leading-tight transition-colors tab:min-h-16 tab:pl-6",
-                  active
-                    ? "border-transparent bg-linear-to-b from-[#ffe680] to-[#f5b81c] text-black"
-                    : "border-white/15 bg-black text-white",
-                )}
-              >
-                <span className="flex items-center gap-1 text-sm font-bold tab:text-xl">
-                  <Arrow aria-hidden className="size-4 tab:size-6" strokeWidth={3} />
-                  {choice}
-                </span>
-                <span className="block pl-5 text-t11 tab:pl-7 tab:text-sm">
-                  {choice === "BUY" ? c.buyHint : c.sellHint}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Input */}
-        <div className="mt-3.5 grid grid-cols-2 gap-3 tab:mt-6 tab:gap-5">
-          <PriceField label={c.openLabel} value={entry} onChange={setEntry} />
-          <PriceField label={c.closeLabel} value={exit} onChange={setExit} />
-          <SelectField
-            id="sim-lot"
-            label={c.lotLabel}
-            value={lots}
-            options={lotOptions}
-            onChange={(value) => {
+          {/* Pilihan akun (dropdown) */}
+          <AccountSelect
+            value={productId}
+            onChange={(id) => {
               interact();
-              setLots(value);
+              track("product_select", { product: id });
+              setProductId(id);
+              setLots(products.find((item) => item.id === id)!.spec.lots);
             }}
           />
-          <SelectField
-            id="sim-nights"
-            label={c.rolloverLabel}
-            value={nights}
-            options={Array.from({ length: MAX_NIGHTS + 1 }, (_, i) => i)}
-            onChange={setNights}
-            extra={
-              <button
-                type="button"
-                aria-expanded={nightsHint}
-                aria-label={`Penjelasan ${c.rolloverLabel}`}
-                onClick={() => setNightsHint((open) => !open)}
-                // Margin negatif: area sentuh lebih besar tanpa menggeser tata letak
-                className="-m-2 grid size-8 place-items-center text-muted"
-              >
-                <Info aria-hidden className="size-3.5" />
-              </button>
-            }
-          />
-        </div>
-        {nightsHint && (
-          <p className="mt-2 text-xs leading-relaxed text-muted tab:text-base">
-            {c.rolloverHint}
-          </p>
-        )}
+
+          {/* BUY / SELL */}
+          <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1 tab:mt-5 tab:gap-5 tab:p-1.5">
+            {(["BUY", "SELL"] as const).map((choice) => {
+              const active = position === choice;
+              const Arrow = choice === "BUY" ? ArrowUpRight : ArrowDownRight;
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    interact();
+                    setPosition(choice);
+                  }}
+                  className={cn(
+                    "min-h-11 min-w-0 rounded-full border py-1 pl-3 pr-2 text-left leading-tight transition-colors tab:min-h-16 tab:pl-6",
+                    active
+                      ? "border-transparent bg-linear-to-b from-[#ffe680] to-[#f5b81c] text-black"
+                      : "border-white/15 bg-black text-white",
+                  )}
+                >
+                  <span className="flex items-center gap-1 text-sm font-bold tab:text-xl">
+                    <Arrow
+                      aria-hidden
+                      className="size-4 tab:size-6"
+                      strokeWidth={3}
+                    />
+                    {choice}
+                  </span>
+                  <span className="block pl-5 text-t11 tab:pl-7 tab:text-sm">
+                    {choice === "BUY" ? c.buyHint : c.sellHint}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Input */}
+          <div className="mt-3.5 grid grid-cols-2 gap-3 tab:mt-6 tab:gap-5">
+            <PriceField label={c.openLabel} value={entry} onChange={setEntry} />
+            <PriceField label={c.closeLabel} value={exit} onChange={setExit} />
+            <SelectField
+              id="sim-lot"
+              label={c.lotLabel}
+              value={lots}
+              options={lotOptions}
+              onChange={(value) => {
+                interact();
+                setLots(value);
+              }}
+            />
+            <SelectField
+              id="sim-nights"
+              label={c.rolloverLabel}
+              value={nights}
+              options={Array.from({ length: MAX_NIGHTS + 1 }, (_, i) => i)}
+              onChange={setNights}
+              extra={
+                <button
+                  type="button"
+                  aria-expanded={nightsHint}
+                  aria-label={`Penjelasan ${c.rolloverLabel}`}
+                  onClick={() => setNightsHint((open) => !open)}
+                  // Margin negatif: area sentuh lebih besar tanpa menggeser tata letak
+                  className="-m-2 grid size-8 place-items-center text-muted"
+                >
+                  <Info aria-hidden className="size-3.5" />
+                </button>
+              }
+            />
+          </div>
+          {nightsHint && (
+            <p className="mt-2 text-xs leading-relaxed text-muted tab:text-base">
+              {c.rolloverHint}
+            </p>
+          )}
         </div>
 
         {/* Skenario cepat: harga tutup dihitung dari harga buka */}
@@ -478,7 +486,7 @@ export function SimulationSlide() {
           className="mt-3.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#2a1f08] to-[#14100a] p-4 tab:mt-0 tab:p-6"
           aria-live="polite"
         >
-          <p className="text-t11 font-bold tracking-wide text-gold tab:text-sm">
+          <p className="text-t11 font-bold tracking-wide text-gold tab:text-sm uppercase">
             {c.grossLabel}
           </p>
           {result ? (
@@ -501,7 +509,10 @@ export function SimulationSlide() {
             <p className="mt-2 text-sm text-red-300 tab:text-lg">{c.invalid}</p>
           )}
           <p className="mt-3 flex items-center gap-2.5 text-t13 leading-snug text-white tab:mt-5 tab:text-base">
-            <Info aria-hidden className="size-4 shrink-0 text-gold tab:size-5" />
+            <Info
+              aria-hidden
+              className="size-4 shrink-0 text-gold tab:size-5"
+            />
             {c.locked}
           </p>
         </motion.div>
@@ -532,9 +543,7 @@ export function SimulationSlide() {
         onClose={() => setMethodOpen(false)}
         title={c.methodLink}
       >
-        <p className="text-t15 leading-relaxed text-white">
-          {c.methodGross}
-        </p>
+        <p className="text-t15 leading-relaxed text-white">{c.methodGross}</p>
         <p className="mt-3 text-t15 leading-relaxed text-muted">
           {c.methodNet}
         </p>
