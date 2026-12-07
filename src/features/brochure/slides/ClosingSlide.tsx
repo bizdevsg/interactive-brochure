@@ -12,6 +12,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { OutlineButton } from "@/components/ui/OutlineButton";
 import { officialLinks, socialLinks, tiktokLiveUrl } from "@/config/site";
+import { asset } from "@/lib/asset";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
 import { closingContent as c } from "../data/content";
@@ -156,7 +157,7 @@ function LiveSchedule() {
       aria-label={`${live.titleLead} ${live.titleHighlight}`}
       className="relative mt-5 max-w-lg mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-center bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
       style={{
-        backgroundImage: `url('/images/slide-9/live-bg.webp')`,
+        backgroundImage: `url('${asset("/images/slide-9/live-bg.webp")}')`,
       }}
     >
       <Image
