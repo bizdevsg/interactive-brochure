@@ -155,7 +155,7 @@ function LiveSchedule() {
     <motion.section
       {...enter({ y: 30 }, 0.95)}
       aria-label={`${live.titleLead} ${live.titleHighlight}`}
-      className="relative mt-5 max-w-lg mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-center bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
+      className="relative mt-5 max-w-lg mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-bottom bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
       style={{
         backgroundImage: `url('${asset("/images/slide-9/live-bg.webp")}')`,
       }}
