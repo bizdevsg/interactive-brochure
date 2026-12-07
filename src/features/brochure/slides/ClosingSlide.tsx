@@ -1,13 +1,19 @@
-import { useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useId, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import {
+  ChevronRight,
+  ExternalLink,
+  Moon,
+  Radio,
+  Sun,
+  Sunrise,
+} from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { OutlineButton } from "@/components/ui/OutlineButton";
-import { officialLinks, socialLinks } from "@/config/site";
+import { officialLinks, socialLinks, tiktokLiveUrl } from "@/config/site";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
-import { FitHeight } from "../components/FitHeight";
 import { closingContent as c } from "../data/content";
 
 const iconClass = "size-8 shrink-0";
@@ -135,6 +141,86 @@ const linkLooks: Record<string, { Icon: () => ReactNode; gradient: string }> = {
   },
 };
 
+const liveIcons: Record<string, typeof Sun> = {
+  pagi: Sunrise,
+  siang: Sun,
+  malam: Moon,
+};
+
+/** Kartu jadwal live TikTok (dibuat dengan kode, jadi jam dan teks bisa diubah di data/content.ts). */
+function LiveSchedule() {
+  const live = c.live;
+  return (
+    <motion.section
+      {...enter({ y: 30 }, 0.95)}
+      aria-label={`${live.titleLead} ${live.titleHighlight}`}
+      className="relative mt-5 max-w-lg mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-center bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
+      style={{
+        backgroundImage: `url('/images/slide-9/live-bg.webp')`,
+      }}
+    >
+      <Image
+        src="/images/slide-9/live-phone.webp"
+        alt=""
+        className="pointer-events-none absolute right-[2%] top-5"
+      />
+
+      <div className="relative">
+        <h2 className="text-5xl font-extrabold leading-[1.15] text-white">
+          {live.titleLead}
+          <span className="block text-gold">{live.titleHighlight}</span>
+        </h2>
+
+        <ul className="mt-[7%] flex items-center gap-3">
+          {live.times.map((slot, i) => {
+            return (
+              <Fragment key={slot.id}>
+                {i > 0 && (
+                  <li
+                    aria-hidden
+                    className="h-15 w-2 rounded-full bg-gold/70"
+                  />
+                )}
+
+                <li className="grid w-full place-items-center gap-0.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#3d2c12]/90 to-[#17110a]/90 px-1 pb-3 pt-2.5 text-center">
+                  <Image src={slot.image} alt="" className="h-7 mb-1" />
+                  <span className="text-2xl font-extrabold leading-none text-white">
+                    <span className="sr-only">{slot.label}, pukul </span>
+                    {slot.time}
+                  </span>
+                  <span className="text- font-extrabold leading-none text-gold">
+                    {live.unit}
+                  </span>
+                </li>
+              </Fragment>
+            );
+          })}
+        </ul>
+
+        <p className="mx-auto mt-[5%] max-w-[19rem] text-center text-[clamp(0.8rem,3.9vw,1.05rem)] leading-snug text-white">
+          {live.description}
+        </p>
+
+        <a
+          href={tiktokLiveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-[4%] flex w-[65%] items-center overflow-hidden rounded-full border border-gold/50 bg-black/60 transition-transform active:scale-[0.98]"
+        >
+          <span className="grid h-9 w-14 shrink-0 place-items-center rounded-full bg-linear-to-r from-[#ff2d2d] to-[#c4121a] text-white">
+            <Radio aria-hidden className="size-5" />
+          </span>
+          <span className="flex-1 text-center text-[clamp(0.85rem,4.2vw,1.1rem)] font-bold text-white">
+            {live.ctaLead} <span className="text-gold">{live.handle}</span>
+          </span>
+          <ChevronRight aria-hidden className="mr-2 size-5 text-gold" />
+          <span className="sr-only">(buka TikTok di tab baru)</span>
+        </a>
+      </div>
+    </motion.section>
+  );
+}
+
 const linkStyle =
   "flex min-h-16 w-full items-center gap-3.5 rounded-[1.25rem] border border-[#ff7a00] bg-linear-to-r py-3 pl-[clamp(1.1rem,7vw,1.75rem)] pr-[clamp(1rem,8vw,2.25rem)] text-left text-black transition-transform active:scale-[0.98]";
 
@@ -145,8 +231,8 @@ export function ClosingSlide() {
   const shown = useReplayOnView(rootRef);
 
   return (
-    // Tablet: diperkecil secukupnya agar muat tanpa digulir (di HP tidak aktif)
-    <FitHeight reserve={8}>
+    // Ukuran asli di semua layar; bila isi lebih tinggi dari layar, slide digulir
+    <>
       <motion.div
         ref={rootRef}
         initial="hidden"
@@ -228,6 +314,8 @@ export function ClosingSlide() {
               })}
             </ul>
 
+            <LiveSchedule />
+
             {/* Media sosial resmi. Alamat diisi di config/site.ts (socialLinks); null = belum diverifikasi. */}
             <ul
               aria-label={c.socialLabel}
@@ -290,6 +378,6 @@ export function ClosingSlide() {
           </p>
         </BottomSheet>
       </motion.div>
-    </FitHeight>
+    </>
   );
 }

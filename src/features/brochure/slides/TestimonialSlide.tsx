@@ -29,7 +29,7 @@ function CardFace({ entry }: { entry: Testimonial }) {
         {c.cardBadge}
       </span> */}
       <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
-        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-base">
+        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-sm">
           <span
             aria-hidden
             className="mr-1 inline-block align-[-0.25em] text-3xl font-bold leading-[0] text-gold"

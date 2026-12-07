@@ -19,22 +19,89 @@ const darkCard = cn(
   "border-2 border-[#b8892a] bg-linear-to-b from-[#6b5230] to-[#3a2d1a] text-white text-shadow-none",
 );
 
-/** Panah emas tebal penghubung antar langkah. */
+/** Panah dari gambar (menghadap kanan); diputar lewat `rotate`, kotak pembungkus menentukan ruang yang dipakai. */
+function ArrowImage({
+  src,
+  className,
+  imageClassName,
+}: {
+  src: string;
+  className: string;
+  imageClassName: string;
+}) {
+  return (
+    <div aria-hidden className={cn("relative shrink-0", className)}>
+      <Image
+        src={src}
+        alt=""
+        className={cn(
+          "absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]",
+          imageClassName,
+        )}
+      />
+    </div>
+  );
+}
+
+/** Bagian kepala + sedikit batang dari arrow-2 (tanpa peregangan), supaya panah pendek dan tebal. */
+const ARROW_CROP = 0.58;
+function SolidArrow({
+  length,
+  rotate,
+  className,
+}: {
+  /** Panjang panah dalam rem (searah ujung panah). */
+  length: number;
+  rotate: number;
+  className: string;
+}) {
+  const imageWidth = length / ARROW_CROP;
+  return (
+    <div aria-hidden className={cn("relative shrink-0", className)}>
+      <div
+        className="absolute left-1/2 top-1/2 overflow-hidden drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]"
+        style={{
+          width: `${length}rem`,
+          height: `${(imageWidth * 81) / 271}rem`,
+          transform: `translate(-50%, -50%) rotate(${rotate}deg)`,
+        }}
+      >
+        <Image
+          src="/images/slide-1/arrow-2.webp"
+          alt=""
+          className="block max-w-none"
+          style={{
+            width: `${imageWidth}rem`,
+            marginLeft: `${length - imageWidth}rem`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Panah tebal penghubung antar langkah (menghadap bawah). */
 function FlowArrow() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 32 40"
-      className="mx-auto mb-1 h-7 w-7 drop-shadow-[0_0_5px_rgb(240_177_0/0.7)] tab:h-10 tab:w-9"
-    >
-      <defs>
-        <linearGradient id="eco-arrow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f5c43a" />
-          <stop offset="1" stopColor="#ffd400" />
-        </linearGradient>
-      </defs>
-      <path d="M11 0h10v20h9L16 40 2 20h9z" fill="url(#eco-arrow)" />
-    </svg>
+    <SolidArrow
+      length={2.3}
+      rotate={90}
+      className="mx-auto my-0.5 h-[2.3rem] w-8"
+    />
+  );
+}
+
+/** Dua panah dari kotak perusahaan: tebal ke Nasabah (naik), putus-putus ke Rekening Terpisah (turun). */
+function SplitArrows() {
+  return (
+    <div className="flex h-[3.6rem] items-center justify-between px-[24%] pt-1">
+      <SolidArrow length={3.4} rotate={-60} className="h-[3.4rem] w-12" />
+      <ArrowImage
+        src="/images/slide-1/arrow-1.webp"
+        className="h-12 w-24"
+        imageClassName="w-24 rotate-[40deg]"
+      />
+    </div>
   );
 }
 
@@ -98,8 +165,8 @@ function StepView({
     return (
       <div
         className={cn(
-          "relative mx-auto mt-4 rounded-[1.8rem] px-4 pb-4 pt-4",
-          narrow ? "w-[78%]" : "w-full",
+          "relative mx-auto mt-6 rounded-[1.4rem] px-2.5 pb-2.5 pt-4",
+          narrow ? "w-[72%]" : "w-[88%]",
           darkCard,
         )}
       >
@@ -113,17 +180,56 @@ function StepView({
           )}
         />
 
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           {step.nodes.map((node) => (
             <NodeCard
               key={node.name}
               node={node}
               onSelect={onSelect}
-              className="min-h-16 rounded-2xl"
-              logoClassName={narrow ? "max-h-11" : "max-h-10 tab:max-h-14"}
+              className="min-h-[3.25rem] rounded-xl px-1.5 py-1.5"
+              logoClassName={
+                narrow ? "max-h-9 tab:max-h-11" : "max-h-8 tab:max-h-10"
+              }
             />
           ))}
         </div>
+      </div>
+    );
+  }
+  if (step.kind === "parties") {
+    return (
+      <div className="flex items-center justify-center gap-[16%]">
+        {step.parties.map((party) => (
+          <button
+            key={party.name}
+            type="button"
+            onClick={() =>
+              onSelect({
+                name: party.name,
+                logo: party.image,
+                title: party.title,
+                description: party.description,
+              })
+            }
+            aria-haspopup="dialog"
+            aria-label={`${party.name}, buka penjelasan`}
+            className={cn(
+              "flex w-[30%] min-w-[7.4rem] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 shadow-[0_0_14px_rgb(240_177_0/0.5)] transition-transform active:scale-95",
+              lightCard,
+            )}
+          >
+            {party.image && (
+              <Image
+                src={party.image}
+                alt=""
+                className="size-8 shrink-0 object-contain"
+              />
+            )}
+            <span className="text-left text-t13 font-bold leading-tight tab:text-lg">
+              {party.name}
+            </span>
+          </button>
+        ))}
       </div>
     );
   }
@@ -132,32 +238,8 @@ function StepView({
     logo: step.image,
     title: step.title,
     description: step.description,
-    logoOnDark: step.kind === "brand",
+    logoOnDark: true,
   };
-  const tappable =
-    "mx-auto cursor-pointer transition-transform active:scale-95";
-  if (step.kind === "brand") {
-    return (
-      <button
-        type="button"
-        onClick={() => onSelect(node)}
-        aria-haspopup="dialog"
-        aria-label={`${step.name}, buka penjelasan`}
-        className={cn(
-          tappable,
-          "flex w-fit items-center justify-center gap-2 rounded-2xl px-6 py-5",
-          darkCard,
-        )}
-      >
-        {/* Logo lengkap (tanda SG + tulisan), jadi tidak perlu teks terpisah */}
-        <Image
-          src={step.image}
-          alt={step.name}
-          className="h-9 w-auto shrink-0 tab:h-12"
-        />
-      </button>
-    );
-  }
   return (
     <button
       type="button"
@@ -165,21 +247,16 @@ function StepView({
       aria-haspopup="dialog"
       aria-label={`${step.name}, buka penjelasan`}
       className={cn(
-        tappable,
-        "flex w-fit items-center justify-center gap-3 rounded-2xl px-6 py-3.5",
-        lightCard,
+        "mx-auto flex w-[44%] min-w-[9.5rem] cursor-pointer items-center justify-center gap-2 rounded-2xl px-3 py-3 transition-transform active:scale-95",
+        darkCard,
       )}
     >
-      {step.image && (
-        <Image
-          src={step.image}
-          alt=""
-          className="-my-2 size-11 shrink-0 object-contain"
-        />
-      )}
-      <span className="whitespace-nowrap text-lg font-bold tab:text-2xl">
-        {step.name}
-      </span>
+      {/* Logo lengkap (tanda SG + tulisan), jadi tidak perlu teks terpisah */}
+      <Image
+        src={step.image}
+        alt={step.name}
+        className="h-7 w-auto max-w-full shrink-0 tab:h-9"
+      />
     </button>
   );
 }
@@ -199,8 +276,15 @@ export function EcosystemSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-4"
+      className="relative isolate min-h-[calc(100dvh-10rem-var(--safe-bottom))] pb-4 pt-4"
     >
+      {/* Latar dekoratif: menara di belakang diagram, dipudarkan agar teks tetap terbaca */}
+      <Image
+        src="/images/slide-1/bg-menara.webp"
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute -bottom-25 -right-[12%] -z-10 w-[112%] max-w-none select-none opacity-35"
+      />
       <ChapterIntro
         stacked
         label={slideMeta("ecosystem").category}
@@ -209,7 +293,7 @@ export function EcosystemSlide() {
         description={c.description}
       />
 
-      <ol className="mt-8 flex w-full flex-col items-stretch">
+      <ol className="mt-6 flex w-full flex-col items-stretch">
         {/* Urutan muncul: kotak, panah, kotak, panah, ... (panah punya animasi sendiri) */}
         {c.steps.map((step, i) => (
           <Fragment key={i}>
@@ -221,7 +305,7 @@ export function EcosystemSlide() {
                   duration: 0.6,
                 })}
               >
-                <FlowArrow />
+                {step.kind === "parties" ? <SplitArrows /> : <FlowArrow />}
               </motion.li>
             )}
             <motion.li

@@ -129,20 +129,21 @@ export type EcosystemStep =
       labelClassName: string;
       nodes: EcosystemNode[];
     }
+  | { kind: "parties"; parties: EcosystemParty[] }
   | {
       kind: "brand";
       name: string;
       image: string;
       title: string;
       description: string;
-    }
-  | {
-      kind: "party";
-      name: string;
-      image: string | null;
-      title: string;
-      description: string;
     };
+
+export interface EcosystemParty {
+  name: string;
+  image: string | null;
+  title: string;
+  description: string;
+}
 
 export const ecosystemContent = {
   titleLead: "Ekosistem Perdagangan",
@@ -152,21 +153,11 @@ export const ecosystemContent = {
   /** Urutan = alur dari atas ke bawah; panah ditambahkan di antara langkah. Verifikasi nama lembaga sebelum rilis. */
   steps: [
     {
-      kind: "single",
-      node: {
-        name: "Kementerian Perdagangan RI",
-        logo: "/images/slide-1/kemendag.webp",
-        title: "Kementerian Perdagangan Republik Indonesia",
-        description:
-          "Kementerian yang menyusun dan menjalankan kebijakan di bidang perdagangan nasional. Perdagangan berjangka komoditi berada dalam lingkup kebijakan ini, dan pengawasannya dilakukan melalui Bappebti.",
-      },
-    },
-    {
       kind: "group",
-      label: "Regulator & Otoritas Terkait",
+      label: "Regulator & Otoritas",
       labelImage: "/images/slide-1/label-regulator.webp",
       /** Lebar gambar diatur per label agar tinggi pill-nya sama (gambar punya proporsi berbeda). */
-      labelClassName: "w-[15.4rem]",
+      labelClassName: "w-[46%]",
       nodes: [
         {
           name: "OJK",
@@ -189,20 +180,13 @@ export const ecosystemContent = {
           description:
             "Bank sentral Republik Indonesia yang bertugas menjaga stabilitas nilai rupiah, sistem pembayaran, dan stabilitas sistem keuangan.",
         },
-        {
-          name: "ASPEBTINDO",
-          logo: "/images/slide-1/aspebtindo.webp",
-          title: "Asosiasi Pialang Berjangka Indonesia",
-          description:
-            "Asosiasi yang menghimpun para pialang berjangka di Indonesia dan mendorong praktik usaha yang tertib dan profesional di antara anggotanya.",
-        },
       ],
     },
     {
       kind: "group",
       label: "Infrastruktur Pasar",
       labelImage: "/images/slide-1/label-infrastruktur.webp",
-      labelClassName: "w-[12.2rem]",
+      labelClassName: "w-[52%]",
       nodes: [
         {
           name: "JFX",
@@ -229,20 +213,23 @@ export const ecosystemContent = {
         "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi Solid Gold Berjangka.",
     },
     {
-      kind: "party",
-      name: "Nasabah",
-      image: "/images/icon-user.webp",
-      title: "Nasabah",
-      description:
-        "Pihak yang membuka rekening dan bertransaksi melalui pialang berjangka. Nasabah perlu memahami karakteristik kontrak dan risikonya sebelum bertransaksi.",
-    },
-    {
-      kind: "party",
-      name: "Rekening Terpisah",
-      image: "/images/icon-sheild-law.webp",
-      title: "Rekening Terpisah",
-      description:
-        "Rekening khusus di bank yang terpisah dari dana milik perusahaan pialang, tempat dana nasabah disimpan agar tidak bercampur dengan dana operasional pialang.",
+      kind: "parties",
+      parties: [
+        {
+          name: "Nasabah",
+          image: "/images/icon-user.webp",
+          title: "Nasabah",
+          description:
+            "Pihak yang membuka rekening dan bertransaksi melalui pialang berjangka. Nasabah perlu memahami karakteristik kontrak dan risikonya sebelum bertransaksi.",
+        },
+        {
+          name: "Rekening Terpisah",
+          image: "/images/icon-sheild-law.webp",
+          title: "Rekening Terpisah",
+          description:
+            "Rekening khusus di bank yang terpisah dari dana milik perusahaan pialang, tempat dana nasabah disimpan agar tidak bercampur dengan dana operasional pialang.",
+        },
+      ],
     },
   ] as EcosystemStep[],
   note: "Ini merupakan gambaran umum ekosistem perdagangan berjangka. Periksa legalitas, izin, dan status rekening melalui kanal resmi perusahaan serta regulator terkait sebelum melakukan transaksi.",
@@ -515,6 +502,37 @@ export const closingContent = {
   description:
     "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi Solid Gold Berjangka.",
   socialLabel: "Media sosial resmi",
+  /** Jadwal live TikTok. Verifikasi jam dan akun sebelum rilis. */
+  live: {
+    titleLead: "Jadwal",
+    titleHighlight: "Live TikTok",
+    unit: "WIB",
+    times: [
+      {
+        id: "pagi",
+        image: "/images/slide-9/ep_sunrise.webp",
+        time: "08.30",
+        label: "Sesi pagi",
+      },
+      {
+        id: "siang",
+        image: "/images/slide-9/fontisto_day-sunny.webp",
+        time: "13.30",
+        label: "Sesi siang",
+      },
+      {
+        id: "malam",
+        image: "/images/slide-9/material-symbols-light_bedtime.webp",
+        time: "19.00",
+        label: "Sesi malam",
+      },
+    ],
+    description:
+      "Update pasar, analisis, dan peluang trading bareng Analis Solid.",
+    ctaLead: "Live di",
+    handle: "@solidnews",
+    badge: "LIVE",
+  },
   legal: {
     cta: "Baca informasi hukum lengkap",
     title: "Informasi hukum",
