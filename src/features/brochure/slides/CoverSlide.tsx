@@ -30,7 +30,7 @@ export function CoverSlide() {
           className="absolute inset-0"
         >
           <Image
-            src="/images/opening/BANNER BROSUR.png"
+            src="/images/opening/banner-brosur.webp"
             alt="Tampilan aplikasi Solid Gold Berjangka pada ponsel"
             fill
             priority
