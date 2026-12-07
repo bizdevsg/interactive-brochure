@@ -283,6 +283,9 @@ export function EcosystemSlide() {
         src="/images/slide-1/bg-menara.webp"
         alt=""
         aria-hidden
+        width={800}
+        height={800}
+        loading="eager"
         className="pointer-events-none absolute -bottom-25 -right-[12%] -z-10 w-[112%] max-w-none select-none opacity-35"
       />
       <ChapterIntro
