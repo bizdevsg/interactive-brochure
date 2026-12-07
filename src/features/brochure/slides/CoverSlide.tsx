@@ -30,11 +30,11 @@ export function CoverSlide() {
           className="absolute inset-0"
         >
           <Image
-            src="/images/banner-depan.webp"
+            src="/images/opening/BANNER BROSUR.png"
             alt="Tampilan aplikasi Solid Gold Berjangka pada ponsel"
             fill
             priority
-            className="object-cover object-[55%_50%]"
+            className="object-cover object-[5%_50%]"
           />
         </motion.div>
         <div

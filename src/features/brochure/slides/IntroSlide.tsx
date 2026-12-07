@@ -28,8 +28,7 @@ const decorations = [
   },
   {
     src: "/images/icon-bab/3.webp",
-    position:
-      "-right-9 bottom-24 size-32 tab:size-56",
+    position: "-right-9 bottom-24 size-32 tab:size-56",
     opacity: "opacity-70",
     rotation: "rotate-330",
     fromX: 80,
