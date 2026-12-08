@@ -159,7 +159,7 @@ export const simulationContent = {
   productImages: {
     mikro: "/images/akun-mikro.webp",
     mini: "/images/akun-mini.webp",
-    reguler: "/images/akun-standard.png",
+    reguler: "/images/akun-standard.webp",
   } as Partial<Record<ProductId, string>>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [

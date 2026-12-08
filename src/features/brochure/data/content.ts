@@ -530,7 +530,7 @@ export const closingContent = {
     description:
       "Update pasar, analisis, dan peluang trading bareng Analis Solid.",
     ctaLead: "Live di",
-    handle: "@solidnews",
+    handle: "@solidgold_news",
     badge: "LIVE",
   },
   legal: {

@@ -187,7 +187,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
                 float-slow, sehingga saat satu naik yang lain turun */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-250/316 w-[min(70cqw,73cqh)] -translate-x-1/2 -translate-y-1/2">
               <Image
-                src="/images/hp-intro-berita.png"
+                src="/images/hp-intro-berita.webp"
                 alt=""
                 width={544}
                 height={1076}
@@ -196,7 +196,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               />
               {/* Ditulis belakangan agar tampil di depan */}
               <Image
-                src="/images/hp-intro-beranda.png"
+                src="/images/hp-intro-beranda.webp"
                 alt="Tampilan aplikasi Solid Gold Berjangka pada dua ponsel"
                 width={560}
                 height={1080}

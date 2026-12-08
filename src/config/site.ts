@@ -62,8 +62,8 @@ export const socialLinks: OfficialLink[] = [
   },
 ];
 
-/** Akun TikTok tempat siaran langsung analis (tertulis @solidnews di banner jadwal). Perlu diverifikasi sebelum rilis. */
-export const tiktokLiveUrl = "https://www.tiktok.com/@solidnews";
+/** Akun TikTok tempat siaran langsung analis (tertulis https://www.tiktok.com/@solidgold_news di banner jadwal). Perlu diverifikasi sebelum rilis. */
+export const tiktokLiveUrl = "https://www.tiktok.com/@solidgold_news";
 
 /** Halaman e-book edukasi resmi, tujuan tautan "Pelajari Dasar Trading" di slide kuis. */
 export const ebookUrl = "https://sg-berjangka.com/id/education/ebook";
