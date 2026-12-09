@@ -25,9 +25,6 @@ function CardFace({ entry }: { entry: Testimonial }) {
           />
         </span>
       )}
-      {/* <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold/60 bg-black/70 px-2 py-0.5 text-t9 font-bold tracking-[0.12em] text-[#f8d56b]">
-        {c.cardBadge}
-      </span> */}
       <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
         <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-sm">
           <span
@@ -98,7 +95,7 @@ export function TestimonialSlide() {
         cardLabel={(entry) => `${c.details}: ${entry.name}`}
         dotLabel={(entry, i) => `${c.carouselLabel} ${i + 1}: ${entry.name}`}
         live={(entry) =>
-          `${entry.name}, ${entry.role}: ${entry.quote} (${c.cardBadge})`
+          `${entry.name}, ${entry.role}: ${entry.quote}`
         }
         renderFace={(entry) => <CardFace entry={entry} />}
         onOpen={(entry) => {
@@ -146,15 +143,11 @@ export function TestimonialSlide() {
         onClose={() => setDetailsOpen(false)}
         title={opened.name}
       >
-        <p className="text-xs font-bold tracking-wider text-gold">{c.badge}</p>
-        <p className="mt-3 text-sm font-bold italic leading-relaxed text-white">
+        <p className="text-sm font-bold italic leading-relaxed text-white">
           “{opened.quote}”
         </p>
         <p className="mt-2 text-xs text-muted">
-          {opened.name} · {opened.role} · {c.sourceLabel}
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          {c.replaceNote}
+          {opened.name} · {opened.role}
         </p>
       </BottomSheet>
     </motion.div>

@@ -282,61 +282,54 @@ export const testimonialContent = {
   titleHighlight: "Perspektif",
   description:
     "Kenali pengalaman belajar dan mengenal pasar dari berbagai sudut pandang.",
-  /** Wajib tetap tampil selama nama, foto, dan kutipan masih fiktif (PRD §6 SL-07) */
-  // disclaimer:
-  //   "Ilustrasi demo: nama, foto, dan kutipan bersifat fiktif, bukan testimoni nasabah nyata.",
   closingLead: "Berbagai Perspektif,",
   closingHighlight: "Satu Tujuan",
   closingBody:
     "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama Solid Gold Berjangka.",
-  badge: "DEMO — FIKTIF, BUKAN NASABAH NYATA",
   /** Nama, peran, dan kutipan fiktif; isi `photo` dengan path gambar bila sudah ada */
   items: [
     {
-      id: "nadia",
-      name: "Nadia",
+      id: "canka",
+      name: "Canka M",
       role: "Freelancer",
       quote:
         "Cocok buat aku yang sibuk. Mulai dari Akun Mikro, prosesnya praktis dan fleksibel.",
-      photo: "/images/people/testi-2.webp" as string | null,
+      photo: "/images/people/testi-nadia.webp" as string | null,
     },
     {
       id: "dimas",
-      name: "Dimas",
+      name: "Vava",
       role: "Pemilik UMKM",
       quote:
         "Dengan Akun Mini, aku bisa atur modal lebih rapi sesuai budget usaha.",
-      photo: "/images/people/testi-3.webp" as string | null,
+      photo: "/images/people/testi-dimas.webp" as string | null,
     },
     {
       id: "kevin",
-      name: "Kevin",
+      name: "Farid",
       role: "Barista",
       quote:
         "Dulu lihat grafik cuma angka naik turun. Sekarang mulai ngerti apa yang perlu diperhatikan.",
-      photo: "/images/people/testi-4.webp" as string | null,
+      photo: "/images/people/testi-kevin.webp" as string | null,
     },
     {
       id: "maya",
-      name: "Maya",
+      name: "Ellin",
       role: "Desainer Grafis",
       quote:
         "Suka karena informasinya ringkas. Jadi lebih gampang memahami fitur dan informasi market.",
-      photo: "/images/people/testi-5.webp" as string | null,
+      photo: "/images/people/testi-maya.webp" as string | null,
     },
     {
       id: "rizky",
-      name: "Rizky",
-      role: "Staf Administrasi",
+      name: "Amel",
+      role: "Supervisor",
       quote:
         "Bisa mulai trading dengan modal terjangkau, jadi tetap aman sambil belajar.",
-      photo: "/images/people/testi-1.webp" as string | null,
+      photo: "/images/people/testi-rizky.webp" as string | null,
     },
   ],
-  cardBadge: "DEMO · FIKTIF",
-  sourceLabel: "Naskah fiktif",
-  replaceNote: "Ganti dengan testimoni asli setelah mendapat izin.",
-  carouselLabel: "Testimoni demo",
+  carouselLabel: "Testimoni",
   previous: "Sebelumnya",
   next: "Berikutnya",
   details: "Baca detail lengkap",

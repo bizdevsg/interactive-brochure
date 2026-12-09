@@ -115,7 +115,7 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
 ];
 
 export const productsContent = {
-  titleLead: "Pahami Pilihan",
+  titleLead: "Berbagai Pilihan",
   titleHighlight: "Akun Solid",
   description:
     "Pahami kebutuhan pembukaan awal dan spesifikasi setiap jenis akun sebelum menentukan pilihan.",
