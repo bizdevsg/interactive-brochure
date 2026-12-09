@@ -8,28 +8,21 @@ import type { ContractSpec } from "@/lib/simulation";
 export interface Product {
   id: ProductId;
   name: string;
-  /** Judul kolom pada tabel perbandingan */
   shortName: string;
   minOpening: string;
-  /** Setara rupiah pada kurs tetap; kartu menampilkannya dan memberi tanda * */
   minOpeningIdr?: string;
-  /** Kosong: baris "Satuan" pada kartu disembunyikan */
   unitRange?: string;
-  /** Teks kartu di slide Produk */
-  card: { name: string; opening: string; unit: string };
+  card: { name: string; opening: string };
   verified: boolean;
-  /** true: di slide pilihan akun, semua nilainya diganti "Coming Soon" */
   comingSoon?: boolean;
   spec: ContractSpec;
-  /** Nilai untuk tabel perbandingan */
   rows: {
     contractSize: string;
     minLot: string;
     maxOpenLot: string;
     margin: string;
     commission: string;
-    rollover: string;
-    tick: string;
+    spread: string;
   };
 }
 
@@ -39,7 +32,7 @@ export const products: Product[] = [
     id: "mikro",
     name: "Micro Account",
     shortName: "Mikro",
-    card: { name: "Mikro", opening: "$ 50", unit: "Satuan 0,01 – 0,05 lot" },
+    card: { name: "Mikro", opening: "$ 50" },
     comingSoon: false,
     minOpening: "USD 50,00",
     unitRange: "0,01 - 0,05 lot",
@@ -56,15 +49,14 @@ export const products: Product[] = [
       maxOpenLot: "0,05",
       margin: "10",
       commission: "0,01",
-      rollover: "0,5",
-      tick: "0,01",
+      spread: "0,02",
     },
   },
   {
     id: "mini",
     name: "Mini Account",
     shortName: "Mini",
-    card: { name: "Mini", opening: "$ 500", unit: "Satuan 0,1 – 0,5 lot" },
+    card: { name: "Mini", opening: "$ 500" },
     comingSoon: false,
     minOpening: "USD 500,00",
     unitRange: "0,1 - 0,5 lot",
@@ -81,15 +73,14 @@ export const products: Product[] = [
       maxOpenLot: "0,5",
       margin: "100",
       commission: "0,1",
-      rollover: "0,5",
-      tick: "0,01",
+      spread: "0,2",
     },
   },
   {
     id: "reguler",
     name: "Standard Account",
     shortName: "Standard",
-    card: { name: "Standard", opening: "$ 10,000", unit: "> 1 lot" },
+    card: { name: "Standard", opening: "$ 10,000" },
     comingSoon: false,
     minOpening: "USD 10.000,00",
     unitRange: "1 lot - ∞ lot",
@@ -106,8 +97,7 @@ export const products: Product[] = [
       maxOpenLot: "> 1",
       margin: "1000",
       commission: "15",
-      rollover: "5",
-      tick: "0,01",
+      spread: "0,4",
     },
   },
 ];
@@ -120,9 +110,8 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
   { key: "minLot", label: "Minimum lot" },
   { key: "maxOpenLot", label: "Batas lot terbuka" },
   { key: "margin", label: "Margin (USD/lot)" },
-  { key: "commission", label: "Komisi (USD/lot)" },
-  { key: "rollover", label: "Rollover BUY/SELL (USD/lot/malam)" },
-  { key: "tick", label: "Tick harga (USD/oz)" },
+  { key: "commission", label: "Komisi (USD/lot/side)" },
+  { key: "spread", label: "Komisi (USD/lot/side)" },
 ];
 
 export const productsContent = {
@@ -145,9 +134,9 @@ export const simulationContent = {
   titleHighlight: "Apa Dampaknya?",
   accountLabel: "Jenis akun",
   productNames: {
-    mikro: "Gold Mikro",
-    mini: "Gold Mini",
-    reguler: "Gold Standard",
+    mikro: "Mikro",
+    mini: "Mini",
+    reguler: "Standard",
   } as Record<ProductId, string>,
   /** Rentang lot singkat di kartu pemilih akun */
   productRanges: {

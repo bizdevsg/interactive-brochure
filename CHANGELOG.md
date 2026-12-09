@@ -15,6 +15,8 @@
 - Menambahkan slide pengantar dengan ringkasan, dialog pengantar dan gambar, serta daftar bab yang dapat dibuka langsung.
 
 ### Changed
+- Merapatkan jarak antara label BUY/SELL dan Entry pada slide simulasi agar lebih mudah dibaca.
+- Menyesuaikan pilihan BUY/SELL pada slide simulasi dengan referensi, termasuk indikator BUY hijau, SELL merah, dan posisi ikon arah.
 - Membuat header ikut bergulir bersama konten slide agar ruang baca tidak terhalang header tetap.
 - Memindahkan nomor besar ke area konten agar ikut bergulir, sementara header dan navigasi tetap di tempat.
 - Menganimasikan setiap digit nomor header secara terpisah sehingga hanya digit yang berubah ikut bergeser.
@@ -31,6 +33,7 @@
 - Memperbesar komposisi ponsel dan efek cahaya cover secara bersamaan.
 
 ### Fixed
+- Merapikan panah bercabang pada diagram ekosistem menggunakan aset panah penuh untuk Nasabah dan panah putus-putus untuk Rekening Terpisah sesuai referensi.
 - Mengurangi ruang kosong bawah pada bottom sheet yang muncul akibat tambahan safe area di iOS.
 - Memperbaiki sisi angka animasi header yang terpotong dengan memberi ruang pada bentuk angka miring.
 - Mengurangi ruang kosong di bawah konten slide agar sesuai dengan tinggi navigasi bawah.

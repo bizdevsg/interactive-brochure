@@ -53,10 +53,6 @@ export function QuizSlide() {
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
-  const total = c.items.length;
-  const done = c.items.filter((item) => checked.includes(item.id)).length;
-  const allYes = done === total;
-
   return (
     <motion.div
       ref={rootRef}
@@ -90,7 +86,7 @@ export function QuizSlide() {
         </motion.div>
       </div>
 
-      <motion.div
+      {/* <motion.div
         {...enter({ y: 30 }, 0.5)}
         className={`${cardStyle} mt-6 px-3.5 pb-3 pt-3`}
       >
@@ -115,6 +111,16 @@ export function QuizSlide() {
             style={{ width: `${(done / total) * 100}%` }}
           />
         </div>
+      </motion.div> */}
+
+      <motion.div {...enter({ y: 30 }, 0.5)} className={`mt-6`}>
+        <GoldButton
+          className="min-h-10! w-full text-sm! tab:text-xl!"
+          aria-haspopup="dialog"
+          onClick={() => setQrOpen(true)}
+        >
+          {c.demoCta}
+        </GoldButton>
       </motion.div>
 
       <ul className="mt-4 space-y-3">
@@ -135,10 +141,10 @@ export function QuizSlide() {
                   aria-hidden
                   className="min-h-full w-px shrink-0 self-stretch bg-gold/40"
                 />
-                <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-white tab:text-base">
+                <p className="min-w-0 flex-1 text-t11 font-semibold leading-snug text-white">
                   {item.question}
                 </p>
-                <div className="flex shrink-0 gap-1.5">
+                <div className="flex flex-col gap-1 shrink-0">
                   <button
                     type="button"
                     aria-pressed={yes}
@@ -152,6 +158,7 @@ export function QuizSlide() {
                     <Check aria-hidden strokeWidth={4} className="size-3" />
                     {c.yes}
                   </button>
+
                   <button
                     type="button"
                     aria-pressed={no}
@@ -172,21 +179,12 @@ export function QuizSlide() {
         })}
       </ul>
 
-      <motion.div {...enter({ y: 30 }, 1)} className="mt-5">
-        <GoldButton
-          className="min-h-11! w-full text-sm! tab:text-xl!"
-          aria-haspopup="dialog"
-          disabled={!allYes}
-          aria-describedby={allYes ? undefined : "demo-locked"}
-          onClick={() => setQrOpen(true)}
-        >
-          {c.demoCta}
-        </GoldButton>
+      <motion.div {...enter({ y: 30 }, 1)} className="mt-1">
         <a
           href={ebookUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mx-auto mt-5 flex min-h-11 w-fit items-center text-xs text-white underline underline-offset-2 tab:text-base"
+          className="mx-auto flex min-h-11 w-fit items-center text-xs text-white underline underline-offset-2 tab:text-base"
         >
           {c.learnFirst}
         </a>

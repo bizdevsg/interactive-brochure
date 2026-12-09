@@ -19,30 +19,6 @@ const darkCard = cn(
   "border-2 border-[#b8892a] bg-linear-to-b from-[#6b5230] to-[#3a2d1a] text-white text-shadow-none",
 );
 
-/** Panah dari gambar (menghadap kanan); diputar lewat `rotate`, kotak pembungkus menentukan ruang yang dipakai. */
-function ArrowImage({
-  src,
-  className,
-  imageClassName,
-}: {
-  src: string;
-  className: string;
-  imageClassName: string;
-}) {
-  return (
-    <div aria-hidden className={cn("relative shrink-0", className)}>
-      <Image
-        src={src}
-        alt=""
-        className={cn(
-          "absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]",
-          imageClassName,
-        )}
-      />
-    </div>
-  );
-}
-
 /** Bagian kepala + sedikit batang dari arrow-2 (tanpa peregangan), supaya panah pendek dan tebal. */
 const ARROW_CROP = 0.58;
 function SolidArrow({
@@ -91,16 +67,23 @@ function FlowArrow() {
   );
 }
 
-/** Dua panah dari kotak perusahaan: tebal ke Nasabah (naik), putus-putus ke Rekening Terpisah (turun). */
+/** Panah penuh dari Nasabah dan panah putus-putus menuju Rekening Terpisah. */
 function SplitArrows() {
   return (
-    <div className="flex h-[3.6rem] items-center justify-between px-[24%] pt-1">
-      <SolidArrow length={3.4} rotate={-60} className="h-[3.4rem] w-12" />
-      <ArrowImage
-        src="/images/slide-1/arrow-1.webp"
-        className="h-12 w-24"
-        imageClassName="w-24 rotate-[40deg]"
-      />
+    <div className="relative h-14 w-full">
+      <div className="absolute left-[32%] top-0 -translate-x-1/2">
+        <SolidArrow length={2.8} rotate={-45} className="h-14 w-14" />
+      </div>
+      <div
+        aria-hidden
+        className="absolute left-[68%] top-0 flex h-14 w-14 -translate-x-1/2 items-center justify-center"
+      >
+        <Image
+          src="/images/slide-1/arrow-1.webp"
+          alt=""
+          className="w-14 max-w-none rotate-45 drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]"
+        />
+      </div>
     </div>
   );
 }
@@ -214,7 +197,7 @@ function StepView({
             aria-haspopup="dialog"
             aria-label={`${party.name}, buka penjelasan`}
             className={cn(
-              "flex w-[30%] min-w-[7.4rem] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 shadow-[0_0_14px_rgb(240_177_0/0.5)] transition-transform active:scale-95",
+              "flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl p-2 shadow-[0_0_14px_rgb(240_177_0/0.5)] transition-transform active:scale-95",
               lightCard,
             )}
           >
@@ -222,9 +205,10 @@ function StepView({
               <Image
                 src={party.image}
                 alt=""
-                className="size-8 shrink-0 object-contain"
+                className="size-10 shrink-0 object-contain"
               />
             )}
+
             <span className="text-left text-t13 font-bold leading-tight tab:text-lg">
               {party.name}
             </span>

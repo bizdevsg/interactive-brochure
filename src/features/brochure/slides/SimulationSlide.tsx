@@ -340,7 +340,7 @@ export function SimulationSlide() {
           />
 
           {/* BUY / SELL */}
-          <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-full border border-gold p-1">
+          <div className="mt-3.5 grid grid-cols-2 gap-2 rounded-full border border-gold bg-[#131313] p-1">
             {(["BUY", "SELL"] as const).map((choice) => {
               const active = position === choice;
               const Arrow = choice === "BUY" ? ArrowUpRight : ArrowDownRight;
@@ -354,23 +354,41 @@ export function SimulationSlide() {
                     setPosition(choice);
                   }}
                   className={cn(
-                    "min-h-11 min-w-0 rounded-full border py-1 pl-3 pr-2 text-left leading-tight transition-colors",
+                    "flex min-h-11 min-w-0 items-center gap-2 rounded-full border p-2 text-center text-white leading-tight transition-colors cursor-pointer",
                     active
-                      ? "border-transparent bg-linear-to-b from-[#ffe680] to-[#f5b81c] text-black"
-                      : "border-white/15 bg-black text-white",
+                      ? choice === "BUY"
+                        ? "border-emerald-700 bg-[#153529]"
+                        : "border-red-800 bg-[#351919]"
+                      : "border-[#333333] bg-black/10",
                   )}
                 >
-                  <span className="flex items-center gap-1 text-sm font-bold tab:text-xl">
-                    <Arrow
-                      aria-hidden
-                      className="size-4 tab:size-6"
-                      strokeWidth={3}
-                    />
-                    {choice}
-                  </span>
-                  <span className="block pl-5 text-t11 tab:text-sm">
-                    {choice === "BUY" ? c.buyHint : c.sellHint}
-                  </span>
+                  <div
+                    className={cn(
+                      "rounded-full p-1",
+                      active
+                        ? choice === "BUY"
+                          ? "border-emerald-700 bg-emerald-500"
+                          : "border-red-800 bg-red-500"
+                        : "border-[#333333] bg-black/50",
+                    )}
+                  >
+                    {(choice === "SELL" || choice === "BUY") && (
+                      <Arrow
+                        aria-hidden
+                        className="size-5 shrink-0 tab:size-6"
+                        strokeWidth={3}
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col items-start gap-0">
+                    <p className="m-0 p-0 text-sm font-bold leading-none tab:text-lg tab:leading-none">
+                      {choice}
+                    </p>
+                    <p className="m-0 mt-0.5 p-0 text-t11 leading-none tab:text-xs tab:leading-none">
+                      {choice === "BUY" ? c.buyHint : c.sellHint}
+                    </p>
+                  </div>
                 </button>
               );
             })}

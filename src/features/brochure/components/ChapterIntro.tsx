@@ -57,7 +57,7 @@ export function ChapterIntro({
           </>
         ) : (
           <motion.span {...enter({ x: -80 }, 0.15)} className="block">
-            {lead} <span className="text-gold">{highlight}</span>
+            {lead} <br /> <span className="text-gold">{highlight}</span>
           </motion.span>
         )}
       </h1>

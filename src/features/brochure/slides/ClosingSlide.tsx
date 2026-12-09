@@ -155,7 +155,7 @@ function LiveSchedule() {
     <motion.section
       {...enter({ y: 30 }, 0.95)}
       aria-label={`${live.titleLead} ${live.titleHighlight}`}
-      className="relative mt-5 max-w-lg mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-bottom bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
+      className="relative mt-5 mx-auto overflow-hidden rounded-[1.6rem] border border-gold/50 bg-black bg-bottom bg-cover px-[4.5%] pb-[5%] pt-[5.5%] text-shadow-none"
       style={{
         backgroundImage: `url('${asset("/images/slide-9/live-bg.webp")}')`,
       }}
@@ -163,11 +163,11 @@ function LiveSchedule() {
       <Image
         src="/images/slide-9/live-phone.webp"
         alt=""
-        className="pointer-events-none absolute right-[2%] top-5"
+        className="pointer-events-none absolute right-[2%] max-w-30 top-5"
       />
 
       <div className="relative">
-        <h2 className="text-5xl font-extrabold leading-[1.15] text-white">
+        <h2 className="text-2xl sm:text-4xl font-extrabold leading-[1.15] text-white">
           {live.titleLead}
           <span className="block text-gold">{live.titleHighlight}</span>
         </h2>
@@ -185,11 +185,11 @@ function LiveSchedule() {
 
                 <li className="grid w-full place-items-center gap-0.5 rounded-2xl border border-gold/50 bg-linear-to-b from-[#3d2c12]/90 to-[#17110a]/90 px-1 pb-3 pt-2.5 text-center">
                   <Image src={slot.image} alt="" className="h-7 mb-1" />
-                  <span className="text-2xl font-extrabold leading-none text-white">
+                  <span className="text-xl sm:text-2xl font-extrabold leading-none text-white">
                     <span className="sr-only">{slot.label}, pukul </span>
                     {slot.time}
                   </span>
-                  <span className="text- font-extrabold leading-none text-gold">
+                  <span className="text-sm sm:text-base font-extrabold leading-none text-gold">
                     {live.unit}
                   </span>
                 </li>
@@ -198,7 +198,7 @@ function LiveSchedule() {
           })}
         </ul>
 
-        <p className="mx-auto mt-[5%] max-w-[19rem] text-center text-[clamp(0.8rem,3.9vw,1.05rem)] leading-snug text-white">
+        <p className="mx-auto mt-[5%] max-w-[15rem] text-center text-xs sm:text-sm leading-snug text-white">
           {live.description}
         </p>
 
@@ -206,12 +206,12 @@ function LiveSchedule() {
           href={tiktokLiveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mx-auto mt-[4%] flex w-[65%] items-center overflow-hidden rounded-full border border-gold/50 bg-black/60 transition-transform active:scale-[0.98]"
+          className="mx-auto mt-[4%] flex max-w-xs items-center overflow-hidden rounded-full border border-gold/50 bg-black/60 transition-transform active:scale-[0.98]"
         >
           <span className="grid h-9 w-14 shrink-0 place-items-center rounded-full bg-linear-to-r from-[#ff2d2d] to-[#c4121a] text-white">
             <Radio aria-hidden className="size-5" />
           </span>
-          <span className="flex-1 text-center text-[clamp(0.85rem,4.2vw,1.1rem)] font-bold text-white">
+          <span className="flex-1 text-center text-sm md:text-base font-bold text-white">
             {live.ctaLead} <span className="text-gold">{live.handle}</span>
           </span>
           <ChevronRight aria-hidden className="mr-2 size-5 text-gold" />
@@ -244,7 +244,7 @@ export function ClosingSlide() {
         {/* Tablet: banner di kiri, judul dan tautan di kanan */}
         <div>
           {/* -mx-5: gambar utama melebar sampai tepi layar. Bagian bawahnya sudah transparan. */}
-          <motion.div
+          {/* <motion.div
             {...enter({ y: 60, scale: 0.94 }, 0.35)}
             className="pointer-events-none -mx-5 pt-[var(--safe-top)] min-[480px]:mx-auto min-[480px]:max-w-md min-[480px]:[mask-image:radial-gradient(ellipse_closest-side_at_center,#000_62%,transparent_100%)]"
           >
@@ -256,15 +256,17 @@ export function ClosingSlide() {
               className="h-auto w-full"
               priority
             />
-          </motion.div>
+          </motion.div> */}
+
+          <LiveSchedule />
 
           <div>
             <motion.h1
               {...enter({ y: 30 }, 0.45)}
-              className="relative -mt-4 fit:-mt-14 text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
+              className="relative mt-4 text-[clamp(1.75rem,7.5vw,2rem)] text-center font-extrabold leading-[1.1] tracking-tight text-white tab:text-5xl"
             >
               {c.titleLead}{" "}
-              <span className="text-gold">{c.titleHighlight}</span>
+              <span className="text-gold text-center">{c.titleHighlight}</span>
             </motion.h1>
 
             <ul className="mt-5 space-y-3">
@@ -278,7 +280,7 @@ export function ClosingSlide() {
                       <span className="block text-[clamp(15px,4.4vw,17px)] fit:text-xl font-bold leading-tight tab:text-xl">
                         {link.title}
                       </span>
-                      <span className="mt-1 block text-[clamp(12.5px,3.6vw,14px)] fit:text-base font-bold leading-tight tab:text-base">
+                      <span className="block text-[clamp(12.5px,3.6vw,14px)] fit:text-base font-bold leading-tight tab:text-base">
                         {link.subtitle}
                       </span>
                     </span>
@@ -315,10 +317,8 @@ export function ClosingSlide() {
               })}
             </ul>
 
-            <LiveSchedule />
-
             {/* Media sosial resmi. Alamat diisi di config/site.ts (socialLinks); null = belum diverifikasi. */}
-            <ul
+            {/* <ul
               aria-label={c.socialLabel}
               className="mt-6 flex items-center justify-center gap-4"
             >
@@ -355,7 +355,7 @@ export function ClosingSlide() {
                   </motion.li>
                 );
               })}
-            </ul>
+            </ul> */}
           </div>
         </div>
 

@@ -68,9 +68,6 @@ export function ProductsSlide() {
                   {product.card.opening}
                   <sup className="text-xs tab:text-base text-red-500">*</sup>
                 </span>
-                <span className="mt-1.5 text-t11 leading-tight text-white tab:text-base">
-                  {product.card.unit}
-                </span>
               </button>
             </motion.div>
           );
@@ -86,7 +83,7 @@ export function ProductsSlide() {
             <tr className="bg-gold text-[#131313] text-shadow-none">
               <th
                 scope="col"
-                className="py-3.5 pl-3.5 pr-1 text-md font-bold uppercase tab:text-base"
+                className="px-0.5 py-3 text-center text-sm font-bold uppercase tab:text-base"
               >
                 {c.parameterLabel}
               </th>
@@ -95,7 +92,7 @@ export function ProductsSlide() {
                 <th
                   key={product.id}
                   scope="col"
-                  className="px-0.5 py-3.5 text-center text-md font-bold uppercase tab:text-base"
+                  className="px-0.5 py-2 text-center text-sm font-bold uppercase tab:text-base"
                 >
                   {product.shortName}
                 </th>
@@ -112,7 +109,7 @@ export function ProductsSlide() {
               >
                 <th
                   scope="row"
-                  className="py-3 fit:py-2 pl-3.5 pr-1 text-t13 font-normal leading-snug text-white tab:text-base"
+                  className="py-3 fit:py-2 pl-3.5 pr-1 text-t10 font-normal leading-snug text-white tab:text-base"
                 >
                   {row.label}
                 </th>

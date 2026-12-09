@@ -28,13 +28,13 @@ export const officialLinks: OfficialLink[] = [
   },
   {
     id: "android",
-    title: "Unduh untuk Android",
+    title: "Demo untuk Android",
     subtitle: "Google Play",
     href: "https://play.google.com/store/apps/details?id=com.solidgoldberjangka.minimicro&pcampaignid=web_share",
   },
   {
     id: "ios",
-    title: "Unduh untuk iOS",
+    title: "Demo untuk iOS",
     subtitle: "App Store",
     href: "https://apps.apple.com/id/app/solid/id6756168987?l=id",
   },

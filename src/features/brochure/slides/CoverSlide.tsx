@@ -131,9 +131,9 @@ export function CoverSlide() {
                 background:
                   "linear-gradient(135deg,#3d2c12 0%,#1b1309 50%,#0a0805 100%) padding-box, linear-gradient(135deg,#f0b100 0%,#7a5614 35%,#3a2a10 60%,#d9a000 100%) border-box",
               }}
-              className="flex min-h-[5.5rem] items-center gap-2 rounded-[1.6rem] border-[1.5px] border-transparent px-3 py-3 text-shadow-none"
+              className="flex min-h-[5.5rem] items-center gap-1.5 rounded-[1.6rem] border-[1.5px] border-transparent px-2 py-3 text-shadow-none"
             >
-              <span className="grid size-18 shrink-0 place-items-center tab:size-20">
+              <span className="grid size-12 shrink-0 place-items-center tab:size-20">
                 <Image
                   src={feature.image}
                   alt=""
@@ -142,7 +142,7 @@ export function CoverSlide() {
                   className="size-full object-contain"
                 />
               </span>
-              <span className="min-w-0 text-lg font-bold leading-tight text-white tab:text-xl">
+              <span className="min-w-0 flex-1 text-[clamp(0.7rem,3.4vw,0.9rem)] font-bold leading-tight text-white wrap-break-word tab:text-xl">
                 {feature.parts.map((part) => (
                   <span
                     key={part.text}
