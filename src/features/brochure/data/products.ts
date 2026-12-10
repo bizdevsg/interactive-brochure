@@ -110,8 +110,8 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
   { key: "minLot", label: "Minimum lot" },
   { key: "maxOpenLot", label: "Batas lot terbuka" },
   { key: "margin", label: "Margin (USD/lot)" },
-  { key: "commission", label: "Komisi (USD/lot/side)" },
-  { key: "spread", label: "Komisi (USD/lot/side)" },
+  { key: "commission", label: "Komisi (USD/Lot/Side)" },
+  { key: "spread", label: "Spread (USD/Side)" },
 ];
 
 export const productsContent = {
