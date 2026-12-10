@@ -69,7 +69,8 @@ export function QuizSlide() {
           // Ruang kanan disisakan untuk gambar clipboard
           descriptionClassName="pr-32"
           // Di kolom lebar judul tidak boleh sampai ke area gambar (di HP sudah pecah dua baris)
-          titleClassName="min-[480px]:pr-36"
+          // relative z-20: judul di atas gambar clipboard (z-10) agar hurufnya tidak tertutup
+          titleClassName="relative z-20 text-shadow-black text-shadow-lg min-[480px]:pr-36"
         />
         <motion.div
           {...enter({ x: 60, scale: 0.8 }, 0.4)}

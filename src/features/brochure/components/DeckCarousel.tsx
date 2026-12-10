@@ -20,8 +20,9 @@ const slotPose: Record<
   { x: string; y: number; scale: number; rotate: number; opacity: number }
 > = {
   front: { x: "0%", y: 0, scale: 1, rotate: 0, opacity: 1 },
-  right: { x: "54%", y: 10, scale: 0.86, rotate: 7, opacity: 1 },
-  left: { x: "-54%", y: 10, scale: 0.86, rotate: -7, opacity: 1 },
+  // Kartu samping diredupkan agar kartu depan jadi pusat perhatian
+  right: { x: "54%", y: 10, scale: 0.86, rotate: 7, opacity: 0.5 },
+  left: { x: "-54%", y: 10, scale: 0.86, rotate: -7, opacity: 0.5 },
   hidden: { x: "0%", y: 10, scale: 0.7, rotate: 0, opacity: 0 },
 };
 

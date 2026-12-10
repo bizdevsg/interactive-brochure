@@ -336,8 +336,8 @@ export const testimonialContent = {
 };
 
 export const costContent = {
-  titleLead: "Pahami Biaya",
-  titleHighlight: "Sebelum Transaksi",
+  titleLead: "Pahami Istilah",
+  titleHighlight: "Dalam Transaksi",
   description:
     "Pahami biaya dan ketentuan sebelum membuka posisi agar transaksi lebih terencana.",
   items: [

@@ -91,6 +91,8 @@ export function CostSlide() {
           lead={c.titleLead}
           highlight={c.titleHighlight}
           description={c.description}
+          // Judul di atas gambar kalkulator (z-10) agar hurufnya tidak tertutup
+          titleClassName="relative z-20 text-shadow-black text-shadow-lg"
           // Ruang kanan disisakan untuk gambar kalkulator
           descriptionClassName="pr-20"
         />

@@ -25,6 +25,8 @@ export function RiskSlide() {
           lead={c.titleLead}
           highlight={c.titleHighlight}
           description={c.description}
+          // Judul di atas gambar timbangan (z-10) agar hurufnya tidak tertutup
+          titleClassName="relative z-20 text-shadow-black text-shadow-lg"
           // Ruang kanan disisakan untuk gambar timbangan
           descriptionClassName="pr-34"
         />
