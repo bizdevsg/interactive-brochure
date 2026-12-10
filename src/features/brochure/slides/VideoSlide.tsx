@@ -35,12 +35,12 @@ function VideoFace({ item }: { item: VideoItem }) {
       />
       <span
         aria-hidden
-        className="absolute left-1/2 top-[40%] grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold bg-black/55 text-gold"
+        className="absolute left-1/2 top-[40%] grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-gold bg-black/55 text-gold"
       >
         <Play className="ml-0.5 size-5 fill-current" />
       </span>
-      <span className="absolute inset-x-0 bottom-0 block bg-black/65 px-2.5 py-2.5">
-        <span className="line-clamp-3 text-left text-xs font-bold leading-snug text-gold">
+      <span className="absolute inset-x-0 bottom-0 block bg-black/65 px-2.5 sm:px-5 py-2.5">
+        <span className="line-clamp-3 text-left text-xs font-bold leading-snug text-gold sm:text-lg">
           {item.title}
         </span>
       </span>
@@ -128,9 +128,11 @@ export function VideoSlide() {
       {/* Blok penutup di bawah carousel; ukurannya sama dengan blok penutup slide Testimoni */}
       <div className="mt-3 flex items-center gap-2 fit:gap-4">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
-          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
+          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-shadow-black text-shadow-lg text-white fit:text-[1.65rem] tab:text-3xl">
             {c.banner.lead}
-            <span className="block text-gold">{c.banner.highlight}</span>
+            <span className="block text-gold text-shadow-black text-shadow-lg">
+              {c.banner.highlight}
+            </span>
           </h2>
           <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:text-lg">
             {c.banner.body}

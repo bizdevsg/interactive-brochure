@@ -25,8 +25,8 @@ function CardFace({ entry }: { entry: Testimonial }) {
           />
         </span>
       )}
-      <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 pb-2.5 pt-10">
-        <span className="block text-center text-[clamp(0.65rem,3vw,0.75rem)] leading-snug text-white tab:text-sm">
+      <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-yellow-900/90 via-[#2a1e07]/95 to-transparent px-2.5 sm:px-5 pb-2.5 pt-10">
+        <span className="block text-center leading-snug text-xs text-white sm:text-lg">
           <span
             aria-hidden
             className="mr-1 inline-block align-[-0.25em] text-3xl font-bold leading-[0] text-gold"
@@ -39,10 +39,10 @@ function CardFace({ entry }: { entry: Testimonial }) {
           aria-hidden
           className="mx-auto mt-2 h-px w-2/4 bg-linear-to-r from-transparent via-[#ffd75e] to-transparent"
         />
-        <span className="mt-1.5 block text-center text-xs font-bold text-white tab:text-2xl">
+        <span className="mt-1.5 block text-center text-xs font-bold text-white sm:text-2xl">
           {entry.name}
         </span>
-        <span className="block text-center text-t10 text-white/80 tab:text-base">
+        <span className="block text-center text-t10 text-white/80 sm:text-base">
           {entry.role}
         </span>
       </span>
@@ -94,30 +94,33 @@ export function TestimonialSlide() {
         nextLabel={c.next}
         cardLabel={(entry) => `${c.details}: ${entry.name}`}
         dotLabel={(entry, i) => `${c.carouselLabel} ${i + 1}: ${entry.name}`}
-        live={(entry) =>
-          `${entry.name}, ${entry.role}: ${entry.quote}`
-        }
+        live={(entry) => `${entry.name}, ${entry.role}: ${entry.quote}`}
         renderFace={(entry) => <CardFace entry={entry} />}
         onOpen={(entry) => {
           setOpened(entry);
           setDetailsOpen(true);
         }}
+        // Disamakan dengan slide Video: kartu diberi mt-5 agar tidak menempel ke judul,
+        // dan margin bawah minimum 1,25rem agar tidak menempel ke blok penutup.
         // Tinggi kartu = 100dvh dikurangi semua yang ada di atas dan bawahnya:
-        // header + judul + jarak ±330px, blok penutup ±123px, jarak di atas navigasi 72px,
-        // ditambah ±14px cadangan = 25rem. Lebar dibatasi 70%; kartu samping tetap mengintip ±50px.
-        // Di layar tinggi, batas lebar inilah yang menentukan ukuran kartu.
-        // Sisa tinggi layar (100dvh dikurangi ±27rem di luar kartu dan 23,25rem tinggi kartu = 50,25rem;
-        // blok penutup di tablet sedikit lebih tinggi karena teksnya dibesarkan) dibagi rata di atas
-        // dan di bawah carousel agar tidak menumpuk kosong di bawah.
-        className="my-[max(0px,calc((100dvh-50.25rem)/2.2))]"
-        cardClassName="aspect-2/3 w-[min(70%,15.5rem,calc((100dvh-25rem-var(--safe-top))*2/3))]"
+        // header + judul ±330px, blok penutup ±123px, jarak di atas navigasi 72px,
+        // jarak atas dan bawah kartu 2 x 1,25rem, dan cadangan = 24,75rem. Lebar dibatasi 70%;
+        // kartu samping tetap mengintip ±50px. Di layar tinggi, batas lebar inilah yang menentukan.
+        // Sisa tinggi layar (100dvh dikurangi 24,75rem di luar kartu dan 23,25rem tinggi kartu = 48rem)
+        // dibagi rata di atas dan di bawah carousel, supaya tampil di tengah dan bawahnya tidak kosong.
+        // Tablet (fit:): kartu diperbesar sampai 22rem (tinggi 33rem). Blok penutup di tablet
+        // lebih tinggi, jadi cadangan 25,75rem; sisa tinggi layar = 100dvh - 25,75rem - 33rem = 58,75rem.
+        className="mt-[max(0px,calc((100dvh-48rem)/2.2))] mb-[max(1.25rem,calc((100dvh-48rem)/2.2))] fit:mt-[max(0px,calc((100dvh-58.75rem)/2.2))] fit:mb-[max(1.25rem,calc((100dvh-58.75rem)/2.2))]"
+        cardClassName="aspect-2/3 w-[min(70%,15.5rem,calc((100dvh-24.75rem-var(--safe-top))*2/3))] fit:w-[min(70%,22rem,calc((100dvh-25.75rem-var(--safe-top))*2/3))] mt-5"
       />
 
       <div className="mt-3 flex items-center gap-2 fit:gap-4">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
-          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-white fit:text-[1.65rem] tab:text-3xl">
+          <h2 className="text-[clamp(1.05rem,5vw,1.2rem)] font-bold leading-tight text-shadow-black text-shadow-lg text-white fit:text-[1.65rem] tab:text-3xl">
             {c.closingLead}
-            <span className="block text-gold">{c.closingHighlight}</span>
+            <span className="block text-gold text-shadow-black text-shadow-lg">
+              {c.closingHighlight}
+            </span>
           </h2>
           <p className="mt-1 fit:mt-1.5 text-t13 fit:text-base leading-snug text-muted tab:text-lg">
             {c.closingBody}
