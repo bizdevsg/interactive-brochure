@@ -255,7 +255,8 @@ export const videoContent = {
   items: [
     {
       id: "tutorial-1",
-      title: "Mulai Registrasi Akun Solid Gold Berjangka",
+      title: "Mulai Registrasi Akun Solid",
+      desc: "Ikuti langkah-langkah pendaftaran akun Solid dengan mudah.",
       summary:
         "Ikuti langkah-langkah pendaftaran akun Solid Gold Berjangka dengan mudah.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.webm",
@@ -263,13 +264,15 @@ export const videoContent = {
     // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
     {
       id: "tutorial-2",
-      title: "Tutorial Solid Gold Berjangka: Episode 2",
+      title: "Panduan Deposit SG Solid",
+      desc: "Pelajari langkah-langkah pengisian dana ke akun Solid melalui metode pembayaran yang tersedia.",
       summary: "Video tutorial Solid Gold Berjangka, episode 2.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.webm",
     },
     {
       id: "tutorial-3",
-      title: "Tutorial Solid Gold Berjangka: Episode 3",
+      title: "Panduan Penarikan Dana",
+      desc: "Ikuti langkah-langkah penarikan dana dari akun Solid.",
       summary: "Video tutorial Solid Gold Berjangka, episode 3.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.webm",
     },

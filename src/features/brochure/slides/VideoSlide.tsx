@@ -39,11 +39,12 @@ function VideoFace({ item }: { item: VideoItem }) {
       >
         <Play className="ml-0.5 size-5 fill-current" />
       </span>
-      <span className="absolute inset-x-0 bottom-0 block bg-black/65 px-2.5 sm:px-5 py-2.5">
-        <span className="line-clamp-3 text-left text-xs font-bold leading-snug text-gold sm:text-lg">
+      <div className="absolute inset-x-0 min-h-32.5 bottom-0 text-left block bg-linear-to-b from-black/75 to-black/40 px-2.5 sm:px-5 py-2.5">
+        <span className="line-clamp-3 text-xs font-bold leading-snug text-gold sm:text-lg">
           {item.title}
         </span>
-      </span>
+        <span className="text-sm">{item.desc}</span>
+      </div>
       {/* Di kartu kecil, logo dikecilkan dan dipindah ke atas agar tidak menimpa judul */}
       <Watermark className="top-2 h-8!" />
     </>
