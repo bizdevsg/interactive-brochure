@@ -4,12 +4,12 @@ import { ArrowLeft } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { OutlineButton } from "@/components/ui/OutlineButton";
-import { officialLinks } from "@/config/site";
+import { appGroups, officialLinks, type OfficialLink } from "@/config/site";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
 import { closingContent as c } from "../data/content";
 
-/** Ikon per ID tautan di config/site.ts (officialLinks), urut sesuai daftar di sana */
+/** Ikon per ID tautan di config/site.ts */
 const linkIcons: Record<string, string> = {
   website: "/images/bpf/link-web.webp",
   android: "/images/bpf/link-play.webp",
@@ -17,11 +17,12 @@ const linkIcons: Record<string, string> = {
 };
 
 const linkStyle =
-  "flex min-h-[65px] w-full items-center gap-2.5 rounded-[15px] border border-[#008cff] bg-[linear-gradient(110deg,#62beff_14%,#0077ff_172%)] px-[14px] py-3 text-left text-bpf-navy text-shadow-none transition-transform active:scale-[0.98]";
+  "flex min-h-[65px] items-center gap-2.5 rounded-[15px] border border-[#008cff] bg-[linear-gradient(110deg,#62beff_14%,#0077ff_172%)] px-[14px] py-3 text-left text-bpf-navy text-shadow-none transition-transform active:scale-[0.98]";
 
 export function ClosingSlide() {
   const { goTo } = useBrochure();
   const [unavailableOpen, setUnavailableOpen] = useState(false);
+  const openUnavailable = () => setUnavailableOpen(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
@@ -56,61 +57,39 @@ export function ClosingSlide() {
         {c.titleLead} <span className="text-bpf-red">{c.titleHighlight}</span>
       </motion.h1>
 
-      <ul className="mx-auto mt-5 w-full max-w-[342px] space-y-[13px] tab:max-w-none">
-        {officialLinks.map((link, i) => {
-          const contents = (
-            <>
-              <Image
-                src={linkIcons[link.id] ?? linkIcons.website}
-                alt=""
-                width={38}
-                height={38}
-                className="size-[38px] shrink-0"
-              />
-              <span className="min-w-0 flex-1 font-bold leading-[1.4]">
-                <span className="-mb-0.5 block text-[clamp(16px,4.6vw,18px)]">
-                  {link.title}
-                </span>
-                <span className="block text-[clamp(13px,3.8vw,15px)]">
-                  {link.subtitle}
-                </span>
-              </span>
-              <Image
-                src="/images/bpf/ico-ext-navy.svg"
-                alt=""
-                width={14}
-                height={14}
-                className="size-[14px] shrink-0"
-              />
-            </>
-          );
-          return (
-            <motion.li key={link.id} {...enter({ y: 30 }, 0.55 + i * 0.1)}>
-              {link.href ? (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkStyle}
-                >
-                  {contents}
-                  <span className="sr-only">(buka di tab baru)</span>
-                </a>
-              ) : (
-                // Tautan belum diverifikasi: tampilkan penjelasan, bukan tautan karangan
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => setUnavailableOpen(true)}
-                  className={linkStyle}
-                >
-                  {contents}
-                </button>
-              )}
-            </motion.li>
-          );
-        })}
-      </ul>
+      <div className="mx-auto mt-5 flex w-full max-w-[342px] flex-col gap-[13px] tab:max-w-none">
+        {officialLinks.map((link, i) => (
+          <motion.div key={link.id} {...enter({ y: 30 }, 0.55 + i * 0.1)}>
+            <LinkCard link={link} onUnavailable={openUnavailable} large />
+          </motion.div>
+        ))}
+        {appGroups.map((group, i) => (
+          <motion.section
+            key={group.id}
+            aria-label={group.title}
+            {...enter({ y: 30 }, 0.65 + i * 0.1)}
+            className="flex flex-col gap-[3px] rounded-[20px] bg-[#d3eeff] p-2.5"
+          >
+            <h2 className="text-base font-bold leading-[1.4]">{group.title}</h2>
+            <div
+              className={
+                group.layout === "row"
+                  ? "grid grid-cols-2 gap-2"
+                  : "flex flex-col gap-1.5"
+              }
+            >
+              {group.links.map((link) => (
+                <LinkCard
+                  key={link.id}
+                  link={link}
+                  onUnavailable={openUnavailable}
+                  compact={group.layout === "row"}
+                />
+              ))}
+            </div>
+          </motion.section>
+        ))}
+      </div>
 
       {/* Menempel di dasar layar: root setinggi layar, mt-auto mendorongnya ke bawah */}
       <div className="mt-auto pt-8">
@@ -132,5 +111,79 @@ export function ClosingSlide() {
         </p>
       </BottomSheet>
     </motion.div>
+  );
+}
+
+function LinkCard({
+  link,
+  onUnavailable,
+  large,
+  compact,
+}: {
+  link: OfficialLink;
+  onUnavailable: () => void;
+  /** Kartu website: ikon 38px dan judul lebih besar */
+  large?: boolean;
+  /** Dua kartu berdampingan: lebih rapat */
+  compact?: boolean;
+}) {
+  const icon = large ? 38 : 30;
+  const contents = (
+    <>
+      <Image
+        src={linkIcons[large ? "website" : link.id] ?? linkIcons.website}
+        alt=""
+        width={icon}
+        height={icon}
+        className={large ? "size-[38px] shrink-0" : "size-[30px] shrink-0"}
+      />
+      <span
+        className={`min-w-0 flex-1 font-bold ${large ? "leading-[1.4]" : "leading-none"} ${compact ? "whitespace-nowrap" : ""}`}
+      >
+        <span
+          className={
+            compact
+              ? "block text-[clamp(15px,4.2vw,17px)]"
+              : "block text-[clamp(16px,4.6vw,18px)]"
+          }
+        >
+          {link.title}
+        </span>
+        <span
+          className={`mt-0.5 block leading-[1.4] ${compact ? "text-[clamp(12px,3.5vw,14px)]" : "text-[clamp(13px,3.8vw,15px)]"}`}
+        >
+          {link.subtitle}
+        </span>
+      </span>
+      <Image
+        src="/images/bpf/ico-ext-navy.svg"
+        alt=""
+        width={14}
+        height={14}
+        className="size-[14px] shrink-0"
+      />
+    </>
+  );
+  const cls = `${linkStyle} w-full ${compact ? "gap-1.5 !px-2" : ""}`;
+  return link.href ? (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cls}
+    >
+      {contents}
+      <span className="sr-only">(buka di tab baru)</span>
+    </a>
+  ) : (
+    // Tautan belum diverifikasi: tampilkan penjelasan, bukan tautan karangan
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onUnavailable}
+      className={cls}
+    >
+      {contents}
+    </button>
   );
 }

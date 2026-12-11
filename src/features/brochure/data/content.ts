@@ -6,7 +6,7 @@
 
 export const coverContent = {
   titleLead: "Sesuaikan Gaya Tradingmu",
-  titleHighlight: "Melalui Aplikasi BestProfit",
+  titleHighlight: ["Melalui Aplikasi", "Pro Trader"],
   description:
     "Kenali akun Mikro, Mini, dan Standard melalui aplikasi BestProfit. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
@@ -14,7 +14,7 @@ export const coverContent = {
 
 export const introContent = {
   titleLead: "Kenapa Pilih",
-  titleHighlight: "Aplikasi BestProfit?",
+  titleHighlight: "Aplikasi Pro Trader",
   description:
     "Gold Mini & Gold Mikro melalui BestProfit. Mulai dari cara kerja, bukan janji hasil.",
   readMore: "Baca pengantar",

@@ -148,12 +148,15 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
             <motion.span {...enter({ x: "-100%" }, 0.9)} className="block">
               {c.titleLead}
             </motion.span>
-            <motion.span
-              {...enter({ x: "100%" }, 1.05)}
-              className="block text-bpf-red"
-            >
-              {c.titleHighlight}
-            </motion.span>
+            {c.titleHighlight.map((line, i) => (
+              <motion.span
+                key={line}
+                {...enter({ x: "100%" }, 1.05 + i * 0.12)}
+                className="block text-bpf-red"
+              >
+                {line}
+              </motion.span>
+            ))}
           </h1>
         </div>
 

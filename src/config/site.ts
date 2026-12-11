@@ -26,17 +26,45 @@ export const officialLinks: OfficialLink[] = [
     subtitle: "Informasi dari kanal resmi",
     href: "https://www.bestprofit-futures.co.id/",
   },
+];
+
+export interface AppGroup {
+  id: string;
+  title: string;
+  /** stack = tombol bertumpuk, row = berdampingan */
+  layout: "stack" | "row";
+  links: OfficialLink[];
+}
+
+/** Unduhan aplikasi, dikelompokkan per aplikasi. href null = URL BP Futures belum diberikan. */
+export const appGroups: AppGroup[] = [
   {
-    id: "android",
-    title: "Download Aplikasi untuk Android",
-    subtitle: "Google Play",
-    href: "https://play.google.com/store/apps/details?id=com.royalassetindo.protrader&pcampaignid=web_share",
+    id: "protrader",
+    title: "Unduh Aplikasi Pro Trader",
+    layout: "stack",
+    links: [
+      {
+        id: "android",
+        title: "Pro Trader RoyalAssetindo",
+        subtitle: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.royalassetindo.protrader&pcampaignid=web_share",
+      },
+      {
+        id: "ios",
+        title: "Pro Trader RoyalAssetindo",
+        subtitle: "Apps Store",
+        href: "https://apps.apple.com/id/app/pro-trader-royalassetindo/id6502900138",
+      },
+    ],
   },
   {
-    id: "ios",
-    title: "Download Aplikasi untuk iOS",
-    subtitle: "App Store",
-    href: "https://apps.apple.com/id/app/pro-trader-royalassetindo/id6502900138",
+    id: "bpfutures",
+    title: "Unduh Aplikasi BP Futures",
+    layout: "row",
+    links: [
+      { id: "android", title: "BP Futures", subtitle: "Google Play", href: null },
+      { id: "ios", title: "BP Futures", subtitle: "Apps Store", href: null },
+    ],
   },
 ];
 
