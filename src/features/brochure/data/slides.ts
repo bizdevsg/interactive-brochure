@@ -10,15 +10,19 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "products",
-    title: "Kenali Pilihan Akun Solid Gold Berjangka",
-    category: "MIKRO, MINI, DAN STANDARD",
+    title: "Mulai Dengan Akun Standard",
+    category: "AKUN STANDARD",
   },
   {
     id: "simulation",
-    title: "Harga Berubah. Apa Dampaknya?",
+    title: "Harga Berubah, Apa Dampaknya?",
     category: "LATIHAN HITUNG",
   },
-  { id: "video", title: "Video & Promo", category: "VIDEO & PROMO" },
+  {
+    id: "video",
+    title: "Video & Promo",
+    category: "VIDEO & PROMO",
+  },
   {
     id: "testimonial",
     title: "Cerita dari Berbagai Perspektif",
@@ -41,7 +45,7 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "closing",
-    title: "Terhubung dengan Solid Gold Berjangka",
+    title: "Terhubung dengan BestProfit",
     category: "TAUTAN RESMI",
   },
 ];

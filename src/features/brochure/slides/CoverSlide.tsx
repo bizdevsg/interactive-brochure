@@ -1,10 +1,13 @@
 import { Image } from "@/components/ui/Image";
-import { TriangleExclamationPoint } from "lucide-react";
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { coverFeatures, introContent as c } from "../data/content";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
+
+/** Latar kartu keunggulan (gradien biru muda dari Figma). */
+const CARD_BG =
+  "linear-gradient(116deg,#f8fbff 0%,#f2f9ff 31%,#e1f0fa 63%,#f8fcff 97%)";
 
 export function CoverSlide() {
   const { openRisk } = useBrochure();
@@ -19,103 +22,73 @@ export function CoverSlide() {
       aria-label="Sampul"
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden pb-36 fit:pb-28"
+      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden bg-[#f2f8fc] pb-36 text-shadow-none fit:pb-28"
     >
-      {/* Hero berada di belakang header dan judul, memudar ke hitam di tepinya */}
-      {/* overflow-hidden: foto yang diperbesar saat animasi tidak melewati gradien tepi */}
-      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]">
-        {/* Foto mengecil pelan ke ukuran asli; gradien tepinya tetap diam */}
+      {/* Foto gedung di belakang header dan judul; bagian bawahnya memudar ke putih */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[475px] overflow-hidden">
+        {/* Foto mengecil pelan ke ukuran asli */}
         <motion.div
-          {...enter({ scale: 1.15 }, 0.1, { duration: 1.6, ease: "easeOut" })}
+          {...enter({ scale: 1.12 }, 0.1, { duration: 1.6, ease: "easeOut" })}
           className="absolute inset-0"
         >
           <Image
-            src="/images/opening/banner-brosur.webp"
-            alt="Tampilan aplikasi Solid Gold Berjangka pada ponsel"
-            fill
+            src="/images/bpf/gedung.webp"
+            alt="Gedung Equity Tower"
+            width={1000}
+            height={432}
             priority
-            className="object-cover object-[5%_50%]"
+            className="absolute -top-[72px] left-0 h-[547px] w-full max-w-none object-cover object-[32%_0%]"
           />
         </motion.div>
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-linear-to-b from-ink via-transparent via-20% to-transparent"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink to-transparent"
-        />
       </div>
 
-      {/* Cahaya dan garis emas di pojok kanan atas */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 min-[640px]:hidden bg-[radial-gradient(ellipse_60%_55%_at_90%_0%,rgb(240_177_0/0.3),transparent_75%)]"
-      />
-      <motion.span
-        aria-hidden
-        {...enter({ x: 120 }, 0.5, { duration: 1.2, ease: "easeOut" })}
-        className="pointer-events-none absolute right-0 top-0 -z-10 h-0.5 w-48 min-[640px]:hidden origin-right -rotate-[23deg] bg-linear-to-r from-transparent to-[#ffe08a]/70"
-      />
-
-      <header className="flex items-center justify-between px-5 pt-[calc(1.25rem+var(--safe-top))]">
-        <motion.div
-          {...enter({ x: -60 }, 0.25)}
-          className="flex items-center gap-3"
-        >
+      <header className="flex items-center justify-between px-6 pt-[calc(3.25rem+var(--safe-top))]">
+        <motion.div {...enter({ x: -60 }, 0.25)}>
           <Image
-            src="/images/Logo SG-WEB111.webp"
-            alt="SGB"
-            width={103}
-            height={180}
+            src="/images/bpf/logo-header.webp"
+            alt="PT Bestprofit Futures"
+            width={700}
+            height={143}
             priority
-            className="h-9 w-auto tab:h-12"
+            className="h-auto w-44 tab:w-56"
           />
-          <span className="whitespace-nowrap text-[clamp(1rem,5vw,1.25rem)] font-bold tracking-wide tab:text-2xl">
-            Solid Gold Berjangka
-          </span>
         </motion.div>
 
         <motion.div {...enter({ x: 60 }, 0.35)}>
           <button
             type="button"
             onClick={openRisk}
-            className="flex items-center gap-1 rounded-full border border-gold/40 bg-ink/60 px-3 py-3 text-xs font-bold text-red-500 tab:text-sm"
+            className="flex items-center gap-[5px] rounded-full border border-[#eab9b1] bg-[#ffebe8]/80 px-3 py-[7px] text-xs font-bold leading-[1.4] text-[#ab261c] tab:text-sm"
           >
-            <TriangleExclamationPoint className="h-4 tab:h-5" />
+            <Image
+              src="/images/bpf/icon-risiko.svg"
+              alt=""
+              width={21}
+              height={21}
+              className="size-[21px]"
+            />
             <span>Risiko</span>
           </button>
         </motion.div>
       </header>
 
       <div className="px-6 pt-64 fit:pt-52">
-        {/* <motion.div
-          {...enter({ x: -60 }, 0.5)}
-          className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
-        >
-          - PANDUAN PEMULA
-        </motion.div> */}
-
-        <h1 className="mt-1 text-[clamp(1.7rem,8vw,2.15rem)] font-extrabold leading-[1.2] tracking-tight tab:text-5xl">
-          <motion.span {...enter({ x: -120 }, 0.6)} className="block">
-            {c.titleLead}
+        <h1 className="max-w-[17rem] text-[clamp(1.5rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy tab:max-w-md tab:text-5xl">
+          <motion.span {...enter({ x: -120 }, 0.6)} className="inline-block">
+            {c.titleLead}{" "}
           </motion.span>
-          <motion.span {...enter({ x: 120 }, 0.72)} className="block">
-            {c.titleBreak}{" "}
-            <span className="text-gold italic">{c.titleHighlight}</span>
+          <motion.span
+            {...enter({ x: 120 }, 0.72)}
+            className="inline-block text-bpf-red"
+          >
+            {c.titleHighlight}
           </motion.span>
         </h1>
-        {/* <motion.p
-          {...enter({ y: 24 }, 0.88)}
-          className="mt-4 text-t15 leading-relaxed text-muted tab:text-lg"
-        >
-          {c.description}
-        </motion.p> */}
       </div>
 
       <ul
         aria-label={c.featuresLabel}
-        className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3.5 px-5"
+        className="mt-5 grid grid-cols-2 gap-2.5 px-[15px] [&>li:last-child:nth-child(odd)]:col-span-2 [&>li:last-child:nth-child(odd)]:w-[calc(50%-0.3125rem)] [&>li:last-child:nth-child(odd)]:justify-self-center"
       >
         {coverFeatures.map((feature, i) => {
           const isLeft = i % 2 === 0;
@@ -127,13 +100,10 @@ export function CoverSlide() {
                 stiffness: 200,
                 damping: 20,
               })}
-              style={{
-                background:
-                  "linear-gradient(135deg,#3d2c12 0%,#1b1309 50%,#0a0805 100%) padding-box, linear-gradient(135deg,#f0b100 0%,#7a5614 35%,#3a2a10 60%,#d9a000 100%) border-box",
-              }}
-              className="flex min-h-[5.5rem] items-center gap-1.5 rounded-[1.6rem] border-[1.5px] border-transparent px-2 py-3 text-shadow-none"
+              style={{ backgroundImage: CARD_BG }}
+              className="flex min-h-[4.25rem] items-center justify-center gap-1.5 rounded-[20px] border border-bpf-line/80 p-2 min-[380px]:gap-2 min-[380px]:p-2.5"
             >
-              <span className="grid size-12 shrink-0 place-items-center tab:size-20">
+              <span className="grid size-9 shrink-0 place-items-center min-[380px]:size-11 tab:size-20">
                 <Image
                   src={feature.image}
                   alt=""
@@ -142,15 +112,8 @@ export function CoverSlide() {
                   className="size-full object-contain"
                 />
               </span>
-              <span className="min-w-0 flex-1 text-[clamp(0.7rem,3.4vw,0.9rem)] font-bold leading-tight text-white wrap-break-word tab:text-xl">
-                {feature.parts.map((part) => (
-                  <span
-                    key={part.text}
-                    className={part.gold ? "text-gold" : undefined}
-                  >
-                    {part.text}
-                  </span>
-                ))}
+              <span className="min-w-0 flex-1 text-[0.625rem] font-bold leading-none text-bpf-blue wrap-break-word min-[380px]:text-[clamp(0.8rem,3.85vw,0.9375rem)] tab:text-xl">
+                {feature.label}
               </span>
             </motion.li>
           );

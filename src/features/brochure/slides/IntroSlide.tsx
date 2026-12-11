@@ -1,36 +1,31 @@
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion } from "motion/react";
 import { enter, smooth, useReplayOnView } from "../components/enter";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
-import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { coverContent as c } from "../data/content";
-import { ChevronUp } from "lucide-react";
 
-/** Hiasan 3D yang diburamkan di tepi layar, masing-masing masuk dari sisinya. */
+/** Hiasan 3D yang diburamkan di tepi layar (posisi mengikuti Figma), masing-masing masuk dari sisinya. */
 const decorations = [
   {
-    src: "/images/icon-bab/1.webp",
-    position: "-right-8 top-12 size-32 tab:size-56",
-    opacity: "opacity-70",
-    rotation: "rotate-330",
-    fromX: 80,
+    src: "/images/bpf/deco-1.webp",
+    position: "-left-16 top-[47%] size-[151px] tab:size-56",
+    style: "opacity-70 blur-[5px] rotate-[8deg]",
+    fromX: -80,
     delay: 0.5,
   },
   {
-    src: "/images/icon-bab/7.webp",
-    position: "-left-14 top-[52%] size-36 tab:size-60",
-    opacity: "opacity-70",
-    rotation: "rotate-30",
-    fromX: -80,
+    src: "/images/bpf/deco-2.webp",
+    position: "-right-12 top-4 size-[125px] tab:size-52",
+    style: "opacity-30 blur-[4px] -rotate-26",
+    fromX: 80,
     delay: 0.7,
   },
   {
-    src: "/images/icon-bab/3.webp",
-    position: "-right-9 bottom-24 size-32 tab:size-56",
-    opacity: "opacity-70",
-    rotation: "rotate-330",
+    src: "/images/bpf/deco-3.webp",
+    position: "-right-14 top-[73%] size-[124px] tab:size-52",
+    style: "blur-[1.5px] -rotate-14",
     fromX: 80,
     delay: 0.9,
   },
@@ -41,19 +36,6 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
   // Animasi diputar saat halaman dibuka dan setiap kali intro kembali ke layar.
   const sectionRef = useRef<HTMLElement>(null);
   const shown = useReplayOnView(sectionRef);
-
-  // Video hanya diputar saat intro terlihat, dan diam bila "kurangi gerakan" aktif.
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const reduceMotion = useReducedMotion();
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!shown || reduceMotion) return video.pause();
-    // React tidak selalu menulis atribut muted saat SSR, padahal autoplay membutuhkannya
-    video.muted = true;
-    // Autoplay bisa ditolak (mis. mode hemat daya); poster tetap tampil
-    video.play().catch(() => {});
-  }, [shown, reduceMotion]);
 
   // Satu gerakan (terutama roda mouse) mengirim banyak event, jadi dibatasi
   // agar brosur dan analytics tidak terpicu berulang.
@@ -99,30 +81,14 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         if (e.deltaY > 20) open();
       }}
       // touch-none: browser tidak mengambil alih gerakan usap (mis. pull-to-refresh)
-      className="relative isolate h-full touch-none select-none overflow-hidden bg-black"
+      className="relative isolate h-full touch-none select-none overflow-hidden bg-[#e8f3fd]"
     >
-      {/* Video background layar penuh; paling belakang karena ditulis paling awal.
-          Poster tampil saat video dimuat atau bila browser tidak mendukung WebM.
-          ("M_00 · Intro.webp" ditulis ter-encode karena berisi spasi dan "·") */}
-      <video
-        ref={videoRef}
-        src={asset("/images/bg-intro.webm")}
-        poster={asset("/images/M_00%20%C2%B7%20Intro.webp")}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        tabIndex={-1}
+      <Image
+        src="/images/bpf/bg-biru.webp"
+        alt=""
         aria-hidden
+        priority
         className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-top"
-      />
-      {/* Layar lebar (tablet): cahaya emas besar di belakang ponsel, melebar sampai tepi layar.
-          Cahaya di gambar bg-intro-fix ikut mengecil bersama lingkarannya, jadi ini pengganti
-          terpisah. Di HP tidak dipakai (gambar sudah cukup). */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[46%] -z-10 hidden aspect-square w-[min(125vw,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(240_177_0/0.42)_0%,rgb(240_177_0/0.18)_38%,transparent_66%)] min-[480px]:block"
       />
       {decorations.map((item) => (
         <motion.div
@@ -135,88 +101,56 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
             src={item.src}
             alt=""
             loading="eager"
-            className={cn(
-              "size-full object-contain blur-[2px]",
-              item.opacity,
-              item.rotation,
-            )}
+            className={cn("size-full object-contain", item.style)}
           />
         </motion.div>
       ))}
 
       {/* overflow-clip: isi intro tidak bisa tergeser, sehingga jarak atas tetap utuh */}
-      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 pb-[calc(1rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,7vh,4rem)+var(--safe-top))] text-center">
-        {/* 1. Logo turun dari atas, lalu tulisan "Solid" menyusul */}
-        <div className="flex flex-col items-center gap-2">
-          <motion.div {...enter({ y: -40, scale: 0.6 }, 0.1)}>
-            <Image
-              src="/images/Logo SG-WEB111.webp"
-              alt="SGB"
-              width={103}
-              height={180}
-              priority
-              className="h-14 w-auto tab:h-20"
-            />
-          </motion.div>
+      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 pb-[calc(1.5rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,10vh,5.25rem)+var(--safe-top))] text-center">
+        {/* 1. Logo turun dari atas */}
+        <motion.div
+          {...enter({ y: -40, scale: 0.6 }, 0.1)}
+          className="flex justify-center"
+        >
+          <Image
+            src="/images/bpf/logo-intro.webp"
+            alt="PT Bestprofit Futures"
+            width={700}
+            height={519}
+            priority
+            className="h-auto w-[clamp(6rem,34vw,8.25rem)] tab:w-44"
+          />
+        </motion.div>
 
-          <motion.span
-            {...enter({ scale: 1.25 }, 0.35)}
-            className="whitespace-nowrap text-[clamp(1.15rem,5.8vw,1.4rem)] font-semibold tracking-wider tab:text-3xl"
-          >
-            Solid Gold Berjangka
-          </motion.span>
-        </div>
-
-        {/* Ponsel selebar 70% wadah; di layar pendek mengecil mengikuti tinggi sisa
+        {/* Dua ponsel selebar wadah; di layar pendek mengecil mengikuti tinggi sisa
             (cqw/cqh) sehingga tidak menabrak logo maupun judul. */}
-        <div className="relative my-4 min-h-0 flex-1 [container-type:size]">
-          {/* 2. Cahaya dan ponsel naik bersama dari bawah layar */}
+        <div className="relative my-2 min-h-0 flex-1 [container-type:size]">
+          {/* 2. Ponsel naik dari bawah layar, lalu melayang pelan (mati saat reduced motion) */}
           <motion.div
             {...enter({ y: "60vh" }, 0.3, { ...smooth, duration: 1 })}
             className="absolute inset-0"
           >
             <Image
-              src="/images/bg-intro-fix.webp"
-              alt=""
-              aria-hidden
+              src="/images/bpf/hp-apps.webp"
+              alt="Tampilan aplikasi BestProfit pada dua ponsel"
+              width={800}
+              height={701}
               priority
-              className="pointer-events-none absolute left-1/2 top-1/2 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 min-[480px]:w-[min(140cqw,145cqh)]"
+              className="float-slow pointer-events-none absolute left-1/2 top-1/2 h-auto w-[min(100cqw,114cqh)] max-w-none -translate-x-1/2 -translate-y-1/2"
             />
-            {/* Setelah sampai, ponsel melayang pelan (mati saat reduced motion) */}
-            {/* Dua ponsel melayang berlawanan arah: delay -2,5s = setengah putaran
-                float-slow, sehingga saat satu naik yang lain turun */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-250/316 w-[min(70cqw,73cqh)] -translate-x-1/2 -translate-y-1/2">
-              <Image
-                src="/images/hp-intro-berita.webp"
-                alt=""
-                width={544}
-                height={1076}
-                priority
-                className="float-slow absolute bottom-0 right-0 h-auto w-[58%]"
-              />
-              {/* Ditulis belakangan agar tampil di depan */}
-              <Image
-                src="/images/hp-intro-beranda.webp"
-                alt="Tampilan aplikasi Solid Gold Berjangka pada dua ponsel"
-                width={560}
-                height={1080}
-                priority
-                style={{ animationDelay: "-2.5s" }}
-                className="float-slow absolute left-0 top-0 h-auto w-[58%]"
-              />
-            </div>
           </motion.div>
         </div>
 
-        {/* 3. Judul masuk dari kiri dan kanan, deskripsi dari kiri */}
+        {/* 3. Judul masuk dari kiri dan kanan */}
         <div>
-          <h1 className="font-extrabold leading-[1.3] tracking-tight text-3xl">
+          <h1 className="text-[clamp(1.4rem,8.1vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
             <motion.span {...enter({ x: "-100%" }, 0.9)} className="block">
               {c.titleLead}
             </motion.span>
             <motion.span
               {...enter({ x: "100%" }, 1.05)}
-              className="block text-gold"
+              className="block text-bpf-red"
             >
               {c.titleHighlight}
             </motion.span>
@@ -239,21 +173,20 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
             aria-label={`${c.cta} untuk membuka brosur`}
             className="mx-auto flex min-h-14 min-w-32 items-center justify-center"
           >
-            {/* alt kosong: nama tombol sudah diberikan lewat aria-label */}
-            <div className="flex flex-col items-center justify-center gap-2">
-              <div className="bg-yellow-500 rounded-full p-1 animate-bounce opacity-50">
-                <ChevronUp className="text-black h-5 w-5" />
-              </div>
-              <p className="uppercase text-sm font-bold opacity-50">{c.cta}</p>
+            <div className="flex flex-col items-center justify-center gap-px">
+              <Image
+                src="/images/bpf/icon-swipe.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="size-6 animate-bounce"
+              />
+              <p className="text-xl font-bold uppercase leading-[1.4] text-[#262016]">
+                {c.cta}
+              </p>
             </div>
           </button>
         </motion.div>
-        <motion.p
-          {...enter({}, 1.85)}
-          className="mt-3 text-center text-xs text-muted tab:text-sm"
-        >
-          {c.footnote}
-        </motion.p>
       </div>
     </motion.section>
   );

@@ -6,8 +6,8 @@ import "../styles/globals.css";
 import { siteConfig } from "../config/site";
 import { asset } from "../lib/asset";
 
-const title = "Brosur PT Solid Gold Berjangka";
-const ogTitle = "Kenali Sebelum Memulai — Solid Gold Berjangka Mini";
+const title = "Brosur BestProfit";
+const ogTitle = "Sesuaikan Gaya Tradingmu — BestProfit";
 const canonical = new URL(asset("/"), siteConfig.url).href;
 ---
 
@@ -16,7 +16,7 @@ const canonical = new URL(asset("/"), siteConfig.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f2f8fc" />
     <title>{title}</title>
     <meta name="description" content={siteConfig.description} />
     <link rel="canonical" href={canonical} />
@@ -27,9 +27,9 @@ const canonical = new URL(asset("/"), siteConfig.url).href;
     <link rel="apple-touch-icon" href={asset("/icons/apple-touch-icon.png")} />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Solid Gold Berjangka" />
-    <!-- "black": bar status iPhone hitam dan tidak menimpa isi halaman -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="BestProfit" />
+    <!-- "default": bar status iPhone terang dan tidak menimpa isi halaman -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={siteConfig.description} />
     <meta property="og:type" content="website" />

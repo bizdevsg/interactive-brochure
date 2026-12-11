@@ -1,104 +1,57 @@
-import { Fragment, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { cn } from "@/lib/cn";
-import { ChapterIntro, ChapterNote } from "../components/ChapterIntro";
 import { enter, smooth, useReplayOnView } from "../components/enter";
 import {
   ecosystemContent as c,
   type EcosystemNode,
   type EcosystemStep,
 } from "../data/content";
-import { slideMeta } from "../data/slides";
 
-const lightCard = cn(
-  "border-2 border-[#f5d97a] bg-linear-to-b from-white to-[#f3ead8] text-[#131313] text-shadow-none",
-);
-const darkCard = cn(
-  "border-2 border-[#b8892a] bg-linear-to-b from-[#6b5230] to-[#3a2d1a] text-white text-shadow-none",
-);
+/** Kotak logo/ikon putih kebiruan (pill) pada diagram. */
+const pill =
+  "border border-bpf-line/80 bg-linear-to-t from-white to-[#cae0ed] shadow-[0_0_25px_-5px_rgb(217_155_22/0.2)] text-shadow-none";
+/** Kotak pembungkus satu tingkat (regulator, infrastruktur). */
+const levelBox =
+  "relative rounded-[15px] border border-bpf-line/80 bg-linear-to-t from-[#cef0f9] via-[#f0faff] via-50% to-[#bae2f3] text-shadow-none";
 
-/** Bagian kepala + sedikit batang dari arrow-2 (tanpa peregangan), supaya panah pendek dan tebal. */
-const ARROW_CROP = 0.58;
-function SolidArrow({
-  length,
-  rotate,
-  className,
-}: {
-  /** Panjang panah dalam rem (searah ujung panah). */
-  length: number;
-  rotate: number;
-  className: string;
-}) {
-  const imageWidth = length / ARROW_CROP;
-  return (
-    <div aria-hidden className={cn("relative shrink-0", className)}>
-      <div
-        className="absolute left-1/2 top-1/2 overflow-hidden drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]"
-        style={{
-          width: `${length}rem`,
-          height: `${(imageWidth * 81) / 271}rem`,
-          transform: `translate(-50%, -50%) rotate(${rotate}deg)`,
-        }}
-      >
-        <Image
-          src="/images/slide-1/arrow-2.webp"
-          alt=""
-          className="block max-w-none"
-          style={{
-            width: `${imageWidth}rem`,
-            marginLeft: `${length - imageWidth}rem`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
+type Group = Extract<EcosystemStep, { kind: "group" }>;
+type Brand = Extract<EcosystemStep, { kind: "brand" }>;
+type Parties = Extract<EcosystemStep, { kind: "parties" }>;
 
-/** Panah tebal penghubung antar langkah (menghadap bawah). */
 function FlowArrow() {
   return (
-    <SolidArrow
-      length={2.3}
-      rotate={90}
-      className="mx-auto my-0.5 h-[2.3rem] w-8"
+    <Image
+      src="/images/bpf/arrow-down.svg"
+      alt=""
+      aria-hidden
+      width={18}
+      height={24}
+      className="mx-auto my-0.5 h-6 w-[18px]"
     />
   );
 }
 
-/** Panah penuh dari Nasabah dan panah putus-putus menuju Rekening Terpisah. */
-function SplitArrows() {
+/** Label pill biru di tepi atas kotak tingkat. */
+function LevelLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="relative h-14 w-full">
-      <div className="absolute left-[32%] top-0 -translate-x-1/2">
-        <SolidArrow length={2.8} rotate={-45} className="h-14 w-14" />
-      </div>
-      <div
-        aria-hidden
-        className="absolute left-[68%] top-0 flex h-14 w-14 -translate-x-1/2 items-center justify-center"
-      >
-        <Image
-          src="/images/slide-1/arrow-1.webp"
-          alt=""
-          className="w-14 max-w-none rotate-45 drop-shadow-[0_0_6px_rgb(240_177_0/0.7)]"
-        />
-      </div>
-    </div>
+    <span className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-linear-to-b from-[#96dbfd] via-[#29b4e6] via-45% to-[#1087c2] px-4 py-0.5 text-[11px] font-bold leading-[1.25] text-bpf-navy shadow-[inset_0_1px_1px_#fffbee] drop-shadow-[0_3px_1.65px_rgb(20_132_180/0.5)] tab:text-sm">
+      {children}
+    </span>
   );
 }
 
-/** Logo lembaga; bila gambar belum tersedia, tampil nama teks. Diketuk untuk membuka penjelasan. */
+/** Logo lembaga; diketuk untuk membuka penjelasan. */
 function NodeCard({
   node,
   onSelect,
   className,
-  logoClassName,
 }: {
   node: EcosystemNode;
   onSelect: (node: EcosystemNode) => void;
   className?: string;
-  logoClassName?: string;
 }) {
   return (
     <button
@@ -107,8 +60,8 @@ function NodeCard({
       aria-haspopup="dialog"
       aria-label={`${node.name}, buka penjelasan`}
       className={cn(
-        "grid flex-1 cursor-pointer place-items-center px-2 py-2 text-center text-t13 font-bold leading-tight transition-transform active:scale-95 tab:text-base",
-        lightCard,
+        "grid h-[43px] min-w-0 flex-1 cursor-pointer place-items-center rounded-xl p-1.5 text-center text-t13 font-bold leading-tight text-bpf-navy transition-transform active:scale-95 tab:h-14 tab:text-base",
+        pill,
         className,
       )}
     >
@@ -116,7 +69,7 @@ function NodeCard({
         <Image
           src={node.logo}
           alt={node.name}
-          className={cn("max-w-full object-contain", logoClassName)}
+          className="max-h-[27px] max-w-full object-contain tab:max-h-9"
         />
       ) : (
         node.name
@@ -125,104 +78,43 @@ function NodeCard({
   );
 }
 
-function StepView({
+function GroupView({
   step,
   onSelect,
 }: {
-  step: EcosystemStep;
+  step: Group;
   onSelect: (node: EcosystemNode) => void;
 }) {
-  if (step.kind === "single") {
-    return (
-      <NodeCard
-        node={step.node}
-        onSelect={onSelect}
-        className="mx-auto w-[46%] flex-none rounded-[1.4rem] px-3 py-3"
-        logoClassName="max-h-12 tab:max-h-16"
-      />
-    );
-  }
-  if (step.kind === "group") {
-    // Grup 2 kartu lebih sempit dari grup 4 kartu, seperti di desain
-    const narrow = step.nodes.length <= 2;
-    return (
-      <div
-        className={cn(
-          "relative mx-auto mt-6 rounded-[1.4rem] px-2.5 pb-2.5 pt-4",
-          narrow ? "w-[72%]" : "w-[88%]",
-          darkCard,
-        )}
-      >
-        {/* Label berupa gambar (pill emas + bayangannya); gambar lebih lebar dari pill-nya */}
-        <Image
-          src={step.labelImage}
-          alt={step.label}
-          className={cn(
-            "pointer-events-none absolute left-1/2 top-0 z-10 max-w-none -translate-x-1/2 -translate-y-1/2",
-            step.labelClassName,
-          )}
-        />
+  // Grup 2 kartu lebih sempit dari grup 3 kartu, seperti di desain
+  const narrow = step.nodes.length <= 2;
+  return (
+    <div
+      className={cn(
+        levelBox,
+        "mx-auto mt-4 flex gap-[5px] px-2.5 pb-3 pt-4",
+        narrow ? "w-[78%] gap-2.5" : "w-full",
+      )}
+    >
+      <LevelLabel>{step.label}</LevelLabel>
+      {step.nodes.map((node) => (
+        <NodeCard key={node.name} node={node} onSelect={onSelect} />
+      ))}
+    </div>
+  );
+}
 
-        <div className="flex gap-1.5">
-          {step.nodes.map((node) => (
-            <NodeCard
-              key={node.name}
-              node={node}
-              onSelect={onSelect}
-              className="min-h-[3.25rem] rounded-xl px-1.5 py-1.5"
-              logoClassName={
-                narrow ? "max-h-9 tab:max-h-11" : "max-h-8 tab:max-h-10"
-              }
-            />
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (step.kind === "parties") {
-    return (
-      <div className="flex items-center justify-center gap-[16%]">
-        {step.parties.map((party) => (
-          <button
-            key={party.name}
-            type="button"
-            onClick={() =>
-              onSelect({
-                name: party.name,
-                logo: party.image,
-                title: party.title,
-                description: party.description,
-              })
-            }
-            aria-haspopup="dialog"
-            aria-label={`${party.name}, buka penjelasan`}
-            className={cn(
-              "flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl p-2 shadow-[0_0_14px_rgb(240_177_0/0.5)] transition-transform active:scale-95",
-              lightCard,
-            )}
-          >
-            {party.image && (
-              <Image
-                src={party.image}
-                alt=""
-                className="size-10 shrink-0 object-contain"
-              />
-            )}
-
-            <span className="text-left text-t13 font-bold leading-tight tab:text-lg">
-              {party.name}
-            </span>
-          </button>
-        ))}
-      </div>
-    );
-  }
+function BrandView({
+  step,
+  onSelect,
+}: {
+  step: Brand;
+  onSelect: (node: EcosystemNode) => void;
+}) {
   const node: EcosystemNode = {
     name: step.name,
     logo: step.image,
     title: step.title,
     description: step.description,
-    logoOnDark: true,
   };
   return (
     <button
@@ -231,17 +123,89 @@ function StepView({
       aria-haspopup="dialog"
       aria-label={`${step.name}, buka penjelasan`}
       className={cn(
-        "mx-auto flex w-[44%] min-w-[9.5rem] cursor-pointer items-center justify-center gap-2 rounded-2xl px-3 py-3 transition-transform active:scale-95",
-        darkCard,
+        "mx-auto flex cursor-pointer items-center justify-center rounded-xl border border-bpf-line/80 bg-[#d5e9f1] px-[11px] py-1.5 shadow-[0_0_25px_-5px_rgb(217_155_22/0.2)] transition-transform active:scale-95 text-shadow-none",
       )}
     >
-      {/* Logo lengkap (tanda SG + tulisan), jadi tidak perlu teks terpisah */}
       <Image
         src={step.image}
         alt={step.name}
-        className="h-7 w-auto max-w-full shrink-0 tab:h-9"
+        width={700}
+        height={143}
+        className="h-auto w-[8.75rem] tab:w-48"
       />
     </button>
+  );
+}
+
+/** Panah Nasabah menuju pialang (tebal) dan panah putus-putus dari pialang ke rekening terpisah. */
+function SplitArrows() {
+  return (
+    <div aria-hidden className="relative mx-auto h-11 w-full max-w-[330px]">
+      <div className="absolute left-[26%] top-1 flex h-[46px] w-[37px] -translate-x-1/2 items-center justify-center">
+        <Image
+          src="/images/bpf/arrow-diag.svg"
+          alt=""
+          width={18}
+          height={42}
+          className="h-[42px] w-[18px] max-w-none -rotate-[149.88deg]"
+        />
+      </div>
+      <div className="absolute left-[72%] top-1 flex h-9 w-[30px] -translate-x-1/2 items-center justify-center">
+        <Image
+          src="/images/bpf/line-dashed.svg"
+          alt=""
+          width={48}
+          height={12}
+          className="h-[11.5px] w-[47px] max-w-none rotate-[50.19deg]"
+        />
+      </div>
+    </div>
+  );
+}
+
+function PartiesView({
+  step,
+  onSelect,
+}: {
+  step: Parties;
+  onSelect: (node: EcosystemNode) => void;
+}) {
+  return (
+    <div className="mx-auto flex w-[83%] max-w-[274px] items-center justify-between tab:max-w-md">
+      {step.parties.map((party, i) => (
+        <button
+          key={party.name}
+          type="button"
+          onClick={() =>
+            onSelect({
+              name: party.name,
+              logo: party.image,
+              title: party.title,
+              description: party.description,
+            })
+          }
+          aria-haspopup="dialog"
+          aria-label={`${party.name}, buka penjelasan`}
+          className={cn(
+            // min-w (bukan w): di HP ukurannya sama seperti desain, di tablet/desktop kotak ikut melebar mengikuti teks yang lebih besar
+            "flex cursor-pointer items-center justify-between gap-1.5 rounded-xl px-[11px] py-1.5 transition-transform active:scale-95",
+            i === 0 ? "min-w-[105px]" : "min-w-[98px] p-1.5",
+            pill,
+          )}
+        >
+          {party.image && (
+            <Image
+              src={party.image}
+              alt=""
+              className="max-h-7 w-auto shrink-0 object-contain"
+            />
+          )}
+          <span className="text-center text-[13px] font-bold leading-[12.5px] text-black tab:text-base tab:leading-tight">
+            {party.name}
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -255,57 +219,53 @@ export function EcosystemSlide() {
   if (selected) lastSelected.current = selected;
   const detail = selected ?? lastSelected.current;
 
+  const groups = c.steps.filter((s): s is Group => s.kind === "group");
+  const brand = c.steps.find((s): s is Brand => s.kind === "brand");
+  const parties = c.steps.find((s): s is Parties => s.kind === "parties");
+
+  // Urutan muncul dari atas ke bawah; tiap blok masuk sedikit setelah sebelumnya
+  const blocks: ReactNode[] = [
+    ...groups.flatMap((g, i) => [
+      i > 0 ? <FlowArrow key={`a${i}`} /> : null,
+      <GroupView key={g.label} step={g} onSelect={setSelected} />,
+    ]),
+    groups.length > 0 && brand ? <FlowArrow key="a-brand" /> : null,
+    brand ? <BrandView key="brand" step={brand} onSelect={setSelected} /> : null,
+    parties ? <SplitArrows key="split" /> : null,
+    parties ? (
+      <PartiesView key="parties" step={parties} onSelect={setSelected} />
+    ) : null,
+  ].filter(Boolean);
+
   return (
     <motion.div
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate min-h-[calc(100dvh-10rem-var(--safe-bottom))] pb-4 pt-4"
+      className="relative isolate min-h-[calc(100dvh-10rem-var(--safe-bottom))] pb-4 pt-5"
     >
-      {/* Latar dekoratif: menara di belakang diagram, dipudarkan agar teks tetap terbaca */}
-      <Image
-        src="/images/slide-1/bg-menara.webp"
-        alt=""
-        aria-hidden
-        width={800}
-        height={800}
-        loading="eager"
-        className="pointer-events-none absolute -bottom-25 -right-[12%] -z-10 w-[112%] max-w-none select-none opacity-35"
-      />
-      <ChapterIntro
-        stacked
-        label={slideMeta("ecosystem").category}
-        lead={c.titleLead}
-        highlight={c.titleHighlight}
-        description={c.description}
-      />
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
+        <motion.span {...enter({ x: -80 }, 0.15)} className="inline-block">
+          {c.titleLead}{" "}
+        </motion.span>
+        <motion.span
+          {...enter({ x: 80 }, 0.25)}
+          className="inline-block text-bpf-red"
+        >
+          {c.titleHighlight}
+        </motion.span>
+      </h1>
 
-      <ol className="mt-6 flex w-full flex-col items-stretch">
-        {/* Urutan muncul: kotak, panah, kotak, panah, ... (panah punya animasi sendiri) */}
-        {c.steps.map((step, i) => (
-          <Fragment key={i}>
-            {i > 0 && (
-              <motion.li
-                aria-hidden
-                {...enter({ y: -14, scale: 0.6 }, 0.5 + (2 * i - 1) * 0.35, {
-                  ...smooth,
-                  duration: 0.6,
-                })}
-              >
-                {step.kind === "parties" ? <SplitArrows /> : <FlowArrow />}
-              </motion.li>
-            )}
-            <motion.li
-              {...enter({ y: 24 }, 0.5 + 2 * i * 0.35, {
-                ...smooth,
-                duration: 1.1,
-              })}
-            >
-              <StepView step={step} onSelect={setSelected} />
-            </motion.li>
-          </Fragment>
+      <div className="mx-auto mt-5 w-full max-w-[330px] tab:max-w-md">
+        {blocks.map((block, i) => (
+          <motion.div
+            key={i}
+            {...enter({ y: 24 }, 0.4 + i * 0.3, { ...smooth, duration: 0.9 })}
+          >
+            {block}
+          </motion.div>
         ))}
-      </ol>
+      </div>
 
       <BottomSheet
         open={selected !== null}
@@ -315,14 +275,7 @@ export function EcosystemSlide() {
         {detail && (
           <>
             {detail.logo && (
-              <div
-                className={cn(
-                  "mb-4 grid place-items-center rounded-2xl border-2 p-4",
-                  detail.logoOnDark
-                    ? "border-[#b8892a] bg-linear-to-b from-[#6b5230] to-[#3a2d1a]"
-                    : "border-[#f5d97a] bg-linear-to-b from-white to-[#f3ead8]",
-                )}
-              >
+              <div className="mb-4 grid place-items-center rounded-2xl border-2 border-bpf-line bg-linear-to-b from-white to-[#cae0ed] p-4">
                 <Image
                   src={detail.logo}
                   alt=""
@@ -330,7 +283,7 @@ export function EcosystemSlide() {
                 />
               </div>
             )}
-            <p className="text-t15 leading-relaxed text-white">
+            <p className="text-t15 leading-relaxed text-bpf-navy">
               {detail.description}
             </p>
           </>

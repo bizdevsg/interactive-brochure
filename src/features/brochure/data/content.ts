@@ -6,99 +6,54 @@
 
 export const coverContent = {
   titleLead: "Sesuaikan Gaya Tradingmu",
-  titleHighlight: "Melalui Aplikasi Solid",
+  titleHighlight: "Melalui Aplikasi BestProfit",
   description:
-    "Kenali akun Mikro, Mini, dan Standard melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
+    "Kenali akun Mikro, Mini, dan Standard melalui aplikasi BestProfit. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
-  footnote: "Kenali lebih dekat dengan Solid Gold Berjangka",
 };
 
 export const introContent = {
   titleLead: "Kenapa Pilih",
-  titleBreak: "Aplikasi",
-  titleHighlight: "Solid?",
+  titleHighlight: "Aplikasi BestProfit?",
   description:
-    "Gold Mini & Gold Mikro melalui Solid Gold Berjangka. Mulai dari cara kerja, bukan janji hasil.",
+    "Gold Mini & Gold Mikro melalui BestProfit. Mulai dari cara kerja, bukan janji hasil.",
   readMore: "Baca pengantar",
   intro: {
     title: "Pengantar",
     paragraphs: [
-      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi Solid Gold Berjangka.",
+      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi BestProfit.",
       "Brosur ini menjelaskan cara kerjanya langkah demi langkah: siapa saja pihak yang terlibat, perbedaan kedua akun, pengaruh perubahan harga, biaya, dan risiko.",
       "Materi ini bersifat edukatif. Tidak ada janji keuntungan dan bukan ajakan untuk bertransaksi.",
     ],
   },
   imageHint: "Ketuk gambar untuk memperbesar",
-  featuresLabel: "KEUNGGULAN SOLID",
+  featuresLabel: "KEUNGGULAN BESTPROFIT",
 };
 
 /**
- * Kartu fitur di sampul. `parts` = potongan teks berurutan; gold: true berwarna emas.
- * `image`: ilustrasi 3D di public/images/opening. Teks klaim wajib disetujui sebelum rilis.
+ * Kartu keunggulan di sampul. `image`: ilustrasi 3D di public/images/bpf.
+ * Teks klaim wajib disetujui sebelum rilis (PRD §14.1).
  */
 export interface CoverFeature {
   id: string;
-  parts: { text: string; gold?: boolean }[];
+  label: string;
   image: string;
 }
 
 export const coverFeatures: CoverFeature[] = [
-  {
-    id: "market",
-    image: "/images/opening/01.webp",
-    parts: [{ text: "Realtime Market " }, { text: "Overview", gold: true }],
-  },
-  {
-    id: "education",
-    image: "/images/opening/02.webp",
-    parts: [{ text: "Edukasi & " }, { text: "Insight Lengkap", gold: true }],
-  },
-  {
-    id: "mini",
-    image: "/images/opening/03.webp",
-    parts: [{ text: "Akun Mini " }, { text: "Lebih Fleksibel", gold: true }],
-  },
-  {
-    id: "swap",
-    image: "/images/opening/04.webp",
-    parts: [{ text: "Tanpa Swap,", gold: true }, { text: " Biaya Inap Flat" }],
-  },
-  {
-    id: "vibes",
-    image: "/images/opening/05.webp",
-    parts: [{ text: "Trading Vibes " }, { text: "Real", gold: true }],
-  },
-  {
-    id: "cost",
-    image: "/images/opening/06.webp",
-    parts: [{ text: "Biaya Trading " }, { text: "Lebih Terukur", gold: true }],
-  },
-  {
-    id: "funds",
-    image: "/images/opening/07.webp",
-    parts: [{ text: "Dana " }, { text: "Terproteksi", gold: true }],
-  },
-  {
-    id: "withdraw",
-    image: "/images/opening/08.webp",
-    parts: [{ text: "Tarik Dana " }, { text: "Transparan", gold: true }],
-  },
-  {
-    id: "experience",
-    image: "/images/opening/09.webp",
-    parts: [{ text: "Berpengalaman " }, { text: "& Terpercaya", gold: true }],
-  },
-  {
-    id: "legal",
-    image: "/images/opening/10.webp",
-    parts: [{ text: "Legal & " }, { text: "Teregulasi", gold: true }],
-  },
+  { id: "broker", label: "Wakil Pialang Profesional", image: "/images/bpf/card-1.webp" },
+  { id: "demo", label: "Online Trading & Demo", image: "/images/bpf/card-2.webp" },
+  { id: "report", label: "Laporan Transaksi Harian", image: "/images/bpf/card-3.webp" },
+  { id: "segregated", label: "Rekening Terpisah", image: "/images/bpf/card-4.webp" },
+  { id: "2fa", label: "Keamanan 2FA", image: "/images/bpf/card-5.webp" },
+  { id: "sitna", label: "Transparansi SITNa", image: "/images/bpf/card-6.webp" },
+  { id: "complaint", label: "Penyelesaian Pengaduan", image: "/images/bpf/card-7.webp" },
 ];
 
 /** Judul pendek pada kartu daftar bab di sampul. */
 export const chapterCardTitles: Record<string, string> = {
   ecosystem: "Siapa Saja di Balik Transaksi?",
-  products: "Kenali Akun Mikro, Mini, dan Standard",
+  products: "Mulai Dengan Akun Standard",
   simulation: "Saat Harga Bergerak, Apa yang Terjadi?",
   video: "Video & Promo",
   testimonial: "Testimoni Nasabah",
@@ -206,25 +161,25 @@ export const ecosystemContent = {
     },
     {
       kind: "brand",
-      name: "Solid Gold Berjangka",
-      image: "/images/slide-1/logo-sgb.webp",
-      title: "PT Solid Gold Berjangka",
+      name: "BestProfit",
+      image: "/images/bpf/logo-header.webp",
+      title: "PT Bestprofit Futures",
       description:
-        "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi Solid Gold Berjangka.",
+        "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi BestProfit.",
     },
     {
       kind: "parties",
       parties: [
         {
           name: "Nasabah",
-          image: "/images/icon-user.webp",
+          image: "/images/bpf/eko-nasabah.webp",
           title: "Nasabah",
           description:
             "Pihak yang membuka rekening dan bertransaksi melalui pialang berjangka. Nasabah perlu memahami karakteristik kontrak dan risikonya sebelum bertransaksi.",
         },
         {
           name: "Rekening Terpisah",
-          image: "/images/icon-sheild-law.webp",
+          image: "/images/bpf/eko-rekening.webp",
           title: "Rekening Terpisah",
           description:
             "Rekening khusus di bank yang terpisah dari dana milik perusahaan pialang, tempat dana nasabah disimpan agar tidak bercampur dengan dana operasional pialang.",
@@ -237,16 +192,17 @@ export const ecosystemContent = {
 
 export const videoContent = {
   titleLead: "Video &",
-  titleHighlight: "Promo",
+  titleHighlight: " Promo",
   description:
-    "Lihat video pengenalan untuk memahami layanan dan fitur Solid Gold Berjangka.",
+    "Lihat video pengenalan untuk memahami layanan dan fitur aplikasi.",
   banner: {
     lead: "Video & Promo,",
     highlight: "Lengkap untuk Kamu",
     body: "Tonton berbagai video edukasi, panduan fitur, dan dapatkan informasi promo terbaru.",
-    image: "/images/slide-4/clapperboard.webp",
+    image: "/images/bpf/clapper.webp",
   },
   carouselLabel: "Video tutorial",
+  empty: "Video akan segera tersedia.",
   previous: "Sebelumnya",
   next: "Berikutnya",
   failed: "Video tidak dapat dimuat",
@@ -255,22 +211,22 @@ export const videoContent = {
   items: [
     {
       id: "tutorial-1",
-      title: "Mulai Registrasi Akun Solid Gold Berjangka",
-      summary:
-        "Ikuti langkah-langkah pendaftaran akun Solid Gold Berjangka dengan mudah.",
+      title: "Mulai Registrasi Akun",
+      summary: "Ikuti langkah-langkah pendaftaran akun dengan mudah.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%201.1.webm",
     },
     // Judul dan ringkasan episode 2 dan 3 masih sementara, sesuaikan dengan isi videonya
     {
       id: "tutorial-2",
-      title: "Tutorial Solid Gold Berjangka: Episode 2",
-      summary: "Video tutorial Solid Gold Berjangka, episode 2.",
+      title: "Panduan Deposit",
+      summary:
+        "Pelajari langkah-langkah pengisian dana ke akun melalui metode pembayaran yang tersedia.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%202.webm",
     },
     {
       id: "tutorial-3",
-      title: "Tutorial Solid Gold Berjangka: Episode 3",
-      summary: "Video tutorial Solid Gold Berjangka, episode 3.",
+      title: "Tutorial Aplikasi: Episode 3",
+      summary: "Video tutorial aplikasi, episode 3.",
       src: "/videos/Konten%20Tutorial%20Uri%20Eps%203.webm",
     },
   ],
@@ -285,141 +241,94 @@ export const testimonialContent = {
   closingLead: "Berbagai Perspektif,",
   closingHighlight: "Satu Tujuan",
   closingBody:
-    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama Solid Gold Berjangka.",
-  /** Nama, peran, dan kutipan fiktif; isi `photo` dengan path gambar bila sudah ada */
+    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama BPF.",
+  closingImage: "/images/bpf/quote.webp",
+  /** Nama, peran, dan kutipan sesuai desain Figma; urutan = urutan kartu (pertama tampil di depan) */
   items: [
     {
-      id: "canka",
-      name: "Canka M",
-      role: "Freelancer",
+      id: "arief",
+      name: "Arief",
+      role: "Business Consultant",
       quote:
-        "Cocok buat aku yang sibuk. Mulai dari Akun Mikro, prosesnya praktis dan fleksibel.",
-      photo: "/images/people/testi-nadia.webp" as string | null,
+        "Di tengah kesibukan kerja, saya tetap bisa mengikuti perkembangan pasar dengan mudah.",
+      photo: "/images/bpf/testi-2.webp" as string | null,
     },
     {
-      id: "dimas",
-      name: "Vava",
-      role: "Pemilik UMKM",
+      id: "rendra",
+      name: "Rendra",
+      role: "Property Entrepreneur",
       quote:
-        "Dengan Akun Mini, aku bisa atur modal lebih rapi sesuai budget usaha.",
-      photo: "/images/people/testi-dimas.webp" as string | null,
+        "Informasi yang disajikan membantu saya memahami dinamika pasar sebelum mengambil keputusan.",
+      photo: "/images/bpf/testi-3.webp" as string | null,
     },
     {
-      id: "kevin",
-      name: "Farid",
-      role: "Barista",
+      id: "michelle",
+      name: "Michelle",
+      role: "Business Owner",
       quote:
-        "Dulu lihat grafik cuma angka naik turun. Sekarang mulai ngerti apa yang perlu diperhatikan.",
-      photo: "/images/people/testi-kevin.webp" as string | null,
-    },
-    {
-      id: "maya",
-      name: "Ellin",
-      role: "Desainer Grafis",
-      quote:
-        "Suka karena informasinya ringkas. Jadi lebih gampang memahami fitur dan informasi market.",
-      photo: "/images/people/testi-maya.webp" as string | null,
-    },
-    {
-      id: "rizky",
-      name: "Amel",
-      role: "Supervisor",
-      quote:
-        "Bisa mulai trading dengan modal terjangkau, jadi tetap aman sambil belajar.",
-      photo: "/images/people/testi-rizky.webp" as string | null,
+        "Praktis, informasi pasar dan fitur analisis bisa diakses dalam satu aplikasi.",
+      photo: "/images/bpf/testi-1.webp" as string | null,
     },
   ],
   carouselLabel: "Testimoni",
+  empty: "Cerita akan segera tersedia.",
   previous: "Sebelumnya",
   next: "Berikutnya",
   details: "Baca detail lengkap",
 };
 
 export const costContent = {
-  titleLead: "Pahami Biaya",
+  titleLead: "Pahami Istilah",
   titleHighlight: "Sebelum Transaksi",
   description:
     "Pahami biaya dan ketentuan sebelum membuka posisi agar transaksi lebih terencana.",
   items: [
     {
       id: "spread",
-      icon: "/images/slide-6/Frame%201984078674.webp",
+      icon: "/images/bpf/cost-1.webp",
       title: "Spread",
       tagline: "Selisih harga beli dan jual",
       body: "Spread merupakan selisih antara harga Bid dan Ask. Besarannya bisa berubah mengikuti kondisi pasar dan jenis akun.\n\nJika harga eksekusi sudah menggunakan Bid/Ask, spread sudah tercermin di dalamnya. Jadi, jangan menghitungnya dua kali.",
     },
     {
       id: "komisi",
-      icon: "/images/slide-6/Frame%201984078675.webp",
+      icon: "/images/bpf/cost-2.webp",
       title: "Komisi Transaksi",
       tagline: "Biaya layanan transaksi.",
       body: "Komisi merupakan biaya yang dikenakan atas transaksi sesuai ketentuan yang berlaku. Cara perhitungannya dapat mengikuti jumlah sisi transaksi atau satu rangkaian buka-tutup posisi.",
     },
     {
       id: "pajak",
-      icon: "/images/slide-6/Frame%201984078676.webp",
+      icon: "/images/bpf/cost-3.webp",
       title: "Pajak",
       tagline: "Mengikuti ketentuan perpajakan.",
       body: "Pajak dikenakan sesuai ketentuan perpajakan yang berlaku. Besaran dan dasar perhitungannya mengikuti aturan yang berlaku untuk transaksi terkait.",
     },
     {
       id: "rollover",
-      icon: "/images/slide-6/Frame%201984078677.webp",
+      icon: "/images/bpf/cost-4.webp",
       title: "Biaya Rollover",
       tagline: "Biaya atau penyesuaian posisi menginap.",
       body: "Jika posisi masih terbuka melewati waktu tertentu, dapat timbul biaya atau penyesuaian rollover. Perhitungannya mengikuti jadwal dan ketentuan yang berlaku, termasuk hari libur dan akhir pekan.",
     },
     {
       id: "margin",
-      icon: "/images/slide-6/Frame%201984078678.webp",
+      icon: "/images/bpf/cost-5.webp",
       title: "Margin",
       tagline: "Dana jaminan untuk membuka posisi.",
       body: "Margin adalah syarat jaminan yang diperlukan untuk membuka dan mempertahankan posisi. Margin bukan biaya transaksi dan bukan batas maksimal kerugian.",
     },
   ],
-  faqTitle: "PERTANYAAN UMUM",
-  // DRAF: jawaban perlu persetujuan materi/compliance sebelum rilis
-  faqs: [
-    {
-      id: "beda",
-      question:
-        "Apa perbedaan Solid Gold Berjangka Mini dan aplikasi Solid Gold Berjangka?",
-      answer:
-        "Solid Gold Berjangka adalah aplikasinya, sedangkan Solid Gold Berjangka Mini merujuk pada pilihan akun yang diperkenalkan brosur ini. Periksa rincian terbaru melalui kanal resmi.",
-    },
-    {
-      id: "dana-awal",
-      question: "Berapa dana awal untuk membuka akun?",
-      answer:
-        "Nominal dana awal belum dikonfirmasi pada brosur ini. Cek ketentuan terbaru melalui kanal resmi.",
-    },
-    {
-      id: "jaminan",
-      question: "Apakah keuntungan dijamin?",
-      answer:
-        "Tidak. Tidak ada jaminan keuntungan. Perdagangan berjangka memiliki risiko tinggi dan dapat menimbulkan kerugian.",
-    },
-    {
-      id: "demo-live",
-      question: "Apakah akun demo sama dengan akun live?",
-      answer:
-        "Jangan menganggap keduanya sama. Hasil demo dan simulasi bukan rekam jejak atau prediksi hasil riil. Rincian perbedaannya perlu dicek melalui kanal resmi.",
-    },
-    {
-      id: "daftar",
-      question: "Apakah saya bisa mendaftar melalui brosur ini?",
-      answer:
-        "Brosur ini adalah media edukasi, bukan tempat bertransaksi atau mengelola dana. Untuk informasi pendaftaran, gunakan kanal resmi.",
-    },
-  ],
+  calculator: "/images/bpf/calc.webp",
   note: "Nominal komisi, tarif pajak efektif, dan cutoff rollover masih perlu pemeriksaan. Hasil bersih tetap dikunci sampai dikonfirmasi.",
 };
 
 export const riskContent = {
-  titleLead: "Kenali Peluang,",
+  titleLead: "Pahami Peluang,",
   titleHighlight: "Pahami Risikonya",
   description:
     "Setiap pergerakan harga punya peluang dan risiko. Pahami sebelum mulai bertransaksi.",
+  image: "/images/bpf/scale.webp",
   statementTitle: "Pahami Risiko Sebelum Bertransaksi",
   // Dipakai juga oleh popup tombol "Risiko" di header
   statement:
@@ -427,24 +336,24 @@ export const riskContent = {
   items: [
     {
       id: "kerugian",
-      icon: "/images/slide-7/down-trend.webp",
+      icon: "/images/bpf/risk-1.webp",
       title: "Risiko Kerugian",
       tagline: "BUY maupun SELL sama-sama bisa rugi.",
-      body: "Jika harga bergerak berlawanan dengan posisi, transaksi dapat menghasilkan kerugian. Biaya juga memengaruhi hasil akhir.",
+      body: "Jika harga bergerak berlawanan dengan posisi, transaksi dapat menghasilkan kerugian.",
     },
     {
       id: "eksekusi",
-      icon: "/images/slide-7/candle.webp",
-      title: "Pergerakan Harga & Eksekusi",
+      icon: "/images/bpf/risk-2.webp",
+      title: "Eksekusi Pergerakan Harga",
       tagline: "Harga dan hasil transaksi bisa berbeda.",
-      body: "Perubahan harga dan kondisi pasar dapat memengaruhi eksekusi.",
+      body: "Perubahan harga dan kondisi pasar dapat memengaruhi harga eksekusi disebabkan volatilitas dan likuiditas pasar.",
     },
     {
       id: "demo",
-      icon: "/images/slide-7/laptop-device.webp",
+      icon: "/images/bpf/risk-3.webp",
       title: "Akun Demo Bukan Akun Riil",
       tagline: "Demo untuk belajar, bukan jaminan hasil.",
-      body: "Akun demo membantu mempelajari transaksi tanpa dana riil. Hasil simulasi dan akun demo tidak menjamin hasil transaksi maupun keuntungan di akun riil.",
+      body: "Akun demo membantu mempelajari transaksi tanpa dana riil. Hasil simulasi tidak menjamin hasil yang sama pada akun riil.",
     },
   ],
   docLabel: "Baca dokumen pemberitahuan risiko resmi",
@@ -456,6 +365,7 @@ export const quizContent = {
   titleHighlight: "Sebelum Trading",
   description:
     "Pastikan beberapa hal penting ini sudah dipahami sebelum melanjutkan.",
+  image: "/images/bpf/clipboard.webp",
   progressLabel: "Kesiapan Bertransaksi",
   yes: "Sudah",
   no: "Belum",
@@ -483,54 +393,11 @@ export const quizContent = {
   ],
   learnFirst: "Pelajari Dasar Trading Terlebih Dahulu",
   demoCta: "Coba Demonya Yuk....!",
-  qrTitle: "Download Aplikasi Solid Gold Berjangka",
-  qrAlt: "Kode QR untuk mengunduh aplikasi Solid Gold Berjangka",
-  qrDescription:
-    "Untuk login atau registrasi akun, silakan download aplikasi Solid Gold Berjangka terlebih dahulu melalui store pilihan Anda.",
 };
 
 export const closingContent = {
-  titleLead: "Solid Gold",
+  titleLead: "BestProfit",
   titleHighlight: "Hub",
-  description:
-    "Pastikan informasi dan akses layanan diperoleh melalui kanal resmi Solid Gold Berjangka.",
-  socialLabel: "Media sosial resmi",
-  /** Jadwal live TikTok. Verifikasi jam dan akun sebelum rilis. */
-  live: {
-    titleLead: "Jadwal",
-    titleHighlight: "Live TikTok",
-    unit: "WIB",
-    times: [
-      {
-        id: "pagi",
-        image: "/images/slide-9/ep_sunrise.webp",
-        time: "08.30",
-        label: "Sesi pagi",
-      },
-      {
-        id: "siang",
-        image: "/images/slide-9/fontisto_day-sunny.webp",
-        time: "13.30",
-        label: "Sesi siang",
-      },
-      {
-        id: "malam",
-        image: "/images/slide-9/material-symbols-light_bedtime.webp",
-        time: "19.00",
-        label: "Sesi malam",
-      },
-    ],
-    description:
-      "Update pasar, analisis, dan peluang trading bareng Analis Solid.",
-    ctaLead: "Live di",
-    handle: "@solidgold_news",
-    badge: "LIVE",
-  },
-  legal: {
-    cta: "Baca informasi hukum lengkap",
-    title: "Informasi hukum",
-    body: "Informasi legalitas PT Solid Gold Berjangka (izin, nomor dokumen, dan kontak resmi) akan ditampilkan setelah diverifikasi dan disetujui. Sampai saat itu, rujuk kanal resmi perusahaan.",
-  },
   home: "Back to Home",
   unavailable: "Tautan belum tersedia",
   unavailableBody:

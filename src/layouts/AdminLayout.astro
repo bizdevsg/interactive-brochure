@@ -1,0 +1,23 @@
+---
+import "../styles/globals.css";
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-full">
+    <!-- globals.css mengunci body (overflow hidden) untuk brosur; admin menggulir di wadahnya sendiri -->
+    <div class="fixed inset-0 overflow-y-auto bg-neutral-950 text-neutral-100">
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+
+export const prerender = false;
+
+const error = Astro.url.searchParams.get("error");
+const message =
+  error === "blocked"
+    ? "Terlalu banyak percobaan. Coba lagi dalam 15 menit."
+    : error
+      ? "Username atau kata sandi salah."
+      : null;
+---
+
+<AdminLayout title="Masuk Admin">
+  <main class="mx-auto flex min-h-full max-w-sm flex-col justify-center px-5 py-10">
+    <h1 class="text-2xl font-bold">Dashboard Admin</h1>
+    <p class="mt-1 text-sm text-neutral-400">Kelola video dan testimoni brosur.</p>
+    <form method="post" action="/api/admin/login" class="mt-6 space-y-4">
+      <label class="block text-sm">
+        Username
+        <input
+          name="username"
+          autocomplete="username"
+          required
+          class="mt-1 w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-base outline-none focus:border-blue-500"
+        />
+      </label>
+      <label class="block text-sm">
+        Kata sandi
+        <input
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          class="mt-1 w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-base outline-none focus:border-blue-500"
+        />
+      </label>
+      {message && <p role="alert" class="text-sm text-red-400">{message}</p>}
+      <button
+        type="submit"
+        class="min-h-11 w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500"
+      >
+        Masuk
+      </button>
+    </form>
+  </main>
+</AdminLayout>

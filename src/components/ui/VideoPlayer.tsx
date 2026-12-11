@@ -29,16 +29,21 @@ function formatTime(seconds: number) {
 /** Logo di pojok kanan bawah. Hiasan di layar, tidak menyatu dengan file video. */
 export function Watermark({ className }: { className?: string }) {
   return (
-    <Image
-      src="/images/Logo SG-WEB111.webp"
-      alt=""
-      width={103}
-      height={180}
+    // Logo BestProfit bertulisan gelap, jadi diberi alas putih agar terbaca di atas video
+    <span
       className={cn(
-        "pointer-events-none absolute right-3 h-12 w-auto select-none opacity-80 drop-shadow-[0_2px_6px_rgb(0_0_0/0.8)]",
+        "pointer-events-none absolute right-3 select-none rounded-md bg-white/85 px-1.5 py-1",
         className,
       )}
-    />
+    >
+      <Image
+        src="/images/bpf/logo-header.webp"
+        alt=""
+        width={700}
+        height={143}
+        className="h-5 w-auto"
+      />
+    </span>
   );
 }
 
@@ -196,7 +201,7 @@ export function VideoPlayer({
           aria-label="Memuat video"
           className="pointer-events-none absolute inset-0 grid place-items-center"
         >
-          <Loader2 className="size-10 animate-spin text-gold" aria-hidden />
+          <Loader2 className="size-10 animate-spin text-[#62beff]" aria-hidden />
         </span>
       ) : (
         <button
@@ -204,7 +209,7 @@ export function VideoPlayer({
           onClick={toggle}
           aria-label={toggleLabel}
           className={cn(
-            "absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold bg-black/55 text-gold backdrop-blur-sm transition-opacity duration-300",
+            "absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white/80 bg-[#006fff]/85 text-white backdrop-blur-sm transition-opacity duration-300",
             !controlsVisible && "pointer-events-none opacity-0",
           )}
         >
@@ -246,7 +251,7 @@ export function VideoPlayer({
           style={{
             background: `linear-gradient(to right, #f0b100 ${progress}%, rgb(255 255 255 / 0.3) ${progress}%)`,
           }}
-          className="mx-2 block h-1 w-[calc(100%-1rem)] cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-gold [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gold"
+          className="mx-2 block h-1 w-[calc(100%-1rem)] cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[#006fff] [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#006fff]"
         />
         <div className="mt-1 flex items-center">
           <ControlButton label={toggleLabel} onClick={toggle}>

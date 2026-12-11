@@ -1,9 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { BrochureShell } from "../features/brochure/components/BrochureShell";
+import { listTestimonials, listVideos } from "../server/db";
+
+// Dirender di server pada setiap kunjungan, supaya perubahan dari dashboard admin langsung tampil
+export const prerender = false;
+
+// Hanya item berstatus "published" yang sampai ke pengunjung
+const content = {
+  testimonials: listTestimonials(true),
+  videos: listVideos(true),
+};
 ---
 
 <BaseLayout>
   <!-- Di-render di server, lalu di-hydrate di browser sebagai React island -->
-  <BrochureShell client:load />
+  <BrochureShell client:load content={content} />
 </BaseLayout>

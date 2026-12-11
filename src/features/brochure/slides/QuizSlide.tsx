@@ -1,38 +1,13 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Check, Circle } from "lucide-react";
-import { BottomSheet } from "@/components/ui/BottomSheet";
-import { GoldButton } from "@/components/ui/GoldButton";
 import { Image } from "@/components/ui/Image";
-import { ebookUrl, officialLinks } from "@/config/site";
+import { demoAccountUrl, ebookUrl } from "@/config/site";
+import { cn } from "@/lib/cn";
 import { track } from "@/lib/analytics";
 import { useBrochure } from "../components/BrochureContext";
-import { ChapterIntro } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
 import { quizContent as c } from "../data/content";
-import { slideMeta } from "../data/slides";
-
-const cardStyle =
-  "rounded-[1.25rem] border border-gold/50 bg-[radial-gradient(ellipse_at_top_left,#2b2008,#120e05_60%)]";
-
-/** Tombol toko di popup QR; alamatnya mengikuti config/site.ts */
-const stores = [
-  {
-    id: "android",
-    alt: "Unduh di Google Play",
-    image: "/images/gp-button.webp",
-    height: 79,
-  },
-  {
-    id: "ios",
-    alt: "Unduh di App Store",
-    image: "/images/as-button.webp",
-    height: 78,
-  },
-].flatMap((store) => {
-  const href = officialLinks.find((link) => link.id === store.id)?.href;
-  return href ? [{ ...store, href }] : [];
-});
 
 export function QuizSlide() {
   const { checked, toggleChecked } = useBrochure();
@@ -49,7 +24,6 @@ export function QuizSlide() {
           : [...prev, id],
     );
   };
-  const [qrOpen, setQrOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
@@ -58,118 +32,87 @@ export function QuizSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-4"
+      className="relative pb-4 pt-5 text-bpf-navy text-shadow-none"
     >
-      <div className="relative">
-        <ChapterIntro
-          label={slideMeta("quiz").category}
-          lead={c.titleLead}
-          highlight={c.titleHighlight}
-          description={c.description}
-          // Ruang kanan disisakan untuk gambar clipboard
-          descriptionClassName="pr-32"
-          // Di kolom lebar judul tidak boleh sampai ke area gambar (di HP sudah pecah dua baris)
-          titleClassName="min-[480px]:pr-36"
-        />
-        <motion.div
-          {...enter({ x: 60, scale: 0.8 }, 0.4)}
-          className="pointer-events-none absolute -bottom-7.5 -right-3.5 z-10 w-36"
-        >
-          <Image
-            src="/images/slide-8/clipboard.webp"
-            alt=""
-            width={512}
-            height={481}
-            className="h-auto w-full"
-            priority
-          />
-        </motion.div>
-      </div>
-
-      {/* <motion.div
-        {...enter({ y: 30 }, 0.5)}
-        className={`${cardStyle} mt-6 px-3.5 pb-3 pt-3`}
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl">
+        <motion.span {...enter({ x: -80 }, 0.15)} className="block">
+          {c.titleLead}
+        </motion.span>
+        <motion.span {...enter({ x: 80 }, 0.25)} className="block text-bpf-red">
+          {c.titleHighlight}
+        </motion.span>
+      </h1>
+      {/* Clipboard menumpang di pojok kanan atas; tidak menghalangi ketukan */}
+      <motion.div
+        {...enter({ x: 60, scale: 0.8 }, 0.4)}
+        className="pointer-events-none absolute right-0 top-3 z-10 w-[clamp(4.8rem,29vw,7.1rem)]"
       >
-        <div className="flex items-center justify-between gap-3 text-t13 font-bold tab:text-xl">
-          <span id="readiness-label" className="text-white">
-            {c.progressLabel}
-          </span>
-          <span className="text-gold" aria-live="polite">
-            {done} / {total}
-          </span>
-        </div>
-        <div
-          role="progressbar"
-          aria-labelledby="readiness-label"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={done}
-          className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/20"
-        >
-          <div
-            className="h-full rounded-full bg-linear-to-r from-[#ffe000] to-[#ff9d00] transition-[width] duration-500 motion-reduce:transition-none"
-            style={{ width: `${(done / total) * 100}%` }}
-          />
-        </div>
-      </motion.div> */}
-
-      <motion.div {...enter({ y: 30 }, 0.5)} className={`mt-6`}>
-        <GoldButton
-          className="min-h-10! w-full text-sm! tab:text-xl!"
-          aria-haspopup="dialog"
-          onClick={() => setQrOpen(true)}
-        >
-          {c.demoCta}
-        </GoldButton>
+        <Image
+          src={c.image}
+          alt=""
+          width={340}
+          height={297}
+          className="h-auto w-full"
+          priority
+        />
       </motion.div>
 
-      <ul className="mt-4 space-y-3">
+      <motion.div {...enter({ y: 30 }, 0.5)} className="mt-5">
+        <a
+          href={demoAccountUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[37px] w-full items-center justify-center rounded-full bg-[#006eff] px-5 py-2 text-base font-bold text-white transition-transform active:scale-[0.98] tab:text-xl"
+        >
+          {c.demoCta}
+        </a>
+      </motion.div>
+
+      <ul className="mt-5 space-y-1.5">
         {c.items.map((item, i) => {
           const yes = checked.includes(item.id);
           const no = notYet.includes(item.id);
+          const pill = (on: boolean) =>
+            cn(
+              "flex items-center justify-center gap-[5px] rounded-xl border px-2 py-0.5 text-[10px] font-bold leading-[1.4] transition-transform active:scale-95 tab:text-base",
+              on
+                ? "border-[#2d728f] bg-[#006eff] text-white"
+                : "border-[#788eab] text-[#4a5463]",
+            );
           return (
             <motion.li key={item.id} {...enter({ y: 30 }, 0.62 + i * 0.12)}>
               <div
                 role="group"
                 aria-label={item.question}
-                className={`${cardStyle} flex items-center gap-2.5 px-3 py-3`}
+                className="flex items-center gap-2 rounded-[15px] border border-[#80b3cd] bg-[linear-gradient(138deg,#f7fcff_13.5%,#ddecf8_37%)] px-2.5 py-[5px]"
               >
-                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-gold text-xs font-extrabold text-black tab:text-base">
+                <span className="grid w-[18px] shrink-0 place-items-center rounded-[4px] bg-bpf-red text-[13px] font-bold leading-[1.4] text-white tab:w-6 tab:text-base">
                   {i + 1}
                 </span>
                 <span
                   aria-hidden
-                  className="min-h-full w-px shrink-0 self-stretch bg-gold/40"
+                  className="h-[50px] w-px shrink-0 bg-[#8fb9d3]"
                 />
-                <p className="min-w-0 flex-1 text-t11 font-semibold leading-snug text-white">
+                <p className="min-w-0 flex-1 text-xs leading-[1.1] tab:text-base">
                   {item.question}
                 </p>
-                <div className="flex flex-col gap-1 shrink-0">
+                <div className="flex shrink-0 flex-col gap-1 min-[380px]:flex-row min-[380px]:gap-2">
                   <button
                     type="button"
                     aria-pressed={yes}
                     onClick={() => answer(item.id, true)}
-                    className={`flex h-7 items-center gap-1 rounded-full border px-2 text-t11 font-bold transition-transform active:scale-95 tab:text-base ${
-                      yes
-                        ? "border-gold bg-gold text-black"
-                        : "border-white/40 text-white/80"
-                    }`}
+                    className={pill(yes)}
                   >
-                    <Check aria-hidden strokeWidth={4} className="size-3" />
+                    <Check aria-hidden strokeWidth={4} className="size-2" />
                     {c.yes}
                   </button>
-
                   <button
                     type="button"
                     aria-pressed={no}
                     onClick={() => answer(item.id, false)}
-                    className={`flex h-7 items-center gap-1 rounded-full border px-2 text-t11 font-bold transition-transform active:scale-95 tab:text-base ${
-                      no
-                        ? "border-gold bg-gold text-black"
-                        : "border-white/40 text-white/80"
-                    }`}
+                    className={pill(no)}
                   >
-                    <Circle aria-hidden strokeWidth={4} className="size-3" />
+                    <Circle aria-hidden strokeWidth={3} className="size-[9px]" />
                     {c.no}
                   </button>
                 </div>
@@ -179,58 +122,16 @@ export function QuizSlide() {
         })}
       </ul>
 
-      <motion.div {...enter({ y: 30 }, 1)} className="mt-1">
+      <motion.div {...enter({ y: 30 }, 1)} className="mt-3">
         <a
           href={ebookUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mx-auto flex min-h-11 w-fit items-center text-xs text-white underline underline-offset-2 tab:text-base"
+          className="mx-auto flex min-h-11 w-fit items-center text-xs underline underline-offset-2 tab:text-base"
         >
           {c.learnFirst}
         </a>
       </motion.div>
-
-      <BottomSheet
-        open={qrOpen}
-        onClose={() => setQrOpen(false)}
-        title={c.qrTitle}
-      >
-        {/* Latar putih memberi tepi kosong yang dibutuhkan kamera untuk memindai */}
-        <div className="mx-auto w-fit rounded-xl bg-white p-3.5">
-          {/* pixelated: kotak QR tetap tajam saat diperbesar */}
-          <Image
-            src="/images/qr-code.webp"
-            alt={c.qrAlt}
-            width={220}
-            height={220}
-            className="size-55 [image-rendering:pixelated]"
-          />
-        </div>
-        <p className="mt-4 text-center text-t13 leading-relaxed text-muted">
-          {c.qrDescription}
-        </p>
-        {/* Di HP, QR di layar sendiri sulit dipindai: tombol toko jadi jalan utamanya */}
-        <ul className="mx-auto mt-5 grid max-w-xs grid-cols-2 gap-3">
-          {stores.map(({ id, alt, image, height, href }) => (
-            <li key={id}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block transition-transform active:scale-95"
-              >
-                <Image
-                  src={image}
-                  alt={alt}
-                  width={256}
-                  height={height}
-                  className="h-auto w-full"
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </BottomSheet>
     </motion.div>
   );
 }

@@ -1,5 +1,4 @@
 import { useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -7,6 +6,7 @@ import {
   type TargetAndTransition,
   type Transition,
 } from "motion/react";
+import { Image } from "@/components/ui/Image";
 import { cn } from "@/lib/cn";
 import { enter } from "./enter";
 
@@ -128,16 +128,18 @@ function DeckCard({
   );
 }
 
+/** Panah carousel: lingkaran biru dari Figma (ikon sudah termasuk lingkaran). */
 function ArrowButton({
   label,
   onClick,
   className,
-  children,
+  flip,
 }: {
   label: string;
   onClick: () => void;
   className: string;
-  children: ReactNode;
+  /** Cerminkan ikon (untuk panah kiri) */
+  flip?: boolean;
 }) {
   return (
     <button
@@ -145,11 +147,18 @@ function ArrowButton({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "absolute top-1/2 z-[200] grid size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold bg-black/80 text-white transition-transform active:scale-90",
+        "absolute top-1/2 z-[200] grid size-11 -translate-y-1/2 place-items-center rounded-full transition-transform active:scale-90",
         className,
       )}
     >
-      {children}
+      <Image
+        src="/images/bpf/chev-right.svg"
+        alt=""
+        aria-hidden
+        width={34}
+        height={34}
+        className={cn("size-[34px]", flip && "-scale-x-100")}
+      />
     </button>
   );
 }
@@ -263,9 +272,10 @@ export function DeckCarousel<T extends { id: string }>({
                 className={cn(
                   "relative justify-self-center overflow-hidden rounded-[1.25rem] border bg-[#14100a] transition-[box-shadow,border-color] duration-700 will-change-transform [grid-area:1/1]",
                   cardClassName,
+                  "rounded-[22px] border-[#006fff]",
                   front
-                    ? "border-gold shadow-[0_0_28px_8px_rgb(0_0_0/0.85),0_18px_40px_-18px_rgb(240_177_0/0.7)]"
-                    : "border-gold/70 shadow-[0_0_18px_4px_rgb(0_0_0/0.7),0_18px_40px_-18px_rgb(240_177_0/0)]",
+                    ? "shadow-[0_3px_7px_rgb(4_32_67/0.75)]"
+                    : "shadow-none",
                 )}
               >
                 {/* Kartu depan membuka detail; kartu samping maju ke depan */}
@@ -296,37 +306,37 @@ export function DeckCarousel<T extends { id: string }>({
             label={previousLabel}
             onClick={() => move(-1)}
             className="left-0"
-          >
-            <ChevronLeft className="size-5" strokeWidth={3} aria-hidden />
-          </ArrowButton>
+            flip
+          />
           <ArrowButton
             label={nextLabel}
             onClick={() => move(1)}
             className="right-0"
-          >
-            <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
-          </ArrowButton>
+          />
         </div>
 
-        {/* <div className="flex items-center justify-center">
-          {items.map((entry, i) => (
-            <button
-              key={entry.id}
-              type="button"
-              aria-label={dotLabel(entry, i)}
-              aria-current={i === index}
-              onClick={() => goTo(i)}
-              className="grid h-9 min-w-4 place-items-center px-1"
-            >
-              <span
-                className={cn(
-                  "block h-2 rounded-full transition-all",
-                  i === index ? "w-6 bg-gold" : "w-2 bg-gold/40",
-                )}
-              />
-            </button>
-          ))}
-        </div> */}
+        {(
+          <div className="mt-4 flex items-center justify-center gap-1.5">
+            {items.map((entry, i) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-label={dotLabel(entry, i)}
+                aria-current={i === index}
+                onClick={() => goTo(i)}
+                // Area sentuh lebih besar dari titiknya
+                className="grid h-9 min-w-6 place-items-center"
+              >
+                <span
+                  className={cn(
+                    "block h-[7px] rounded-full transition-all",
+                    i === index ? "w-[22px] bg-bpf-navy" : "w-[7px] bg-[#97b7cb]",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </motion.div>
 
       <p className="sr-only" aria-live="polite">

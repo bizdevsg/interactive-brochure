@@ -9,7 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
-import { GoldButton } from "@/components/ui/GoldButton";
+import { PrimaryButton } from "@/components/ui/Button";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
 import { SLIDES, chapterNumber } from "../data/slides";
@@ -27,6 +27,7 @@ import { RiskSlide } from "../slides/RiskSlide";
 import { QuizSlide } from "../slides/QuizSlide";
 import { ClosingSlide } from "../slides/ClosingSlide";
 import { BrochureContext } from "./BrochureContext";
+import { DynamicContentContext, type DynamicContent } from "./DynamicContent";
 import { FitHeight } from "./FitHeight";
 import { SlideHeader, SlideNumber } from "./SlideHeader";
 import { SlideNavigation } from "./SlideNavigation";
@@ -47,8 +48,8 @@ const registry: Partial<Record<SlideId, ComponentType>> = {
 
 function Placeholder({ title }: { title: string }) {
   return (
-    <div className="mt-10 rounded-2xl border border-dashed border-gold/40 p-5 text-center text-muted">
-      <p className="font-bold text-white">{title}</p>
+    <div className="mt-10 rounded-2xl border border-dashed border-bpf-line p-5 text-center text-bpf-navy">
+      <p className="font-bold">{title}</p>
       <p className="mt-1 text-sm">Slide ini belum dibuat.</p>
     </div>
   );
@@ -88,7 +89,7 @@ const pageVariants = {
       : { opacity: 0, x: d * -28, y: "0%", transition: slideEase },
 };
 
-export function BrochureShell() {
+export function BrochureShell({ content }: { content: DynamicContent }) {
   const nav = useSlideNavigation();
   const { index, dir, goTo, next, prev } = nav;
   const [navigated, setNavigated] = useState(false);
@@ -223,23 +224,26 @@ export function BrochureShell() {
 
   return (
     <BrochureContext.Provider value={ctx}>
+      <DynamicContentContext.Provider value={content}>
       <MotionConfig reducedMotion="user">
         {/* Pakai dvh agar navigasi bawah tidak tertutup bar browser di HP (PRD §3.3) */}
-        <div className="flex min-h-dvh justify-center bg-ink">
-          {/* Latar (gambar, cahaya emas) selebar layar; hanya isinya yang dibatasi max-w-160
+        <div className="flex min-h-dvh justify-center bg-[#f2f8fc]">
+          {/* Latar (gambar) selebar layar; hanya isinya yang dibatasi max-w-160
               (header, slide, dan navigasi masing-masing memakai mx-auto + max-w-160). */}
           <main
-            className="relative h-dvh w-full overflow-hidden bg-ink"
+            className="relative h-dvh w-full overflow-hidden bg-[#f2f8fc]"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
             {/* Latar utama semua halaman: diam di tempat saat isi digulir atau slide berganti */}
+            {/* Latar BestProfit: putih kebiruan dengan gedung samar di bagian bawah */}
             <Image
-              src="/images/bg-main.webp"
+              src="/images/bpf/eko-gedung.webp"
               alt=""
-              fill
-              priority
-              className="pointer-events-none object-cover object-bottom min-[640px]:object-fill"
+              aria-hidden
+              width={736}
+              height={971}
+              className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[46%] w-full max-w-160 object-cover object-top opacity-30"
             />
             <AnimatePresence
               mode={pageMotion.vertical ? "sync" : "wait"}
@@ -273,16 +277,7 @@ export function BrochureShell() {
                     // overflow-x-hidden: tanpa ini, elemen yang menonjol ke samping membuat layar bisa digeser
                     className={`${bare ? "" : "fade-under-nav "}relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain scroll-hide`}
                   >
-                    {/* Cahaya emas dekoratif: berada di dalam area scroll agar ikut bergulir */}
-                    {!bare && (
-                      <>
-                        <div
-                          aria-hidden
-                          className="gold-light pointer-events-none absolute inset-x-0 top-0 -z-10 h-136"
-                        />
-                        <SlideHeader index={index} />
-                      </>
-                    )}
+                    {!bare && <SlideHeader />}
                     {/* grow (bukan min-h-full): hanya mengisi sisa tinggi di bawah header,
                         sehingga slide pendek tidak bisa digulir ke ruang kosong */}
                     <div className="relative mx-auto w-full max-w-160 shrink-0 grow">
@@ -348,10 +343,10 @@ export function BrochureShell() {
               onClose={() => setRiskOpen(false)}
               title={globalRiskSheet.title}
             >
-              <p className="text-t15 leading-relaxed text-muted">
+              <p className="text-t15 leading-relaxed text-bpf-navy">
                 {riskContent.statement}
               </p>
-              <GoldButton
+              <PrimaryButton
                 className="mt-4 w-full"
                 onClick={() => {
                   setRiskOpen(false);
@@ -359,11 +354,12 @@ export function BrochureShell() {
                 }}
               >
                 {globalRiskSheet.goToRisk}
-              </GoldButton>
+              </PrimaryButton>
             </BottomSheet>
           </main>
         </div>
       </MotionConfig>
+      </DynamicContentContext.Provider>
     </BrochureContext.Provider>
   );
 }

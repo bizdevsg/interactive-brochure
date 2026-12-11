@@ -44,7 +44,7 @@ export const products: Product[] = [
       commissionPerLot: null,
     },
     rows: {
-      contractSize: "100 oz t",
+      contractSize: "100",
       minLot: "0,01",
       maxOpenLot: "0,05",
       margin: "10",
@@ -68,7 +68,7 @@ export const products: Product[] = [
       commissionPerLot: null,
     },
     rows: {
-      contractSize: "100 oz t",
+      contractSize: "100",
       minLot: "0,1",
       maxOpenLot: "0,5",
       margin: "100",
@@ -92,7 +92,7 @@ export const products: Product[] = [
       commissionPerLot: 15,
     },
     rows: {
-      contractSize: "100 oz t",
+      contractSize: "100",
       minLot: "1",
       maxOpenLot: "> 1",
       margin: "1000",
@@ -110,13 +110,13 @@ export const comparisonRows: { key: keyof Product["rows"]; label: string }[] = [
   { key: "minLot", label: "Minimum lot" },
   { key: "maxOpenLot", label: "Batas lot terbuka" },
   { key: "margin", label: "Margin (USD/lot)" },
-  { key: "commission", label: "Komisi (USD/Lot/Side)" },
-  { key: "spread", label: "Spread (USD/Side)" },
+  { key: "commission", label: "Komisi (USD/lot)" },
+  { key: "spread", label: "Spread (USD/lot/side)" },
 ];
 
 export const productsContent = {
-  titleLead: "Berbagai Pilihan",
-  titleHighlight: "Akun Solid",
+  titleLead: "Mulai Dengan",
+  titleHighlight: "Akun Standard",
   description:
     "Pahami kebutuhan pembukaan awal dan spesifikasi setiap jenis akun sebelum menentukan pilihan.",
   minOpeningLabel: "Minimal Pembukaan",
@@ -125,12 +125,16 @@ export const productsContent = {
   tempBadge: "SEMENTARA",
   comingSoon: "Coming Soon",
   selected: "Dipilih",
-  note: "Konversi ke rupiah menggunakan kurs tetap (fixed rate): USD 1 = IDR 10.000.",
+  note: "*Konversi ke rupiah menggunakan kurs tetap (fixed rate)\nUSD 1 = IDR 10.000,00",
+  /** Akun yang ditampilkan di slide ini (desain BestProfit hanya memuat akun Standard) */
+  featuredId: "reguler" as ProductId,
+  /** Keterangan lot di kartu akun */
+  lotNote: "> 1 lot",
 };
 
 /** Data simulasi edukatif (bukan harga pasar nyata). */
 export const simulationContent = {
-  titleLead: "Harga Berubah.",
+  titleLead: "Harga Berubah,",
   titleHighlight: "Apa Dampaknya?",
   accountLabel: "Jenis akun",
   productNames: {
@@ -144,12 +148,6 @@ export const simulationContent = {
     mini: "0,1–0,5 lot",
     reguler: ">1 lot",
   } as Record<ProductId, string>,
-  /** Gambar kecil per akun di pemilih akun; akun tanpa gambar memakai ikon cadangan. */
-  productImages: {
-    mikro: "/images/akun-mikro.webp",
-    mini: "/images/akun-mini.webp",
-    reguler: "/images/akun-standard.webp",
-  } as Partial<Record<ProductId, string>>,
   scenarioLabel: "Skenario hipotetis:",
   scenarios: [
     { move: 10, label: "Naik +10" },
@@ -158,10 +156,15 @@ export const simulationContent = {
   rolloverHint:
     "Jumlah malam yang dikenakan rollover menurut aturan cutoff, akhir pekan, dan libur yang terverifikasi, bukan jumlah tanggal kalender.",
   calculate: "Hitung Potensi",
-  methodLink: "Cara Menghitung",
+  methodLink: "Cara Perhitungan",
   description:
     "Geser perubahan harga dan lihat dampaknya pada posisi BUY atau SELL. Rugi dan untung sama-sama mungkin.",
   entryPrice: 2000,
+  /** Harga contoh awal di kolom simulasi (hipotetis, bukan harga pasar) */
+  defaultOpen: 4500,
+  defaultClose: 4550,
+  /** Akun yang disimulasikan (desain BestProfit hanya memuat akun Standard) */
+  accountId: "reguler" as ProductId,
   moveMin: -20,
   moveMax: 20,
   moveStep: 1,
@@ -175,7 +178,7 @@ export const simulationContent = {
   practiceDescription:
     "Simulasikan posisi BUY dan SELL untuk memahami bagaimana perubahan harga memengaruhi hasil transaksi.",
   practiceNotice:
-    "Simulasi perhitungan menggunakan harga ilustrasi, bukan harga pasar aktual atau rekomendasi transaksi.",
+    "Latihan hitung. Harga contoh bersifat hipotetis, bukan saran dan bukan harga pasar. Tidak ada order sungguhan yang dikirim.",
   buyHint: "Entry",
   sellHint: "Entry",
   openLabel: "Harga buka/New (USD/oz)",
@@ -183,7 +186,7 @@ export const simulationContent = {
   lotLabel: "Lot",
   rolloverLabel: "Malam rollover",
   grossLabel: "Simulasi PERHITUNGAN",
-  locked: "Belum termasuk komisi, rollover, pajak, dan biaya lainnya.",
+  locked: "Belum termasuk komisi, rollover, dan pajak.",
   invalid:
     "Masukkan harga positif, lot dalam rentang produk, dan malam rollover berupa bilangan bulat nol atau lebih.",
   methodTitle: "CARA MENGHITUNG",

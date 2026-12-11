@@ -1,0 +1,11 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { AdminApp } from "../../admin/AdminApp";
+
+// Login dijaga oleh src/middleware.ts
+export const prerender = false;
+---
+
+<AdminLayout title="Dashboard Admin">
+  <AdminApp client:only="react" />
+</AdminLayout>

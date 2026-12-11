@@ -1,15 +1,15 @@
 {
-  "name": "Solid Gold Berjangka",
-  "short_name": "Solid Gold Berjangka",
-  "description": "Brosur digital interaktif PT Solid Gold Berjangka.",
+  "name": "BestProfit",
+  "short_name": "BestProfit",
+  "description": "Brosur digital interaktif PT Bestprofit Futures.",
   "lang": "id",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f2f8fc",
+  "theme_color": "#f2f8fc",
   "icons": [
     {
       "src": "icons/icon-192.png",

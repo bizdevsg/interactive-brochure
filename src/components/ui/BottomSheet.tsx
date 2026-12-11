@@ -63,14 +63,14 @@ export function BottomSheet({
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-b-0 border-gold/30 bg-surface-2 p-5">
+      <div className="max-h-[85dvh] overflow-y-auto rounded-t-[28px] border border-b-0 border-[#80b3cd] bg-linear-to-b from-[#f7fcff] to-[#e3eff9] p-5 pt-6 text-bpf-navy text-shadow-none shadow-[0_-8px_30px_-10px_rgb(0_51_118/0.35)]">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-bold tab:text-2xl">{title}</h2>
+          <h2 className="text-[22px] font-bold leading-[1.1] tracking-[-0.3px] tab:text-3xl">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="grid size-11 place-items-center rounded-full border border-line tab:size-14"
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-[#98b6d9] bg-white/80 text-bpf-navy tab:size-14"
           >
             <X className="size-5 tab:size-6" aria-hidden />
           </button>
