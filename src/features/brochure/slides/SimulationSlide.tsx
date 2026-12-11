@@ -12,6 +12,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
@@ -30,6 +31,7 @@ import { enter, useReplayOnView } from "../components/enter";
 import {
   simulationProducts as products,
   simulationContent as c,
+  productsContent,
 } from "../data/products";
 import { slideMeta } from "../data/slides";
 import type { ProductId } from "../types/brochure";
@@ -141,6 +143,15 @@ function AccountSelect({
                   : "border-gold/25",
               )}
             >
+              {item.comingSoon && (
+                <Badge
+                  tone="soon"
+                  // Dua baris ("Segera / Hadir") menumpang di sudut kanan atas, sesuai desain
+                  className="absolute -right-2 -top-4 z-10 w-min justify-center whitespace-normal rounded-full border border-black px-4 py-1 text-center text-t10 tab:text-xs"
+                >
+                  {productsContent.comingSoon}
+                </Badge>
+              )}
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center gap-2">
                   {image ? (

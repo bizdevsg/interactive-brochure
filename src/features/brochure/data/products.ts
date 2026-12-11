@@ -33,7 +33,7 @@ export const products: Product[] = [
     name: "Micro Account",
     shortName: "Mikro",
     card: { name: "Mikro", opening: "$ 50" },
-    comingSoon: false,
+    comingSoon: true,
     minOpening: "USD 50,00",
     unitRange: "0,01 - 0,05 lot",
     verified: false,
@@ -123,7 +123,7 @@ export const productsContent = {
   unitLabel: "Satuan",
   parameterLabel: "Parameter",
   tempBadge: "SEMENTARA",
-  comingSoon: "Coming Soon",
+  comingSoon: "Segera Hadir",
   selected: "Dipilih",
   note: "Konversi ke rupiah menggunakan kurs tetap (fixed rate): USD 1 = IDR 10.000.",
 };

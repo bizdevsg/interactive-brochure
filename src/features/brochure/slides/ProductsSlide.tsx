@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { TriangleAlert } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 import { ChapterIntro } from "../components/ChapterIntro";
 import { enter, useReplayOnView } from "../components/enter";
@@ -53,11 +54,20 @@ export function ProductsSlide() {
                 aria-pressed={active}
                 onClick={() => setSelected(product.id)}
                 className={cn(
-                  "flex h-full w-full flex-col items-center rounded-[1.25rem] border border-gold/60 bg-linear-to-b from-[#1c1810] to-[#0d0b07] px-1.5 py-3 fit:py-2.5 text-center transition-[box-shadow,transform] active:scale-95",
+                  "relative flex h-full w-full flex-col items-center rounded-[1.25rem] border border-gold/60 bg-linear-to-b from-[#1c1810] to-[#0d0b07] px-1.5 py-3 fit:py-2.5 text-center transition-[box-shadow,transform] active:scale-95",
                   active &&
                     "ring-1 ring-gold shadow-[0_0_20px_rgb(240_177_0/0.35)]",
                 )}
               >
+                {product.comingSoon && (
+                  // Dua baris ("Segera / Hadir") menumpang di sudut kanan atas, sesuai desain
+                  <Badge
+                    tone="soon"
+                    className="absolute -right-2 -top-3.5 z-10 w-min justify-center whitespace-normal rounded-full px-4 py-1 text-center text-t11 sm:text-xs border border-black"
+                  >
+                    {c.comingSoon}
+                  </Badge>
+                )}
                 <span className="text-t17 font-bold leading-tight text-white tab:text-2xl">
                   {product.card.name}
                 </span>
@@ -74,61 +84,80 @@ export function ProductsSlide() {
         })}
       </div>
 
-      <motion.div
-        {...enter({ y: 40 }, 0.7)}
-        className="mt-5 fit:mt-4 overflow-hidden rounded-[1.25rem] border border-gold/60 bg-[#13100a]"
-      >
-        <table className="w-full table-fixed text-left">
-          <thead>
-            <tr className="bg-gold text-[#131313] text-shadow-none">
-              <th
-                scope="col"
-                className="px-0.5 py-3 text-center text-sm font-bold uppercase tab:text-base"
+      <motion.div {...enter({ y: 40 }, 0.7)} className="relative mt-5 fit:mt-4">
+        {/* Badge "Segera Hadir" di luar kotak (yang overflow-hidden) agar bisa menonjol
+            di atas tepi tabel. Kolom tabel sama lebar (table-fixed, 1 parameter + 3 akun),
+            jadi tengah kolom akun ke-i = (i + 1,5) / 4. */}
+        {products.map((product, i) =>
+          product.comingSoon ? (
+            <span
+              key={product.id}
+              className="absolute -top-1.5 z-10 -translate-x-1/2"
+              style={{ left: `${((i + 1.5) / (products.length + 1)) * 100}%` }}
+            >
+              <Badge
+                tone="soon"
+                className="whitespace-nowrap rounded-full border border-black px-2 py-0.5 text-t9 sm:text-xs"
               >
-                {c.parameterLabel}
-              </th>
-
-              {products.map((product) => (
+                {c.comingSoon}
+              </Badge>
+            </span>
+          ) : null,
+        )}
+        <div className="overflow-hidden rounded-[1.25rem] border border-gold/60 bg-[#13100a]">
+          <table className="w-full table-fixed text-left">
+            <thead>
+              <tr className="bg-gold text-[#131313] text-shadow-none">
                 <th
-                  key={product.id}
                   scope="col"
-                  className="px-0.5 py-2 text-center text-sm font-bold uppercase tab:text-base"
+                  className="px-0.5 py-3 text-center text-sm font-bold uppercase tab:text-base"
                 >
-                  {product.shortName}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody>
-            {comparisonRows.map((row, i) => (
-              <motion.tr
-                key={row.key}
-                {...enter({}, 0.9 + i * 0.07, { duration: 0.4 })}
-                className="border-t border-gold/15"
-              >
-                <th
-                  scope="row"
-                  className="py-3 fit:py-2 pl-3.5 pr-1 text-t10 font-normal leading-snug text-white tab:text-base"
-                >
-                  {row.label}
+                  {c.parameterLabel}
                 </th>
 
                 {products.map((product) => (
-                  <td
+                  <th
                     key={product.id}
-                    className={cn(
-                      "px-0.5 py-3 fit:py-2 text-center text-t13 font-bold text-white transition-colors tab:text-lg",
-                      selected === product.id && "bg-gold/10 text-[#f2c94c]",
-                    )}
+                    scope="col"
+                    // pt-4 di semua kolom akun: ruang untuk badge, agar nama ketiga akun tetap sejajar
+                    className="px-0.5 pb-2 pt-4 text-center text-base font-bold uppercase leading-tight tab:pt-5 tab:text-lg"
                   >
-                    {product.rows[row.key]}
-                  </td>
+                    {product.shortName}
+                  </th>
                 ))}
-              </motion.tr>
-            ))}
-          </tbody>
-        </table>
+              </tr>
+            </thead>
+
+            <tbody>
+              {comparisonRows.map((row, i) => (
+                <motion.tr
+                  key={row.key}
+                  {...enter({}, 0.9 + i * 0.07, { duration: 0.4 })}
+                  className="border-t border-gold/15"
+                >
+                  <th
+                    scope="row"
+                    className="py-3 fit:py-2 pl-3.5 pr-1 text-t10 font-normal leading-snug text-white tab:text-base"
+                  >
+                    {row.label}
+                  </th>
+
+                  {products.map((product) => (
+                    <td
+                      key={product.id}
+                      className={cn(
+                        "px-0.5 py-3 fit:py-2 text-center text-t13 font-bold text-white transition-colors tab:text-lg",
+                        selected === product.id && "bg-gold/10 text-[#f2c94c]",
+                      )}
+                    >
+                      {product.rows[row.key]}
+                    </td>
+                  ))}
+                </motion.tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </motion.div>
 
       {/* Catatan emas penuh dengan ikon peringatan, teks gelap agar kontras terbaca */}
