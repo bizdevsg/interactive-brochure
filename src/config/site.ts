@@ -36,7 +36,7 @@ export interface AppGroup {
   links: OfficialLink[];
 }
 
-/** Unduhan aplikasi, dikelompokkan per aplikasi. href null = URL BP Futures belum diberikan. */
+/** Unduhan aplikasi, dikelompokkan per aplikasi. href null = URL belum tersedia. */
 export const appGroups: AppGroup[] = [
   {
     id: "protrader",
@@ -52,7 +52,7 @@ export const appGroups: AppGroup[] = [
       {
         id: "ios",
         title: "Pro Trader RoyalAssetindo",
-        subtitle: "Apps Store",
+        subtitle: "App Store",
         href: "https://apps.apple.com/id/app/pro-trader-royalassetindo/id6502900138",
       },
     ],
@@ -62,8 +62,8 @@ export const appGroups: AppGroup[] = [
     title: "Unduh Aplikasi BP Futures",
     layout: "row",
     links: [
-      { id: "android", title: "BP Futures", subtitle: "Google Play", href: null },
-      { id: "ios", title: "BP Futures", subtitle: "Apps Store", href: null },
+      { id: "android", title: "BP Futures", subtitle: "Google Play", href: "https://play.google.com/store/apps/details?id=com.nm23.bpfmobile.bpf23app&pcampaignid=web_share" },
+      { id: "ios", title: "BP Futures", subtitle: "App Store", href: "https://apps.apple.com/id/app/bp-futures/id6759631184" },
     ],
   },
 ];
