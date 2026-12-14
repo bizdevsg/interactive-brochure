@@ -147,7 +147,7 @@ function AccountSelect({
                 <Badge
                   tone="soon"
                   // Dua baris ("Segera / Hadir") menumpang di sudut kanan atas, sesuai desain
-                  className="absolute -right-2 -top-4 z-10 w-min justify-center whitespace-normal rounded-full border border-black px-4 py-1 text-center text-t10 tab:text-xs"
+                  className="absolute -right-2 -top-4 w-min z-10 justify-center whitespace-normal rounded-full border border-black px-4 py-1 text-center text-t10 tab:text-xs"
                 >
                   {productsContent.comingSoon}
                 </Badge>

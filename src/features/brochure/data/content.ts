@@ -4,6 +4,8 @@
  * Semua teks WAJIB melalui proses persetujuan sebelum publikasi (PRD §14.1).
  */
 
+import type { SlideId } from "../types/brochure";
+
 export const coverContent = {
   titleLead: "Sesuaikan Gaya Tradingmu",
   titleHighlight: "Melalui Aplikasi Solid",
@@ -40,56 +42,68 @@ export interface CoverFeature {
   id: string;
   parts: { text: string; gold?: boolean }[];
   image: string;
+  /** Slide tujuan saat kartu diketuk. */
+  slide: SlideId;
 }
 
 export const coverFeatures: CoverFeature[] = [
   {
     id: "market",
+    slide: "simulation",
     image: "/images/opening/01.webp",
     parts: [{ text: "Realtime Market " }, { text: "Overview", gold: true }],
   },
   {
     id: "education",
+    slide: "quiz",
     image: "/images/opening/02.webp",
     parts: [{ text: "Edukasi & " }, { text: "Insight Lengkap", gold: true }],
   },
   {
     id: "mini",
+    slide: "products",
     image: "/images/opening/03.webp",
     parts: [{ text: "Akun Mini " }, { text: "Lebih Fleksibel", gold: true }],
   },
   {
     id: "swap",
+    slide: "cost",
     image: "/images/opening/04.webp",
     parts: [{ text: "Tanpa Swap,", gold: true }, { text: " Biaya Inap Flat" }],
   },
   {
     id: "vibes",
+    slide: "video",
     image: "/images/opening/05.webp",
     parts: [{ text: "Trading Vibes " }, { text: "Real", gold: true }],
   },
   {
     id: "cost",
+    slide: "cost",
     image: "/images/opening/06.webp",
     parts: [{ text: "Biaya Trading " }, { text: "Lebih Terukur", gold: true }],
   },
   {
     id: "funds",
+    slide: "ecosystem",
     image: "/images/opening/07.webp",
     parts: [{ text: "Dana " }, { text: "Terproteksi", gold: true }],
   },
   {
     id: "withdraw",
+    slide: "closing",
     image: "/images/opening/08.webp",
     parts: [{ text: "Tarik Dana " }, { text: "Transparan", gold: true }],
   },
   {
     id: "experience",
+    slide: "testimonial",
     image: "/images/opening/09.webp",
     parts: [{ text: "Berpengalaman " }, { text: "& Terpercaya", gold: true }],
   },
   {
     id: "legal",
+    slide: "ecosystem",
     image: "/images/opening/10.webp",
     parts: [{ text: "Legal & " }, { text: "Teregulasi", gold: true }],
   },

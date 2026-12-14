@@ -2,12 +2,19 @@ import { Image } from "@/components/ui/Image";
 import { TriangleExclamationPoint } from "lucide-react";
 import { useRef } from "react";
 import { motion } from "motion/react";
-import { coverFeatures, introContent as c } from "../data/content";
+import { SLIDES } from "../data/slides";
+import {
+  coverFeatures,
+  introContent as c,
+  type CoverFeature,
+} from "../data/content";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
 
 export function CoverSlide() {
-  const { openRisk } = useBrochure();
+  const { openRisk, goTo } = useBrochure();
+  const openFeature = (feature: CoverFeature) =>
+    goTo(SLIDES.findIndex((s) => s.id === feature.slide));
 
   // Animasi diputar setiap kali section ini kembali ke layar.
   const sectionRef = useRef<HTMLElement>(null);
@@ -23,7 +30,7 @@ export function CoverSlide() {
     >
       {/* Hero berada di belakang header dan judul, memudar ke hitam di tepinya */}
       {/* overflow-hidden: foto yang diperbesar saat animasi tidak melewati gradien tepi */}
-      <div className="absolute inset-x-0 top-[calc(4.5rem+var(--safe-top))] -z-10 h-80 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]">
+      <div className="absolute inset-x-0 -z-10 h-80 fit:h-130 overflow-hidden min-[640px]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]">
         {/* Foto mengecil pelan ke ukuran asli; gradien tepinya tetap diam */}
         <motion.div
           {...enter({ scale: 1.15 }, 0.1, { duration: 1.6, ease: "easeOut" })}
@@ -37,6 +44,7 @@ export function CoverSlide() {
             className="object-cover object-[5%_50%]"
           />
         </motion.div>
+
         <div
           aria-hidden
           className="absolute inset-0 bg-linear-to-b from-ink via-transparent via-20% to-transparent"
@@ -88,7 +96,7 @@ export function CoverSlide() {
         </motion.div>
       </header>
 
-      <div className="px-6 pt-64 fit:pt-52">
+      <div className="px-6 pt-30 fit:pt-48">
         {/* <motion.div
           {...enter({ x: -60 }, 0.5)}
           className="flex items-center gap-2.5 text-xs font-bold tracking-wide text-gold text-shadow-lg text-shadow-black"
@@ -131,27 +139,33 @@ export function CoverSlide() {
                 background:
                   "linear-gradient(135deg,#3d2c12 0%,#1b1309 50%,#0a0805 100%) padding-box, linear-gradient(135deg,#f0b100 0%,#7a5614 35%,#3a2a10 60%,#d9a000 100%) border-box",
               }}
-              className="flex min-h-[5.5rem] items-center gap-1.5 rounded-[1.6rem] border-[1.5px] border-transparent px-2 py-3 text-shadow-none"
+              className="rounded-[1.6rem] border-[1.5px] border-transparent text-shadow-none"
             >
-              <span className="grid size-12 shrink-0 place-items-center tab:size-20">
-                <Image
-                  src={feature.image}
-                  alt=""
-                  width={96}
-                  height={96}
-                  className="size-full object-contain"
-                />
-              </span>
-              <span className="min-w-0 flex-1 text-[clamp(0.7rem,3.4vw,0.9rem)] font-bold leading-tight text-white wrap-break-word tab:text-xl">
-                {feature.parts.map((part) => (
-                  <span
-                    key={part.text}
-                    className={part.gold ? "text-gold" : undefined}
-                  >
-                    {part.text}
-                  </span>
-                ))}
-              </span>
+              <button
+                type="button"
+                onClick={() => openFeature(feature)}
+                className="flex w-full items-center gap-1.5 rounded-xl px-2 py-3 text-left transition-transform active:scale-[0.97]"
+              >
+                <span className="grid size-12 shrink-0 place-items-center tab:size-20">
+                  <Image
+                    src={feature.image}
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="size-full object-contain"
+                  />
+                </span>
+                <span className="min-w-0 flex-1 text-[clamp(0.7rem,3.4vw,0.9rem)] font-bold leading-tight text-white wrap-break-word tab:text-xl">
+                  {feature.parts.map((part) => (
+                    <span
+                      key={part.text}
+                      className={part.gold ? "text-gold" : undefined}
+                    >
+                      {part.text}
+                    </span>
+                  ))}
+                </span>
+              </button>
             </motion.li>
           );
         })}

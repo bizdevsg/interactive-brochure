@@ -63,11 +63,12 @@ export function ProductsSlide() {
                   // Dua baris ("Segera / Hadir") menumpang di sudut kanan atas, sesuai desain
                   <Badge
                     tone="soon"
-                    className="absolute -right-2 -top-3.5 z-10 w-min justify-center whitespace-normal rounded-full px-4 py-1 text-center text-t11 sm:text-xs border border-black"
+                    className="absolute -right-2 -top-3.5 z-10 w-min justify-center whitespace-normal rounded-full px-4 py-1 text-center text-t9 sm:text-xs border border-black"
                   >
                     {c.comingSoon}
                   </Badge>
                 )}
+
                 <span className="text-t17 font-bold leading-tight text-white tab:text-2xl">
                   {product.card.name}
                 </span>
@@ -84,7 +85,7 @@ export function ProductsSlide() {
         })}
       </div>
 
-      <motion.div {...enter({ y: 40 }, 0.7)} className="relative mt-5 fit:mt-4">
+      <motion.div {...enter({ y: 40 }, 0.7)} className="relative mt-8 fit:mt-7">
         {/* Badge "Segera Hadir" di luar kotak (yang overflow-hidden) agar bisa menonjol
             di atas tepi tabel. Kolom tabel sama lebar (table-fixed, 1 parameter + 3 akun),
             jadi tengah kolom akun ke-i = (i + 1,5) / 4. */}
@@ -92,7 +93,8 @@ export function ProductsSlide() {
           product.comingSoon ? (
             <span
               key={product.id}
-              className="absolute -top-1.5 z-10 -translate-x-1/2"
+              // Duduk di atas tepi tabel (hanya 3px menyentuh header), tidak menutupi nama akun
+              className="absolute top-2 z-10 -translate-x-1/2 -translate-y-[calc(100%-3px)]"
               style={{ left: `${((i + 1.5) / (products.length + 1)) * 100}%` }}
             >
               <Badge
@@ -119,8 +121,7 @@ export function ProductsSlide() {
                   <th
                     key={product.id}
                     scope="col"
-                    // pt-4 di semua kolom akun: ruang untuk badge, agar nama ketiga akun tetap sejajar
-                    className="px-0.5 pb-2 pt-4 text-center text-base font-bold uppercase leading-tight tab:pt-5 tab:text-lg"
+                    className="px-0.5 py-3 text-center text-sm font-bold uppercase leading-tight tab:text-base"
                   >
                     {product.shortName}
                   </th>

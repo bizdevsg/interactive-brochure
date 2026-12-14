@@ -148,7 +148,7 @@ function StepView({
     return (
       <div
         className={cn(
-          "relative mx-auto mt-6 rounded-[1.4rem] px-2.5 pb-2.5 pt-4",
+          "relative mx-auto mt-3 fit:mt-5 rounded-[1.4rem] px-2.5 pb-2.5 pt-4",
           narrow ? "w-[72%]" : "w-[88%]",
           darkCard,
         )}
