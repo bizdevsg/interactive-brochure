@@ -152,7 +152,7 @@ function ArrowButton({
       )}
     >
       <Image
-        src="/images/bpf/chev-right.svg"
+        src="/images/rfb/chev-right.svg"
         alt=""
         aria-hidden
         width={34}
@@ -330,7 +330,7 @@ export function DeckCarousel<T extends { id: string }>({
                 <span
                   className={cn(
                     "block h-[7px] rounded-full transition-all",
-                    i === index ? "w-[22px] bg-bpf-navy" : "w-[7px] bg-[#97b7cb]",
+                    i === index ? "w-[22px] bg-rfb-navy" : "w-[7px] bg-[#97b7cb]",
                   )}
                 />
               </button>

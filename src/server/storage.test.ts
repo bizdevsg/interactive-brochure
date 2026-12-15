@@ -45,7 +45,7 @@ describe("uploadPathFromUrl", () => {
 describe("validasi input", () => {
   it("membatasi lokasi media", () => {
     expect(isAllowedMediaUrl("/uploads/a.webp")).toBe(true);
-    expect(isAllowedMediaUrl("/images/bpf/x.webp")).toBe(true);
+    expect(isAllowedMediaUrl("/images/rfb/x.webp")).toBe(true);
     expect(isAllowedMediaUrl("https://cdn.example.com/v.mp4")).toBe(true);
     expect(isAllowedMediaUrl("javascript:alert(1)")).toBe(false);
     expect(isAllowedMediaUrl("//evil.com/x")).toBe(false);

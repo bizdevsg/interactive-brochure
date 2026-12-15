@@ -3,10 +3,10 @@
  * Nilai `null` = belum diverifikasi → UI menampilkan tombol nonaktif, bukan data karangan.
  */
 export const siteConfig = {
-  name: "BestProfit Interactive Brochure",
-  company: "PT Bestprofit Futures",
+  name: "Rifan Financindo Interactive Brochure",
+  company: "PT Rifan Financindo Berjangka",
   description:
-    "Brosur digital interaktif pengenalan Gold Mini dan Gold Mikro melalui aplikasi BestProfit. Materi edukasi, bukan ajakan bertransaksi.",
+    "Brosur digital interaktif pengenalan Gold Mini dan Gold Mikro melalui aplikasi ProTrader. Materi edukasi, bukan ajakan bertransaksi.",
   /** Isi dengan domain produksi, mis. https://brosur.example.com */
   url: import.meta.env.PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
@@ -24,7 +24,7 @@ export const officialLinks: OfficialLink[] = [
     id: "website",
     title: "Website Resmi",
     subtitle: "Informasi dari kanal resmi",
-    href: "https://www.bestprofit-futures.co.id/",
+    href: "https://www.rf-berjangka.com/",
   },
 ];
 
@@ -58,21 +58,22 @@ export const appGroups: AppGroup[] = [
     ],
   },
   {
-    id: "bpfutures",
-    title: "Unduh Aplikasi BP Futures",
-    layout: "row",
+    id: "rifan",
+    title: "Unduh Aplikasi Rifan Financindo",
+    layout: "stack",
     links: [
-      { id: "android", title: "BP Futures", subtitle: "Google Play", href: "https://play.google.com/store/apps/details?id=com.nm23.bpfmobile.bpf23app&pcampaignid=web_share" },
-      { id: "ios", title: "BP Futures", subtitle: "App Store", href: "https://apps.apple.com/id/app/bp-futures/id6759631184" },
+      { id: "android", title: "Rifan Financindo", subtitle: "Google Play", href: "https://play.google.com/store/apps/details?id=com.rfb.mobile.rfb_mobile&pcampaignid=web_share" },
+      { id: "ios", title: "Rifan Financindo", subtitle: "App Store", href: "https://apps.apple.com/id/app/rifan-financindo/id6758288670" },
     ],
   },
 ];
 
-/** Website resmi BestProfit, tujuan tautan "Pelajari Dasar Trading" di slide kuis. */
-export const ebookUrl = "https://www.bestprofit-futures.co.id/";
+/** Materi edukasi RFB, tujuan tautan "Pelajari Dasar Trading" di slide kuis. null = belum tersedia. */
+export const ebookUrl: string | null = "https://www.rf-berjangka.com/";
 
-/** Halaman login akun demo (regol), tujuan tombol "Coba Demonya" di slide kuis. */
-export const demoAccountUrl = "https://regol.bestprofit-futures.co.id/login";
+/** Halaman akun demo (regol) RFB, tujuan tombol "Coba Demonya" di slide kuis. null = belum tersedia. */
+export const demoAccountUrl: string | null =
+  "https://regol.rifan-financindo-berjangka.co.id/";
 
 /** Dokumen pemberitahuan risiko resmi. null = belum tersedia. */
 export const riskDocumentUrl: string | null = null;

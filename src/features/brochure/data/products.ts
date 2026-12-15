@@ -126,7 +126,7 @@ export const productsContent = {
   comingSoon: "Coming Soon",
   selected: "Dipilih",
   note: "*Konversi ke rupiah menggunakan kurs tetap (fixed rate)\nUSD 1 = IDR 10.000,00",
-  /** Akun yang ditampilkan di slide ini (desain BestProfit hanya memuat akun Standard) */
+  /** Akun yang ditampilkan di slide ini (desain RFB hanya memuat akun Standard) */
   featuredId: "reguler" as ProductId,
   /** Keterangan lot di kartu akun */
   lotNote: "> 1 lot",
@@ -163,7 +163,7 @@ export const simulationContent = {
   /** Harga contoh awal di kolom simulasi (hipotetis, bukan harga pasar) */
   defaultOpen: 4500,
   defaultClose: 4550,
-  /** Akun yang disimulasikan (desain BestProfit hanya memuat akun Standard) */
+  /** Akun yang disimulasikan (desain RFB hanya memuat akun Standard) */
   accountId: "reguler" as ProductId,
   moveMin: -20,
   moveMax: 20,

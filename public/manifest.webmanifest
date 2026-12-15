@@ -1,15 +1,15 @@
 {
-  "name": "BestProfit",
-  "short_name": "BestProfit",
-  "description": "Brosur digital interaktif PT Bestprofit Futures.",
+  "name": "Rifan Financindo",
+  "short_name": "Rifan",
+  "description": "Brosur digital interaktif PT Rifan Financindo Berjangka.",
   "lang": "id",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#f2f8fc",
-  "theme_color": "#f2f8fc",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icons/icon-192.png",

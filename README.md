@@ -1,4 +1,4 @@
-# BestProfit Interactive Brochure (versi Astro)
+# Rifan Financindo Interactive Brochure (versi Astro)
 
 Clone dari `interactive-brochure` (Next.js). Framework diganti ke Astro; UI interaktif tetap React (island dengan `client:load`).
 
@@ -54,10 +54,10 @@ PUBLIC_SITE_URL=https://brosur.contoh.com npm run build   # domain harus sudah b
 node --env-file=.env dist/server/entry.mjs                 # default 127.0.0.1:4321 (atur HOST/PORT)
 ```
 
-`.env` di VPS berisi `ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, dan sebaiknya `DATA_DIR=/var/lib/bpf-brochure` (di luar folder kode, supaya tidak hilang saat deploy ulang). Jalankan sebagai service, mis. systemd:
+`.env` di VPS berisi `ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, dan sebaiknya `DATA_DIR=/var/lib/rfb-brochure` (di luar folder kode, supaya tidak hilang saat deploy ulang). Jalankan sebagai service, mis. systemd:
 
 ```ini
-# /etc/systemd/system/bpf-brochure.service
+# /etc/systemd/system/rfb-brochure.service
 [Service]
 WorkingDirectory=/var/www/interactive-brochure
 Environment=HOST=127.0.0.1 PORT=4321
@@ -74,7 +74,7 @@ nginx (HTTPS lewat certbot). Baris `Host` dan `X-Forwarded-*` **wajib** ada, kal
 client_max_body_size 70m;          # lebih besar dari MAX_VIDEO_MB
 
 location /uploads/ {               # video & foto dilayani nginx langsung, ringan untuk Node
-  alias /var/lib/bpf-brochure/uploads/;
+  alias /var/lib/rfb-brochure/uploads/;
   expires 1y;
   add_header Cache-Control "public, immutable";
 }

@@ -1,13 +1,10 @@
 import { Image } from "@/components/ui/Image";
 import { useRef } from "react";
 import { motion } from "motion/react";
+import { cn } from "@/lib/cn";
 import { coverFeatures, introContent as c } from "../data/content";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
-
-/** Latar kartu keunggulan (gradien biru muda dari Figma). */
-const CARD_BG =
-  "linear-gradient(116deg,#f8fbff 0%,#f2f9ff 31%,#e1f0fa 63%,#f8fcff 97%)";
 
 export function CoverSlide() {
   const { openRisk } = useBrochure();
@@ -22,22 +19,28 @@ export function CoverSlide() {
       aria-label="Sampul"
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden bg-[#f2f8fc] pb-36 text-shadow-none fit:pb-28"
+      className="relative isolate mx-auto min-h-full w-full max-w-160 overflow-hidden bg-white pb-[5.5rem] text-shadow-none"
     >
+      {/* Sambungan gradasi hijau dari Intro */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-[154px] -z-10 h-[248px] bg-[linear-gradient(to_bottom,rgb(52_163_68/0),rgb(52_163_68/0.6)_45%,rgb(52_163_68/0)_87%)]"
+      />
+
       {/* Foto gedung di belakang header dan judul; bagian bawahnya memudar ke putih */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-[475px] overflow-hidden">
+      <div className="absolute inset-x-0 top-0 -z-20 h-[475px] overflow-hidden">
         {/* Foto mengecil pelan ke ukuran asli */}
         <motion.div
           {...enter({ scale: 1.12 }, 0.1, { duration: 1.6, ease: "easeOut" })}
           className="absolute inset-0"
         >
           <Image
-            src="/images/bpf/gedung.webp"
-            alt="Gedung Equity Tower"
-            width={1000}
-            height={432}
+            src="/images/rfb/gedung.webp"
+            alt="Gedung DBS Bank Tower"
+            width={1800}
+            height={777}
             priority
-            className="absolute -top-[72px] left-0 h-[547px] w-full max-w-none object-cover object-[32%_0%]"
+            className="absolute -top-[72px] left-0 h-[547px] w-full max-w-none object-cover object-[45%_0%]"
           />
         </motion.div>
       </div>
@@ -45,10 +48,10 @@ export function CoverSlide() {
       <header className="flex items-center justify-between px-6 pt-[calc(3.25rem+var(--safe-top))]">
         <motion.div {...enter({ x: -60 }, 0.25)}>
           <Image
-            src="/images/bpf/logo-header.webp"
-            alt="PT Bestprofit Futures"
+            src="/images/rfb/logo-header.webp"
+            alt="PT Rifan Financindo Berjangka"
             width={700}
-            height={143}
+            height={155}
             priority
             className="h-auto w-44 tab:w-56"
           />
@@ -61,7 +64,7 @@ export function CoverSlide() {
             className="flex items-center gap-[5px] rounded-full border border-[#eab9b1] bg-[#ffebe8]/80 px-3 py-[7px] text-xs font-bold leading-[1.4] text-[#ab261c] tab:text-sm"
           >
             <Image
-              src="/images/bpf/icon-risiko.svg"
+              src="/images/rfb/icon-risiko.svg"
               alt=""
               width={21}
               height={21}
@@ -72,14 +75,14 @@ export function CoverSlide() {
         </motion.div>
       </header>
 
-      <div className="px-6 pt-64 fit:pt-52">
-        <h1 className="max-w-[17rem] text-[clamp(1.5rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy tab:max-w-md tab:text-5xl">
+      <div className="px-6 pt-67 fit:pt-52">
+        <h1 className="max-w-[17rem] text-[clamp(1.5rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black tab:max-w-md tab:text-5xl">
           <motion.span {...enter({ x: -120 }, 0.6)} className="inline-block">
             {c.titleLead}{" "}
           </motion.span>
           <motion.span
             {...enter({ x: 120 }, 0.72)}
-            className="inline-block text-bpf-red"
+            className="inline-block"
           >
             {c.titleHighlight}
           </motion.span>
@@ -88,7 +91,7 @@ export function CoverSlide() {
 
       <ul
         aria-label={c.featuresLabel}
-        className="mt-5 grid grid-cols-2 gap-2.5 px-[15px] [&>li:last-child:nth-child(odd)]:col-span-2 [&>li:last-child:nth-child(odd)]:w-[calc(50%-0.3125rem)] [&>li:last-child:nth-child(odd)]:justify-self-center"
+        className="mt-[22px] grid grid-cols-2 gap-2.5 px-[15px] [&>li:last-child:nth-child(odd)]:col-span-2 [&>li:last-child:nth-child(odd)]:w-[calc(50%-0.3125rem)] [&>li:last-child:nth-child(odd)]:justify-self-center"
       >
         {coverFeatures.map((feature, i) => {
           const isLeft = i % 2 === 0;
@@ -100,10 +103,9 @@ export function CoverSlide() {
                 stiffness: 200,
                 damping: 20,
               })}
-              style={{ backgroundImage: CARD_BG }}
-              className="flex min-h-[4.25rem] items-center justify-center gap-1.5 rounded-[20px] border border-bpf-line/80 p-2 min-[380px]:gap-2 min-[380px]:p-2.5"
+              className="flex min-h-[4.25rem] items-center justify-center gap-1.5 rounded-[20px] border border-[#a6fd8b]/80 bg-[#f4fcf2] p-2 min-[380px]:gap-2 min-[380px]:p-2.5"
             >
-              <span className="grid size-9 shrink-0 place-items-center min-[380px]:size-11 tab:size-20">
+              <span className="grid size-9 shrink-0 place-items-center min-[380px]:size-[41px] tab:size-20">
                 <Image
                   src={feature.image}
                   alt=""
@@ -112,7 +114,12 @@ export function CoverSlide() {
                   className="size-full object-contain"
                 />
               </span>
-              <span className="min-w-0 flex-1 text-[0.625rem] font-bold leading-none text-bpf-blue wrap-break-word min-[380px]:text-[clamp(0.8rem,3.85vw,0.9375rem)] tab:text-xl">
+              <span className={cn(
+                  "min-w-0 text-[0.75rem] font-bold leading-none text-black wrap-break-word min-[380px]:text-[0.9375rem] tab:max-w-none tab:text-xl",
+                  // Lebar teks mengikuti Figma agar pemenggalan barisnya sama
+                  feature.id === "sitna" ? "max-w-[5.625rem]" : "max-w-[5.25rem]",
+                  feature.id === "broker" && "max-w-[4.75rem]",
+                )}>
                 {feature.label}
               </span>
             </motion.li>

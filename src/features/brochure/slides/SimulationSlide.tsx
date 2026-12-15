@@ -24,8 +24,8 @@ const MAX_NIGHTS = 30;
 const UNLIMITED_LOT_STEPS = 10;
 
 const fieldBox =
-  "flex h-[41px] items-center justify-between rounded-xl border border-[#a4c2d8] bg-white px-2.5 focus-within:border-bpf-action focus-within:ring-1 focus-within:ring-bpf-action";
-const labelClass = "text-xs leading-[1.4] text-bpf-navy tab:text-base";
+  "flex h-[41px] items-center justify-between rounded-xl border border-[#a4c2d8] bg-white px-2.5 focus-within:border-rfb-action focus-within:ring-1 focus-within:ring-rfb-action";
+const labelClass = "text-xs leading-[1.4] text-rfb-navy tab:text-base";
 
 /** Kolom harga: bisa diketik, atau digeser 1 USD dengan tombol − dan +. */
 function PriceField({
@@ -49,7 +49,7 @@ function PriceField({
         <span className={labelClass}>{label}</span>
         <span className={fieldBox}>
           <input
-            className="w-full min-w-0 flex-1 bg-transparent text-[0.8rem] font-bold leading-[1.4] text-bpf-navy outline-none min-[380px]:text-[15px] tab:text-lg"
+            className="w-full min-w-0 flex-1 bg-transparent text-[0.8rem] font-bold leading-[1.4] text-rfb-navy outline-none min-[380px]:text-[15px] tab:text-lg"
             inputMode="decimal"
             value={value}
             onChange={(e) => onChange(formatPriceInputEn(e.target.value))}
@@ -59,8 +59,8 @@ function PriceField({
           />
           <span className="flex shrink-0 items-center">
             {[
-              { delta: -1, icon: "/images/bpf/ico-minus.svg", name: "Kurangi" },
-              { delta: 1, icon: "/images/bpf/ico-plus.svg", name: "Tambah" },
+              { delta: -1, icon: "/images/rfb/ico-minus.svg", name: "Kurangi" },
+              { delta: 1, icon: "/images/rfb/ico-plus.svg", name: "Tambah" },
             ].map(({ delta, icon, name }) => (
               // Area sentuh lebih besar dari ikon 18px (margin negatif menjaga tata letak)
               <button
@@ -115,7 +115,7 @@ function SelectField({
           id={id}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="size-full appearance-none rounded-xl bg-transparent pl-3 pr-9 text-[15px] font-bold text-bpf-navy outline-none tab:text-lg"
+          className="size-full appearance-none rounded-xl bg-transparent pl-3 pr-9 text-[15px] font-bold text-rfb-navy outline-none tab:text-lg"
         >
           {options.map((option) => (
             <option key={option} value={option}>
@@ -124,7 +124,7 @@ function SelectField({
           ))}
         </select>
         <Image
-          src="/images/bpf/ico-caret.svg"
+          src="/images/rfb/ico-caret.svg"
           alt=""
           aria-hidden
           width={24}
@@ -144,7 +144,7 @@ export function SimulationSlide() {
   const [entry, setEntry] = useState(formatPriceEn(c.defaultOpen));
   const [exit, setExit] = useState(formatPriceEn(c.defaultClose));
   const [lots, setLots] = useState(minLot);
-  const [nights, setNights] = useState(1);
+  const [nights, setNights] = useState(0);
   const [nightsHint, setNightsHint] = useState(false);
   const [methodOpen, setMethodOpen] = useState(false);
 
@@ -199,42 +199,42 @@ export function SimulationSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-5 text-bpf-navy text-shadow-none"
+      className="relative pb-4 pt-5 text-rfb-navy text-shadow-none"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl">
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
         <motion.span
           {...enter({ x: 80 }, 0.25)}
-          className="block text-bpf-red"
+          className="block"
         >
           {c.titleHighlight}
         </motion.span>
       </h1>
 
       <motion.div {...enter({ y: 30 }, 0.4)}>
-        <p className="mt-5 flex items-start gap-2.5 rounded-[14px] border border-bpf-line/80 bg-[#1795d4]/[0.07] px-3.5 py-3 text-xs leading-none tab:text-base">
+        <p className="mx-1 mt-5 flex items-start gap-2.5 rounded-[14px] border border-[#91fd8b]/80 bg-linear-to-b from-[#f8fff9] to-[#e2f7dc] px-3.5 py-3 text-xs leading-none text-[#b40000] tab:text-base">
           <Image
-            src="/images/bpf/ico-risk-note.svg"
+            src="/images/rfb/ico-risk-note.svg"
             alt=""
             width={21}
             height={21}
             className="size-[21px] shrink-0"
           />
-          <span className="min-w-0 flex-1 leading-[1.15]">{c.practiceNotice}</span>
+          <span className="min-w-0 flex-1">{c.practiceNotice}</span>
         </p>
       </motion.div>
 
       <motion.div
         {...enter({ y: 40 }, 0.6)}
-        className="mt-5 flex flex-col items-stretch gap-2 rounded-[22px] border border-bpf-line/80 bg-linear-to-b from-[#fffdf8] to-[#dcedf7] px-2.5 py-[15px]"
+        className="mx-1 mt-5 flex flex-col items-stretch gap-2 rounded-[22px] border border-rfb-line/80 bg-linear-to-b from-[#fffdf8] to-[#dcedf7] px-2.5 py-[15px]"
       >
         {/* Akun yang disimulasikan */}
-        <div className="mx-auto flex h-[42px] w-[134px] flex-col items-center justify-center rounded-[14px] border border-bpf-line/80 bg-linear-to-b from-[#f0f9ff] to-[#e3f0fa] p-[5px] text-[#262016] tab:h-14 tab:w-44">
+        <div className="mx-auto flex h-[42px] w-[134px] flex-col items-center justify-center rounded-[14px] border border-rfb-line/80 bg-linear-to-b from-[#f0f9ff] to-[#e3f0fa] p-[5px] text-[#262016] tab:h-14 tab:w-44">
           <span className="flex items-center gap-0.5">
             <Image
-              src="/images/bpf/sim-akun.webp"
+              src="/images/rfb/sim-akun.webp"
               alt=""
               width={40}
               height={34}
@@ -253,7 +253,7 @@ export function SimulationSlide() {
         <div
           role="group"
           aria-label="Arah posisi"
-          className="mx-auto flex w-full max-w-[300px] items-center justify-between rounded-full border border-bpf-line/80 bg-[#e5eff7] p-1"
+          className="mx-auto flex w-full max-w-[300px] items-center justify-between rounded-full border border-rfb-line/80 bg-[#e5eff7] p-1"
         >
           {(["BUY", "SELL"] as const).map((choice) => {
             const active = position === choice;
@@ -272,16 +272,16 @@ export function SimulationSlide() {
                   active
                     ? buy
                       ? "border-[#72ffda] bg-[#01ae81] text-white"
-                      : "border-[#ff9d92] bg-[#d6382b] text-white"
-                    : "border-[#a4c8d8] bg-[#d8ebf3] text-bpf-navy",
+                      : "border-[#ff9d92] bg-[#ff383c] text-white"
+                    : "border-[#a4c8d8] bg-[#d8ebf3] text-rfb-navy",
                 )}
               >
                 {buy && (
                   <Image
                     src={
                       active
-                        ? "/images/bpf/ico-up-right-white.svg"
-                        : "/images/bpf/ico-up-right-navy.svg"
+                        ? "/images/rfb/ico-up-right-white.svg"
+                        : "/images/rfb/ico-up-right-navy.svg"
                     }
                     alt=""
                     width={14}
@@ -301,8 +301,8 @@ export function SimulationSlide() {
                   <Image
                     src={
                       active
-                        ? "/images/bpf/ico-up-right-white.svg"
-                        : "/images/bpf/ico-up-right-navy.svg"
+                        ? "/images/rfb/ico-up-right-white.svg"
+                        : "/images/rfb/ico-up-right-navy.svg"
                     }
                     alt=""
                     width={14}
@@ -348,7 +348,7 @@ export function SimulationSlide() {
                   className="-m-2 grid size-8 place-items-center"
                 >
                   <Image
-                    src="/images/bpf/ico-info-navy.svg"
+                    src="/images/rfb/ico-info-navy.svg"
                     alt=""
                     width={13}
                     height={13}
@@ -360,7 +360,7 @@ export function SimulationSlide() {
                     id="sim-nights-tip"
                     role="tooltip"
                     data-tip
-                    className="absolute right-0 top-7 z-20 w-56 rounded-xl border border-bpf-line bg-white px-3 py-2 text-xs font-normal leading-relaxed text-bpf-navy shadow-[0_10px_24px_rgb(0_51_118/0.2)] tab:text-sm"
+                    className="absolute right-0 top-7 z-20 w-56 rounded-xl border border-rfb-line bg-white px-3 py-2 text-xs font-normal leading-relaxed text-rfb-navy shadow-[0_10px_24px_rgb(0_51_118/0.2)] tab:text-sm"
                   >
                     {c.rolloverHint}
                   </span>
@@ -375,7 +375,7 @@ export function SimulationSlide() {
           className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#1779d4]/50 bg-linear-to-b from-[#cef2ff] to-[#c2eaf8] p-4"
           aria-live="polite"
         >
-          <p className="text-[11px] font-bold uppercase leading-[1.2] text-bpf-red tab:text-sm">
+          <p className="text-[11px] font-bold uppercase leading-[1.2] text-rfb-crimson tab:text-sm">
             {c.grossLabel}
           </p>
           {result ? (
@@ -383,7 +383,7 @@ export function SimulationSlide() {
               <p
                 className={cn(
                   "text-[clamp(1.6rem,8.7vw,2.125rem)] font-bold leading-none tracking-[-1px] tab:text-5xl",
-                  result.grossPnl < 0 ? "text-bpf-red" : "text-bpf-navy",
+                  result.grossPnl < 0 ? "text-rfb-crimson" : "text-rfb-navy",
                 )}
               >
                 {result.grossPnl > 0 ? "+ " : result.grossPnl < 0 ? "− " : ""}
@@ -395,11 +395,11 @@ export function SimulationSlide() {
               </p>
             </>
           ) : (
-            <p className="text-sm text-bpf-red tab:text-lg">{c.invalid}</p>
+            <p className="text-sm text-rfb-crimson tab:text-lg">{c.invalid}</p>
           )}
-          <p className="flex items-center gap-2 text-xs leading-none text-bpf-red tab:text-base">
+          <p className="flex items-center gap-2 text-xs leading-none text-rfb-crimson tab:text-base">
             <Image
-              src="/images/bpf/ico-info-red.svg"
+              src="/images/rfb/ico-info-red.svg"
               alt=""
               width={13}
               height={13}
@@ -414,10 +414,10 @@ export function SimulationSlide() {
         <button
           type="button"
           onClick={() => setMethodOpen(true)}
-          className="mx-auto flex min-h-11 items-center gap-1.5 px-3 text-xs leading-[1.4] text-bpf-action tab:text-base"
+          className="mx-auto flex min-h-11 items-center gap-1.5 px-3 text-xs leading-[1.4] text-rfb-action tab:text-base"
         >
           <Image
-            src="/images/bpf/ico-info-blue.svg"
+            src="/images/rfb/ico-info-blue.svg"
             alt=""
             width={13}
             height={13}
@@ -432,10 +432,13 @@ export function SimulationSlide() {
         onClose={() => setMethodOpen(false)}
         title={c.methodLink}
       >
-        <p className="text-t15 leading-relaxed text-bpf-navy">{c.methodGross}</p>
-        <p className="mt-3 text-sm leading-relaxed text-bpf-navy/75">
-          {c.methodNote}
-        </p>
+        {/* Kotak biru seperti panel "Cara Perhitungan" di desain */}
+        <div className="rounded-2xl border border-[#1779d4]/50 bg-linear-to-b from-[#cef2ff] to-[#c2eaf8] p-4">
+          <p className="text-t15 leading-relaxed text-rfb-navy">{c.methodGross}</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#b40000]">
+            {c.methodNote}
+          </p>
+        </div>
       </BottomSheet>
     </motion.div>
   );

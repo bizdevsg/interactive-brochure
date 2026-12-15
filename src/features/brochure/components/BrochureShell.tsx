@@ -48,7 +48,7 @@ const registry: Partial<Record<SlideId, ComponentType>> = {
 
 function Placeholder({ title }: { title: string }) {
   return (
-    <div className="mt-10 rounded-2xl border border-dashed border-bpf-line p-5 text-center text-bpf-navy">
+    <div className="mt-10 rounded-2xl border border-dashed border-rfb-line p-5 text-center text-rfb-navy">
       <p className="font-bold">{title}</p>
       <p className="mt-1 text-sm">Slide ini belum dibuat.</p>
     </div>
@@ -227,24 +227,39 @@ export function BrochureShell({ content }: { content: DynamicContent }) {
       <DynamicContentContext.Provider value={content}>
       <MotionConfig reducedMotion="user">
         {/* Pakai dvh agar navigasi bawah tidak tertutup bar browser di HP (PRD §3.3) */}
-        <div className="flex min-h-dvh justify-center bg-[#f2f8fc]">
+        <div className="flex min-h-dvh justify-center bg-white">
           {/* Latar (gambar) selebar layar; hanya isinya yang dibatasi max-w-160
               (header, slide, dan navigasi masing-masing memakai mx-auto + max-w-160). */}
           <main
-            className="relative h-dvh w-full overflow-hidden bg-[#f2f8fc]"
+            className="relative h-dvh w-full overflow-hidden bg-white"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
             {/* Latar utama semua halaman: diam di tempat saat isi digulir atau slide berganti */}
-            {/* Latar BestProfit: putih kebiruan dengan gedung samar di bagian bawah */}
-            <Image
-              src="/images/bpf/eko-gedung.webp"
-              alt=""
-              aria-hidden
-              width={736}
-              height={971}
-              className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[46%] w-full max-w-160 object-cover object-top opacity-30"
-            />
+            {/* Latar Rifan: putih dengan tekstur tipis dan dua pendar hijau */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <Image
+                src="/images/rfb/bg-content.webp"
+                alt=""
+                className="absolute inset-0 size-full object-cover opacity-3"
+              />
+              <div className="relative mx-auto h-full w-full max-w-160">
+                <Image
+                  src="/images/rfb/glow-top.svg"
+                  alt=""
+                  width={511}
+                  height={433}
+                  className="absolute -right-[187px] -top-[246px] max-w-none"
+                />
+                <Image
+                  src="/images/rfb/glow-bottom.svg"
+                  alt=""
+                  width={511}
+                  height={433}
+                  className="absolute -left-[261px] top-[362px] max-w-none"
+                />
+              </div>
+            </div>
             <AnimatePresence
               mode={pageMotion.vertical ? "sync" : "wait"}
               initial={false}
@@ -343,7 +358,7 @@ export function BrochureShell({ content }: { content: DynamicContent }) {
               onClose={() => setRiskOpen(false)}
               title={globalRiskSheet.title}
             >
-              <p className="text-t15 leading-relaxed text-bpf-navy">
+              <p className="text-t15 leading-relaxed text-rfb-navy">
                 {riskContent.statement}
               </p>
               <PrimaryButton

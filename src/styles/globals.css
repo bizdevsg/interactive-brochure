@@ -5,7 +5,7 @@
 
 /* Tema dan utilitas brosur dipakai oleh seluruh slide. */
 
-/* Token warna BestProfit (desain Figma PRO BPF HI-FI) */
+/* Token warna Rifan Financindo (desain Figma Digital Brosur RFB) */
 :root {
   --ink: #000000;
   --ink-deep: #000000;
@@ -14,11 +14,13 @@
   --line: #333333;
   --muted: oklch(0.97 0 0);
   --danger: #ef4444;
-  --bpf-navy: #003376;
-  --bpf-red: #b40000;
-  --bpf-blue: #0c4b9d;
-  --bpf-action: #006fff;
-  --bpf-line: #8bc6fd;
+  --rfb-red: #df282e;
+  --rfb-green: #37a445;
+  --rfb-navy: #003376;
+  --rfb-crimson: #b40000;
+  --rfb-blue: #0c4b9d;
+  --rfb-action: #006fff;
+  --rfb-line: #8bc6fd;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --font-brand: Calibri, Carlito, ui-sans-serif, system-ui, sans-serif;
@@ -64,11 +66,13 @@
   --color-line: var(--line);
   --color-muted: var(--muted);
   --color-danger: var(--danger);
-  --color-bpf-navy: var(--bpf-navy);
-  --color-bpf-red: var(--bpf-red);
-  --color-bpf-blue: var(--bpf-blue);
-  --color-bpf-action: var(--bpf-action);
-  --color-bpf-line: var(--bpf-line);
+  --color-rfb-red: var(--rfb-red);
+  --color-rfb-green: var(--rfb-green);
+  --color-rfb-navy: var(--rfb-navy);
+  --color-rfb-crimson: var(--rfb-crimson);
+  --color-rfb-blue: var(--rfb-blue);
+  --color-rfb-action: var(--rfb-action);
+  --color-rfb-line: var(--rfb-line);
   --font-sans: 'Geist Variable', sans-serif;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -153,8 +157,8 @@
 
 html,
 body {
-  background: #f2f8fc;
-  color: var(--bpf-navy);
+  background: #ffffff;
+  color: var(--rfb-navy);
   font-family: var(--font-brand);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -165,7 +169,7 @@ body {
 
 /* Fokus terlihat (WCAG 2.2) */
 :focus-visible {
-  outline: 2px solid var(--bpf-action);
+  outline: 2px solid var(--rfb-action);
   outline-offset: 2px;
 }
 
@@ -234,7 +238,7 @@ dialog.sheet {
 }
 
 dialog.sheet::backdrop {
-  background: rgb(0 22 56 / 0.5);
+  background: rgb(0 30 8 / 0.5);
 }
 
 /* Popup naik dari bawah, latar menggelap, lalu isinya menyusul berurutan */

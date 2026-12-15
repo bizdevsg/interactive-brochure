@@ -31,10 +31,11 @@ function CardFace({ entry }: { entry: Testimonial }) {
         className="absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#0c1f2d]/95 via-[#14304f]/80 to-transparent"
       />
       <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-[13%] pb-[7%] text-[clamp(0.6rem,3.1vw,0.75rem)] tab:text-lg text-white text-shadow-none">
-        <span className="flex w-full items-start gap-[0.2em] text-left leading-[1.05] tracking-[0.1px]">
+        {/* Tanda kutip hanya menjorokkan baris pertama, seperti di Figma */}
+        <span className="block w-full text-left leading-[1.05] tracking-[0.1px]">
           <span
             aria-hidden
-            className="-mt-[0.15em] shrink-0 font-serif text-[3.4em] font-bold leading-[0.8] text-[#006eff]"
+            className="float-left -mt-[0.04em] mr-[0.08em] h-[0.31em] font-serif text-[3.4em] font-bold leading-[0.8] text-[#006eff]"
           >
             “
           </span>
@@ -70,17 +71,17 @@ export function TestimonialSlide() {
       animate={shown ? "shown" : "hidden"}
       className="relative pb-4 pt-5"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black text-shadow-none tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
-        <motion.span {...enter({ x: 80 }, 0.25)} className="block text-bpf-red">
+        <motion.span {...enter({ x: 80 }, 0.25)} className="block">
           {c.titleMiddle} {c.titleHighlight}
         </motion.span>
       </h1>
 
       {testimonials.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-bpf-navy/70">{c.empty}</p>
+        <p className="mt-10 text-center text-sm text-rfb-navy/70">{c.empty}</p>
       ) : (
       <DeckCarousel
         items={testimonials}
@@ -99,15 +100,15 @@ export function TestimonialSlide() {
         className="mt-6"
         // Kartu depan 155 x 229 di Figma (±46% lebar, rasio 2:3). Tinggi dibatasi sisa layar:
         // header + judul ±210px, titik navigasi dan blok penutup ±200px, jarak di atas navigasi ±72px.
-        cardClassName="aspect-2/3 w-[min(46%,11rem,calc((100dvh-30rem-var(--safe-top))*2/3))] tab:w-[min(46%,18rem,calc((100dvh-32rem-var(--safe-top))*2/3))]"
+        cardClassName="aspect-2/3 w-[min(46%,9.7rem,calc((100dvh-30rem-var(--safe-top))*2/3))] tab:w-[min(46%,18rem,calc((100dvh-32rem-var(--safe-top))*2/3))]"
       />
       )}
 
-      <div className="mt-3 flex items-center justify-between gap-2 text-bpf-navy text-shadow-none">
+      <div className="mt-2 flex items-center justify-between gap-2 text-rfb-navy text-shadow-none">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
           <h2 className="text-2xl font-bold leading-[1.08] tracking-[-0.6px] tab:text-3xl">
             {c.closingLead}
-            <span className="block text-bpf-red">{c.closingHighlight}</span>
+            <span className="block text-[#b40000]">{c.closingHighlight}</span>
           </h2>
           <p className="mt-[5px] text-[15px] leading-[1.06] tab:text-lg">
             {c.closingBody}
@@ -134,10 +135,10 @@ export function TestimonialSlide() {
       >
         {opened && (
           <>
-            <p className="text-sm font-bold italic leading-relaxed text-bpf-navy">
+            <p className="text-sm font-bold italic leading-relaxed text-rfb-navy">
               “{opened.quote}”
             </p>
-            <p className="mt-2 text-xs text-bpf-navy/70">
+            <p className="mt-2 text-xs text-rfb-navy/70">
               {opened.name} · {opened.role}
             </p>
           </>

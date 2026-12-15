@@ -71,7 +71,7 @@ function PopupVideo({ item }: { item: VideoItem }) {
           />
         )}
       </div>
-      <p className="mt-3 text-center text-t13 leading-snug text-bpf-navy/80">
+      <p className="mt-3 text-center text-t13 leading-snug text-rfb-navy/80">
         {item.summary}
       </p>
     </>
@@ -95,20 +95,20 @@ export function VideoSlide() {
       animate={shown ? "shown" : "hidden"}
       className="relative pb-4 pt-5"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black text-shadow-none tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="inline-block">
           {c.titleLead}
         </motion.span>
         <motion.span
           {...enter({ x: 80 }, 0.25)}
-          className="inline-block whitespace-pre text-bpf-red"
+          className="inline-block whitespace-pre"
         >
           {c.titleHighlight}
         </motion.span>
       </h1>
 
       {videos.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-bpf-navy/70">{c.empty}</p>
+        <p className="mt-10 text-center text-sm text-rfb-navy/70">{c.empty}</p>
       ) : (
       <DeckCarousel
         items={videos}
@@ -134,11 +134,11 @@ export function VideoSlide() {
       )}
 
       {/* Blok penutup di bawah carousel */}
-      <div className="mt-3 flex items-center justify-between gap-2 text-bpf-navy text-shadow-none">
+      <div className="mt-3 flex items-center justify-between gap-2 text-rfb-navy text-shadow-none">
         <motion.div {...enter({ x: -60 }, 0.75)} className="min-w-0 flex-1">
           <h2 className="text-2xl font-bold leading-[1.08] tracking-[-0.6px] tab:text-3xl">
             {c.banner.lead}{" "}
-            <span className="text-bpf-red">{c.banner.highlight}</span>
+            <span className="block text-[#b40000]">{c.banner.highlight}</span>
           </h2>
           <p className="mt-[5px] text-[15px] leading-[1.06] tab:text-lg">
             {c.banner.body}
@@ -151,9 +151,9 @@ export function VideoSlide() {
           <Image
             src={c.banner.image}
             alt=""
-            width={232}
-            height={236}
-            className="h-auto w-[clamp(5.5rem,30vw,7.3rem)] rotate-[4deg] tab:w-40"
+            width={340}
+            height={331}
+            className="h-auto w-[clamp(5.5rem,27.7vw,6.75rem)] rotate-[7.8deg] tab:w-40"
           />
         </motion.div>
       </div>

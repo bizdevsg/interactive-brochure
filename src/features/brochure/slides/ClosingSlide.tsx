@@ -11,13 +11,13 @@ import { closingContent as c } from "../data/content";
 
 /** Ikon per ID tautan di config/site.ts */
 const linkIcons: Record<string, string> = {
-  website: "/images/bpf/link-web.webp",
-  android: "/images/bpf/link-play.webp",
-  ios: "/images/bpf/link-apple.webp",
+  website: "/images/rfb/link-web.webp",
+  android: "/images/rfb/link-play.webp",
+  ios: "/images/rfb/link-apple.webp",
 };
 
 const linkStyle =
-  "flex min-h-[65px] items-center gap-2.5 rounded-[15px] border border-[#008cff] bg-[linear-gradient(110deg,#62beff_14%,#0077ff_172%)] px-[14px] py-3 text-left text-bpf-navy text-shadow-none transition-transform active:scale-[0.98]";
+  "flex min-h-[65px] items-center gap-2.5 rounded-[15px] border border-[#008cff] bg-[linear-gradient(110deg,#62beff_14%,#0077ff_172%)] px-[14px] py-3 text-left text-rfb-navy text-shadow-none transition-transform active:scale-[0.98]";
 
 export function ClosingSlide() {
   const { goTo } = useBrochure();
@@ -32,7 +32,7 @@ export function ClosingSlide() {
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
       // Setinggi layar (dikurangi safe-area) agar tombol Back to Home menempel di dasar (mt-auto)
-      className="relative flex min-h-[calc(100dvh-var(--safe-bottom))] flex-col pb-5 text-bpf-navy text-shadow-none"
+      className="relative flex min-h-[calc(100dvh-var(--safe-bottom))] flex-col pb-5 text-rfb-navy text-shadow-none"
     >
       {/* -mx-5: gambar melebar sampai tepi layar; bagian atas dan bawahnya memudar ke putih. */}
       {/* -mb-[61px]: judul naik menimpa dasar gambar, seperti di Figma */}
@@ -41,8 +41,8 @@ export function ClosingSlide() {
         className="pointer-events-none relative -mx-5 -mb-[61px] pt-[var(--safe-top)] min-[480px]:mx-auto min-[480px]:max-w-md"
       >
         <Image
-          src="/images/bpf/closing-hero.webp"
-          alt="Gedung kantor BestProfit"
+          src="/images/rfb/closing-hero.webp"
+          alt="Gedung DBS Bank Tower"
           width={780}
           height={838}
           className="h-auto w-full"
@@ -54,7 +54,7 @@ export function ClosingSlide() {
         {...enter({ y: 30 }, 0.4)}
         className="relative mt-5 px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl"
       >
-        {c.titleLead} <span className="text-bpf-red">{c.titleHighlight}</span>
+        {c.titleLead} <span className="text-rfb-crimson">{c.titleHighlight}</span>
       </motion.h1>
 
       <div className="mx-auto mt-5 flex w-full max-w-[342px] flex-col gap-[13px] tab:max-w-none">
@@ -94,7 +94,7 @@ export function ClosingSlide() {
       {/* Menempel di dasar layar: root setinggi layar, mt-auto mendorongnya ke bawah */}
       <div className="mt-auto pt-8">
         <OutlineButton
-          className="!min-h-[51px] w-full !border-[#98b6d9] !bg-[#fffdf8] !text-base !text-black"
+          className="!min-h-[51px] w-full !text-[15px]"
           onClick={() => goTo(0)}
         >
           <ArrowLeft className="size-4" aria-hidden /> {c.home}
@@ -106,7 +106,7 @@ export function ClosingSlide() {
         onClose={() => setUnavailableOpen(false)}
         title={c.unavailable}
       >
-        <p className="text-sm leading-relaxed text-bpf-navy/75">
+        <p className="text-sm leading-relaxed text-rfb-navy/75">
           {c.unavailableBody}
         </p>
       </BottomSheet>
@@ -156,7 +156,7 @@ function LinkCard({
         </span>
       </span>
       <Image
-        src="/images/bpf/ico-ext-navy.svg"
+        src="/images/rfb/ico-ext-navy.svg"
         alt=""
         width={14}
         height={14}

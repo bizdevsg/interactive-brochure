@@ -9,21 +9,21 @@ import { coverContent as c } from "../data/content";
 /** Hiasan 3D yang diburamkan di tepi layar (posisi mengikuti Figma), masing-masing masuk dari sisinya. */
 const decorations = [
   {
-    src: "/images/bpf/deco-1.webp",
+    src: "/images/rfb/deco-1.webp",
     position: "-left-16 top-[47%] size-[151px] tab:size-56",
     style: "opacity-70 blur-[5px] rotate-[8deg]",
     fromX: -80,
     delay: 0.5,
   },
   {
-    src: "/images/bpf/deco-2.webp",
+    src: "/images/rfb/deco-2.webp",
     position: "-right-12 top-4 size-[125px] tab:size-52",
     style: "opacity-30 blur-[4px] -rotate-26",
     fromX: 80,
     delay: 0.7,
   },
   {
-    src: "/images/bpf/deco-3.webp",
+    src: "/images/rfb/deco-3.webp",
     position: "-right-14 top-[73%] size-[124px] tab:size-52",
     style: "blur-[1.5px] -rotate-14",
     fromX: 80,
@@ -81,10 +81,10 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         if (e.deltaY > 20) open();
       }}
       // touch-none: browser tidak mengambil alih gerakan usap (mis. pull-to-refresh)
-      className="relative isolate h-full touch-none select-none overflow-hidden bg-[#e8f3fd]"
+      className="relative isolate h-full touch-none select-none overflow-hidden bg-white"
     >
       <Image
-        src="/images/bpf/bg-biru.webp"
+        src="/images/rfb/bg-intro.webp"
         alt=""
         aria-hidden
         priority
@@ -106,20 +106,25 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         </motion.div>
       ))}
 
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -bottom-[94px] -z-10 h-[248px] bg-[linear-gradient(to_bottom,rgb(52_163_68/0),rgb(52_163_68/0.6)_45%,rgb(52_163_68/0)_87%)]"
+      />
+
       {/* overflow-clip: isi intro tidak bisa tergeser, sehingga jarak atas tetap utuh */}
-      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 pb-[calc(1.5rem+var(--safe-bottom))] pt-[calc(clamp(2.5rem,10vh,5.25rem)+var(--safe-top))] text-center">
+      <div className="mx-auto flex h-full w-full max-w-160 flex-col overflow-clip px-6 pb-[calc(clamp(1.5rem,9vh,4.75rem)+var(--safe-bottom))] pt-[calc(clamp(2.5rem,10vh,5.25rem)+var(--safe-top))] text-center">
         {/* 1. Logo turun dari atas */}
         <motion.div
           {...enter({ y: -40, scale: 0.6 }, 0.1)}
           className="flex justify-center"
         >
           <Image
-            src="/images/bpf/logo-intro.webp"
-            alt="PT Bestprofit Futures"
+            src="/images/rfb/logo-intro.webp"
+            alt="PT Rifan Financindo Berjangka, DBS Bank Tower"
             width={700}
-            height={519}
+            height={341}
             priority
-            className="h-auto w-[clamp(6rem,34vw,8.25rem)] tab:w-44"
+            className="h-auto w-[clamp(9rem,53vw,13rem)] tab:w-64"
           />
         </motion.div>
 
@@ -132,27 +137,27 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
             className="absolute inset-0"
           >
             <Image
-              src="/images/bpf/hp-apps.webp"
-              alt="Tampilan aplikasi BestProfit pada dua ponsel"
+              src="/images/rfb/hp-apps.webp"
+              alt="Tampilan aplikasi Pro Trader pada dua ponsel"
               width={800}
-              height={701}
+              height={835}
               priority
-              className="float-slow pointer-events-none absolute left-1/2 top-1/2 h-auto w-[min(100cqw,114cqh)] max-w-none -translate-x-1/2 -translate-y-1/2"
+              className="float-slow pointer-events-none absolute left-1/2 top-1/2 h-auto w-[min(92cqw,96cqh)] max-w-none -translate-x-1/2 -translate-y-1/2"
             />
           </motion.div>
         </div>
 
         {/* 3. Judul masuk dari kiri dan kanan */}
         <div>
-          <h1 className="text-[clamp(1.4rem,8.1vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
-            <motion.span {...enter({ x: "-100%" }, 0.9)} className="block">
+          <h1 className="text-[clamp(1.4rem,8.1vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black text-shadow-none tab:text-5xl">
+            <motion.span {...enter({ x: "-100%" }, 0.9)} className="mx-auto block max-w-[17rem] tab:max-w-none">
               {c.titleLead}
             </motion.span>
             {c.titleHighlight.map((line, i) => (
               <motion.span
                 key={line}
                 {...enter({ x: "100%" }, 1.05 + i * 0.12)}
-                className="block text-bpf-red"
+                className="block"
               >
                 {line}
               </motion.span>
@@ -178,7 +183,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           >
             <div className="flex flex-col items-center justify-center gap-px">
               <Image
-                src="/images/bpf/icon-swipe.svg"
+                src="/images/rfb/icon-swipe.svg"
                 alt=""
                 width={24}
                 height={24}

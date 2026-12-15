@@ -18,11 +18,11 @@ export function CostSlide() {
       animate={shown ? "shown" : "hidden"}
       className="relative pb-4 pt-5"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-bpf-navy text-shadow-none tab:text-5xl">
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black text-shadow-none tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
-        <motion.span {...enter({ x: 80 }, 0.25)} className="block text-bpf-red">
+        <motion.span {...enter({ x: 80 }, 0.25)} className="block">
           {c.titleHighlight}
         </motion.span>
       </h1>
@@ -41,7 +41,7 @@ export function CostSlide() {
         />
       </motion.div>
 
-      <ul className="mt-5 space-y-[15px] text-bpf-navy text-shadow-none">
+      <ul className="mx-1 mt-5 space-y-[15px] text-rfb-navy text-shadow-none">
         {c.items.map((item, i) => {
           const open = openId === item.id;
           const panelId = `cost-panel-${item.id}`;
@@ -52,7 +52,7 @@ export function CostSlide() {
               className={cn(
                 "overflow-hidden rounded-[20px] border bg-[linear-gradient(133deg,#f7fcff_13.5%,#ddedf8_37%)] transition-[border-color,box-shadow]",
                 open
-                  ? "border-bpf-action shadow-[0_0_12px_rgb(0_111_255/0.25)]"
+                  ? "border-rfb-action shadow-[0_0_12px_rgb(0_111_255/0.25)]"
                   : "border-[#8bcdfd]/80",
               )}
             >
@@ -64,7 +64,7 @@ export function CostSlide() {
                   onClick={() => setOpenId(open ? null : item.id)}
                   className="flex w-full items-center gap-2.5 px-3.5 py-3 text-left"
                 >
-                  <span className="grid size-[49px] shrink-0 place-items-center rounded-full border border-bpf-navy tab:size-16">
+                  <span className="grid size-[49px] shrink-0 place-items-center rounded-full border border-rfb-navy tab:size-16">
                     <Image
                       src={item.icon}
                       alt=""
@@ -75,12 +75,12 @@ export function CostSlide() {
                     <span className="block text-[13px] font-bold tab:text-xl">
                       {item.title}
                     </span>
-                    <span className="block text-[13px] tab:text-lg">
+                    <span className="block text-[13px] text-[#b40000] tab:text-lg">
                       {item.tagline}
                     </span>
                   </span>
                   <Image
-                    src="/images/bpf/caret-navy.svg"
+                    src="/images/rfb/caret-navy.svg"
                     alt=""
                     aria-hidden
                     width={24}

@@ -29,7 +29,7 @@ function formatTime(seconds: number) {
 /** Logo di pojok kanan bawah. Hiasan di layar, tidak menyatu dengan file video. */
 export function Watermark({ className }: { className?: string }) {
   return (
-    // Logo BestProfit bertulisan gelap, jadi diberi alas putih agar terbaca di atas video
+    // Logo Rifan bertulisan gelap, jadi diberi alas putih agar terbaca di atas video
     <span
       className={cn(
         "pointer-events-none absolute right-3 select-none rounded-md bg-white/85 px-1.5 py-1",
@@ -37,10 +37,10 @@ export function Watermark({ className }: { className?: string }) {
       )}
     >
       <Image
-        src="/images/bpf/logo-header.webp"
+        src="/images/rfb/logo-header.webp"
         alt=""
         width={700}
-        height={143}
+        height={155}
         className="h-5 w-auto"
       />
     </span>

@@ -1,13 +1,14 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Check, Circle } from "lucide-react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Image } from "@/components/ui/Image";
 import { demoAccountUrl, ebookUrl } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { track } from "@/lib/analytics";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
-import { quizContent as c } from "../data/content";
+import { closingContent, quizContent as c } from "../data/content";
 
 export function QuizSlide() {
   const { checked, toggleChecked } = useBrochure();
@@ -24,6 +25,8 @@ export function QuizSlide() {
           : [...prev, id],
     );
   };
+  const [unavailableOpen, setUnavailableOpen] = useState(false);
+  const openUnavailable = () => setUnavailableOpen(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
 
@@ -32,13 +35,13 @@ export function QuizSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-5 text-bpf-navy text-shadow-none"
+      className="relative pb-4 pt-5 text-rfb-navy text-shadow-none"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl">
+      <h1 className="px-1 text-black text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
-        <motion.span {...enter({ x: 80 }, 0.25)} className="block text-bpf-red">
+        <motion.span {...enter({ x: 80 }, 0.25)} className="block">
           {c.titleHighlight}
         </motion.span>
       </h1>
@@ -58,14 +61,13 @@ export function QuizSlide() {
       </motion.div>
 
       <motion.div {...enter({ y: 30 }, 0.5)} className="mt-5">
-        <a
+        <QuizLink
           href={demoAccountUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          onUnavailable={openUnavailable}
           className="flex min-h-[37px] w-full items-center justify-center rounded-full bg-[#006eff] px-5 py-2 text-base font-bold text-white transition-transform active:scale-[0.98] tab:text-xl"
         >
           {c.demoCta}
-        </a>
+        </QuizLink>
       </motion.div>
 
       <ul className="mt-5 space-y-1.5">
@@ -86,7 +88,7 @@ export function QuizSlide() {
                 aria-label={item.question}
                 className="flex items-center gap-2 rounded-[15px] border border-[#80b3cd] bg-[linear-gradient(138deg,#f7fcff_13.5%,#ddecf8_37%)] px-2.5 py-[5px]"
               >
-                <span className="grid w-[18px] shrink-0 place-items-center rounded-[4px] bg-bpf-red text-[13px] font-bold leading-[1.4] text-white tab:w-6 tab:text-base">
+                <span className="grid w-[18px] shrink-0 place-items-center rounded-[4px] bg-rfb-crimson text-[13px] font-bold leading-[1.4] text-white tab:w-6 tab:text-base">
                   {i + 1}
                 </span>
                 <span
@@ -123,15 +125,52 @@ export function QuizSlide() {
       </ul>
 
       <motion.div {...enter({ y: 30 }, 1)} className="mt-3">
-        <a
+        <QuizLink
           href={ebookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          onUnavailable={openUnavailable}
           className="mx-auto flex min-h-11 w-fit items-center text-xs underline underline-offset-2 tab:text-base"
         >
           {c.learnFirst}
-        </a>
+        </QuizLink>
       </motion.div>
+
+      <BottomSheet
+        open={unavailableOpen}
+        onClose={() => setUnavailableOpen(false)}
+        title={closingContent.unavailable}
+      >
+        <p className="text-sm leading-relaxed text-rfb-navy/75">
+          {closingContent.unavailableBody}
+        </p>
+      </BottomSheet>
     </motion.div>
+  );
+}
+
+/** Tautan luar; bila alamatnya belum ada, tombol yang membuka penjelasan */
+function QuizLink({
+  href,
+  onUnavailable,
+  className,
+  children,
+}: {
+  href: string | null;
+  onUnavailable: () => void;
+  className: string;
+  children: ReactNode;
+}) {
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
+  ) : (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onUnavailable}
+      className={className}
+    >
+      {children}
+    </button>
   );
 }

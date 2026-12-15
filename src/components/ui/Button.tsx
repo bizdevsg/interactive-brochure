@@ -16,8 +16,8 @@ type AsLink = BaseProps &
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-t15 font-bold transition-transform duration-150 active:scale-[0.97] tab:text-lg disabled:cursor-not-allowed disabled:opacity-55";
 const variants: Record<Variant, string> = {
-  primary: "bg-bpf-action text-white",
-  outline: "border border-[#98b6d9] bg-[#fffdf8] text-black",
+  primary: "bg-rfb-green text-black",
+  outline: "border border-rfb-red bg-[#fffdf8] text-black",
 };
 
 /** Tombol dasar untuk PrimaryButton dan OutlineButton (satu implementasi, PRD §9.5). */

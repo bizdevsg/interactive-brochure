@@ -21,8 +21,8 @@ export function SlideNumber({
       // (font cadangan di Android, miring) tidak terpotong. -right-5 (-20px) dikurangi padding 0,3em (48px)
       // = angka tetap 28px dari tepi kanan, sama seperti semula (dulu right-7).
       className={cn(
-        "pointer-events-none absolute -top-[calc(3.25rem+var(--safe-top))] tab:-top-[calc(4rem+var(--safe-top))] -right-5 px-[0.3em] -z-10 isolate flex h-[10rem] select-none text-[10rem] tab:h-60 tab:text-[15rem] italic leading-none [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]",
-        "font-bold text-shadow-none text-[#1779d4]/[0.18]",
+        "pointer-events-none absolute -top-[calc(4.875rem+var(--safe-top))] tab:-top-[calc(5.5rem+var(--safe-top))] -right-[13px] px-[0.3em] -z-10 isolate flex h-[170px] select-none text-[170px] tab:h-60 tab:text-[15rem] italic leading-none [mask-image:linear-gradient(to_bottom,#000,transparent)]",
+        "font-bold text-shadow-none text-[#d41717]/[0.16]",
       )}
     >
       {pad(index)
@@ -63,10 +63,10 @@ export function SlideHeader() {
       <header className="relative mx-auto w-full max-w-160 px-6 pt-[calc(3.25rem+var(--safe-top))]">
         <div className="relative flex items-center justify-between">
           <Image
-            src="/images/bpf/logo-header.webp"
-            alt="PT Bestprofit Futures"
+            src="/images/rfb/logo-header.webp"
+            alt="PT Rifan Financindo Berjangka"
             width={700}
-            height={143}
+            height={155}
             priority
             className="h-auto w-44 tab:w-56"
           />
@@ -76,7 +76,7 @@ export function SlideHeader() {
             className="flex items-center gap-[5px] rounded-full border border-[#eab9b1] bg-[#ffebe8]/80 px-3 py-[7px] text-xs font-bold leading-[1.4] text-[#ab261c] tab:text-sm"
           >
             <Image
-              src="/images/bpf/icon-risiko.svg"
+              src="/images/rfb/icon-risiko.svg"
               alt=""
               width={21}
               height={21}

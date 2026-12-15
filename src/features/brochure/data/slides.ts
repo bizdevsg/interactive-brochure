@@ -45,7 +45,7 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "closing",
-    title: "Terhubung dengan BestProfit",
+    title: "Terhubung dengan RFB",
     category: "TAUTAN RESMI",
   },
 ];

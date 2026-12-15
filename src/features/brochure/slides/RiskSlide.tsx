@@ -13,13 +13,13 @@ export function RiskSlide() {
       ref={rootRef}
       initial="hidden"
       animate={shown ? "shown" : "hidden"}
-      className="relative pb-4 pt-5 text-bpf-navy text-shadow-none"
+      className="relative pb-4 pt-5 text-rfb-navy text-shadow-none"
     >
-      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] tab:text-5xl">
+      <h1 className="px-1 text-[clamp(1.7rem,8.7vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.6px] text-black tab:text-5xl">
         <motion.span {...enter({ x: -80 }, 0.15)} className="block">
           {c.titleLead}
         </motion.span>
-        <motion.span {...enter({ x: 80 }, 0.25)} className="block text-bpf-red">
+        <motion.span {...enter({ x: 80 }, 0.25)} className="block">
           {c.titleHighlight}
         </motion.span>
       </h1>
@@ -42,10 +42,10 @@ export function RiskSlide() {
       <motion.section
         {...enter({ y: 30 }, 0.5)}
         aria-labelledby="risk-statement-title"
-        className="mt-5 flex items-center gap-2.5 rounded-[15px] border border-[#d29b93] bg-[linear-gradient(-46deg,#fff3f0_74%,#fce3de_101%)] px-3.5 py-3"
+        className="mx-1 mt-5 flex items-center gap-2.5 rounded-[15px] border border-[#d29b93] bg-[linear-gradient(-46deg,#fff3f0_74%,#fce3de_101%)] px-3.5 py-3"
       >
         <Image
-          src="/images/bpf/ico-attention.svg"
+          src="/images/rfb/ico-attention.svg"
           alt=""
           aria-hidden
           width={24}
@@ -63,7 +63,7 @@ export function RiskSlide() {
         </div>
       </motion.section>
 
-      <ul className="mt-5 space-y-[15px]">
+      <ul className="mx-1 mt-5 space-y-[15px]">
         {c.items.map((item, i) => (
           <motion.li
             key={item.id}
@@ -81,7 +81,7 @@ export function RiskSlide() {
               <h2 className="text-[13px] font-bold leading-[1.4] tab:text-xl">
                 {item.title}
               </h2>
-              <p className="text-[13px] leading-none text-bpf-red tab:text-lg">
+              <p className="text-[13px] leading-none text-rfb-crimson tab:text-lg">
                 {item.tagline}
               </p>
               <p className="mt-0.5 text-xs leading-[1.08] tab:text-lg">

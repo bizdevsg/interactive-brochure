@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { env } from "./env";
 
-export const COOKIE_NAME = "bpf_admin";
+export const COOKIE_NAME = "rfb_admin";
 const SESSION_HOURS = 12;
 
 // ---- Kata sandi: scrypt:<salt base64>:<hash base64> ------------------------------------------

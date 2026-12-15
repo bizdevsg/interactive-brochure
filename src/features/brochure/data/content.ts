@@ -6,9 +6,9 @@
 
 export const coverContent = {
   titleLead: "Sesuaikan Gaya Tradingmu",
-  titleHighlight: ["Melalui Aplikasi", "Pro Trader"],
+  titleHighlight: ["Melalui Aplikasi", "ProTrader"],
   description:
-    "Kenali akun Mikro, Mini, dan Standard melalui aplikasi BestProfit. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
+    "Kenali akun Mikro, Mini, dan Standard melalui aplikasi ProTrader. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
 };
 
@@ -16,22 +16,22 @@ export const introContent = {
   titleLead: "Kenapa Pilih",
   titleHighlight: "Aplikasi Pro Trader",
   description:
-    "Gold Mini & Gold Mikro melalui BestProfit. Mulai dari cara kerja, bukan janji hasil.",
+    "Gold Mini & Gold Mikro melalui ProTrader. Mulai dari cara kerja, bukan janji hasil.",
   readMore: "Baca pengantar",
   intro: {
     title: "Pengantar",
     paragraphs: [
-      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi BestProfit.",
+      "Gold Mini dan Gold Mikro adalah dua jenis akun untuk berdagang emas yang dapat diakses melalui aplikasi ProTrader.",
       "Brosur ini menjelaskan cara kerjanya langkah demi langkah: siapa saja pihak yang terlibat, perbedaan kedua akun, pengaruh perubahan harga, biaya, dan risiko.",
       "Materi ini bersifat edukatif. Tidak ada janji keuntungan dan bukan ajakan untuk bertransaksi.",
     ],
   },
   imageHint: "Ketuk gambar untuk memperbesar",
-  featuresLabel: "KEUNGGULAN BESTPROFIT",
+  featuresLabel: "KEUNGGULAN APLIKASI PRO TRADER",
 };
 
 /**
- * Kartu keunggulan di sampul. `image`: ilustrasi 3D di public/images/bpf.
+ * Kartu keunggulan di sampul. `image`: ilustrasi 3D di public/images/rfb.
  * Teks klaim wajib disetujui sebelum rilis (PRD §14.1).
  */
 export interface CoverFeature {
@@ -41,13 +41,13 @@ export interface CoverFeature {
 }
 
 export const coverFeatures: CoverFeature[] = [
-  { id: "broker", label: "Wakil Pialang Profesional", image: "/images/bpf/card-1.webp" },
-  { id: "demo", label: "Online Trading & Demo", image: "/images/bpf/card-2.webp" },
-  { id: "report", label: "Laporan Transaksi Harian", image: "/images/bpf/card-3.webp" },
-  { id: "segregated", label: "Rekening Terpisah", image: "/images/bpf/card-4.webp" },
-  { id: "2fa", label: "Keamanan 2FA", image: "/images/bpf/card-5.webp" },
-  { id: "sitna", label: "Transparansi SITNa", image: "/images/bpf/card-6.webp" },
-  { id: "complaint", label: "Penyelesaian Pengaduan", image: "/images/bpf/card-7.webp" },
+  { id: "two-way", label: "Peluang Transaksi Dua Arah", image: "/images/rfb/card-1.webp" },
+  { id: "broker", label: "Wakil Pialang Profesional", image: "/images/rfb/card-2.webp" },
+  { id: "demo", label: "Online Trading & Akun Demo", image: "/images/rfb/card-3.webp" },
+  { id: "report", label: "Laporan Transaksi Harian", image: "/images/rfb/card-4.webp" },
+  { id: "segregated", label: "Rekening Dana Terpisah", image: "/images/rfb/card-5.webp" },
+  { id: "withdrawal", label: "Withdrawal Online", image: "/images/rfb/card-6.webp" },
+  { id: "sitna", label: "Transparansi melalui SITNa", image: "/images/rfb/card-7.webp" },
 ];
 
 /** Judul pendek pada kartu daftar bab di sampul. */
@@ -161,25 +161,25 @@ export const ecosystemContent = {
     },
     {
       kind: "brand",
-      name: "BestProfit",
-      image: "/images/bpf/logo-header.webp",
-      title: "PT Bestprofit Futures",
+      name: "Rifan Financindo Berjangka",
+      image: "/images/rfb/logo-header.webp",
+      title: "PT Rifan Financindo Berjangka",
       description:
-        "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi BestProfit.",
+        "Pialang berjangka yang menjadi perantara nasabah untuk bertransaksi kontrak berjangka di bursa, termasuk melalui aplikasi ProTrader.",
     },
     {
       kind: "parties",
       parties: [
         {
           name: "Nasabah",
-          image: "/images/bpf/eko-nasabah.webp",
+          image: "/images/rfb/eko-nasabah.webp",
           title: "Nasabah",
           description:
             "Pihak yang membuka rekening dan bertransaksi melalui pialang berjangka. Nasabah perlu memahami karakteristik kontrak dan risikonya sebelum bertransaksi.",
         },
         {
           name: "Rekening Terpisah",
-          image: "/images/bpf/eko-rekening.webp",
+          image: "/images/rfb/eko-rekening.webp",
           title: "Rekening Terpisah",
           description:
             "Rekening khusus di bank yang terpisah dari dana milik perusahaan pialang, tempat dana nasabah disimpan agar tidak bercampur dengan dana operasional pialang.",
@@ -199,7 +199,7 @@ export const videoContent = {
     lead: "Video & Promo,",
     highlight: "Lengkap untuk Kamu",
     body: "Tonton berbagai video edukasi, panduan fitur, dan dapatkan informasi promo terbaru.",
-    image: "/images/bpf/clapper.webp",
+    image: "/images/rfb/clapper.webp",
   },
   carouselLabel: "Video tutorial",
   empty: "Video akan segera tersedia.",
@@ -241,8 +241,8 @@ export const testimonialContent = {
   closingLead: "Berbagai Perspektif,",
   closingHighlight: "Satu Tujuan",
   closingBody:
-    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama BPF.",
-  closingImage: "/images/bpf/quote.webp",
+    "Belajar, memahami, dan mengelola peluang dengan lebih bijak bersama RFB.",
+  closingImage: "/images/rfb/quote.webp",
   /** Nama, peran, dan kutipan sesuai desain Figma; urutan = urutan kartu (pertama tampil di depan) */
   items: [
     {
@@ -251,7 +251,7 @@ export const testimonialContent = {
       role: "Business Consultant",
       quote:
         "Di tengah kesibukan kerja, saya tetap bisa mengikuti perkembangan pasar dengan mudah.",
-      photo: "/images/bpf/testi-2.webp" as string | null,
+      photo: "/images/rfb/testi-2.webp" as string | null,
     },
     {
       id: "rendra",
@@ -259,7 +259,7 @@ export const testimonialContent = {
       role: "Property Entrepreneur",
       quote:
         "Informasi yang disajikan membantu saya memahami dinamika pasar sebelum mengambil keputusan.",
-      photo: "/images/bpf/testi-3.webp" as string | null,
+      photo: "/images/rfb/testi-3.webp" as string | null,
     },
     {
       id: "michelle",
@@ -267,7 +267,7 @@ export const testimonialContent = {
       role: "Business Owner",
       quote:
         "Praktis, informasi pasar dan fitur analisis bisa diakses dalam satu aplikasi.",
-      photo: "/images/bpf/testi-1.webp" as string | null,
+      photo: "/images/rfb/testi-1.webp" as string | null,
     },
   ],
   carouselLabel: "Testimoni",
@@ -285,41 +285,41 @@ export const costContent = {
   items: [
     {
       id: "spread",
-      icon: "/images/bpf/cost-1.webp",
+      icon: "/images/rfb/cost-1.webp",
       title: "Spread",
       tagline: "Selisih harga beli dan jual",
       body: "Spread merupakan selisih antara harga Bid dan Ask. Besarannya bisa berubah mengikuti kondisi pasar dan jenis akun.\n\nJika harga eksekusi sudah menggunakan Bid/Ask, spread sudah tercermin di dalamnya. Jadi, jangan menghitungnya dua kali.",
     },
     {
       id: "komisi",
-      icon: "/images/bpf/cost-2.webp",
+      icon: "/images/rfb/cost-2.webp",
       title: "Komisi Transaksi",
       tagline: "Biaya layanan transaksi.",
       body: "Komisi merupakan biaya yang dikenakan atas transaksi sesuai ketentuan yang berlaku. Cara perhitungannya dapat mengikuti jumlah sisi transaksi atau satu rangkaian buka-tutup posisi.",
     },
     {
       id: "pajak",
-      icon: "/images/bpf/cost-3.webp",
+      icon: "/images/rfb/cost-3.webp",
       title: "Pajak",
       tagline: "Mengikuti ketentuan perpajakan.",
       body: "Pajak dikenakan sesuai ketentuan perpajakan yang berlaku. Besaran dan dasar perhitungannya mengikuti aturan yang berlaku untuk transaksi terkait.",
     },
     {
       id: "rollover",
-      icon: "/images/bpf/cost-4.webp",
+      icon: "/images/rfb/cost-4.webp",
       title: "Biaya Rollover",
       tagline: "Biaya atau penyesuaian posisi menginap.",
       body: "Jika posisi masih terbuka melewati waktu tertentu, dapat timbul biaya atau penyesuaian rollover. Perhitungannya mengikuti jadwal dan ketentuan yang berlaku, termasuk hari libur dan akhir pekan.",
     },
     {
       id: "margin",
-      icon: "/images/bpf/cost-5.webp",
+      icon: "/images/rfb/cost-5.webp",
       title: "Margin",
       tagline: "Dana jaminan untuk membuka posisi.",
       body: "Margin adalah syarat jaminan yang diperlukan untuk membuka dan mempertahankan posisi. Margin bukan biaya transaksi dan bukan batas maksimal kerugian.",
     },
   ],
-  calculator: "/images/bpf/calc.webp",
+  calculator: "/images/rfb/calc.webp",
   note: "Nominal komisi, tarif pajak efektif, dan cutoff rollover masih perlu pemeriksaan. Hasil bersih tetap dikunci sampai dikonfirmasi.",
 };
 
@@ -328,7 +328,7 @@ export const riskContent = {
   titleHighlight: "Pahami Risikonya",
   description:
     "Setiap pergerakan harga punya peluang dan risiko. Pahami sebelum mulai bertransaksi.",
-  image: "/images/bpf/scale.webp",
+  image: "/images/rfb/scale.webp",
   statementTitle: "Pahami Risiko Sebelum Bertransaksi",
   // Dipakai juga oleh popup tombol "Risiko" di header
   statement:
@@ -336,21 +336,21 @@ export const riskContent = {
   items: [
     {
       id: "kerugian",
-      icon: "/images/bpf/risk-1.webp",
+      icon: "/images/rfb/risk-1.webp",
       title: "Risiko Kerugian",
       tagline: "BUY maupun SELL sama-sama bisa rugi.",
       body: "Jika harga bergerak berlawanan dengan posisi, transaksi dapat menghasilkan kerugian.",
     },
     {
       id: "eksekusi",
-      icon: "/images/bpf/risk-2.webp",
+      icon: "/images/rfb/risk-2.webp",
       title: "Eksekusi Pergerakan Harga",
       tagline: "Harga dan hasil transaksi bisa berbeda.",
       body: "Perubahan harga dan kondisi pasar dapat memengaruhi harga eksekusi disebabkan volatilitas dan likuiditas pasar.",
     },
     {
       id: "demo",
-      icon: "/images/bpf/risk-3.webp",
+      icon: "/images/rfb/risk-3.webp",
       title: "Akun Demo Bukan Akun Riil",
       tagline: "Demo untuk belajar, bukan jaminan hasil.",
       body: "Akun demo membantu mempelajari transaksi tanpa dana riil. Hasil simulasi tidak menjamin hasil yang sama pada akun riil.",
@@ -365,7 +365,7 @@ export const quizContent = {
   titleHighlight: "Sebelum Trading",
   description:
     "Pastikan beberapa hal penting ini sudah dipahami sebelum melanjutkan.",
-  image: "/images/bpf/clipboard.webp",
+  image: "/images/rfb/clipboard.webp",
   progressLabel: "Kesiapan Bertransaksi",
   yes: "Sudah",
   no: "Belum",
@@ -396,7 +396,7 @@ export const quizContent = {
 };
 
 export const closingContent = {
-  titleLead: "BestProfit",
+  titleLead: "Rifan Financindo Berjangka",
   titleHighlight: "Hub",
   home: "Back to Home",
   unavailable: "Tautan belum tersedia",
