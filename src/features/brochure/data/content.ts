@@ -9,7 +9,7 @@ export const coverContent = {
   titleHighlight: ["Melalui Aplikasi", "Pro Trader"],
   description:
     "Kenali akun Mikro, Mini, dan Standard melalui aplikasi BestProfit. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
-  cta: "Swipe Up",
+  cta: "Mulai Presentasi",
 };
 
 export const introContent = {

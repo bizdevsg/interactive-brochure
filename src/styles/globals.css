@@ -331,7 +331,49 @@ dialog.sheet[open][data-closing]::backdrop {
   animation: float-y 5s ease-in-out infinite;
 }
 
+@keyframes cta-shine {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(330%) skewX(-20deg);
+  }
+}
+
+@keyframes cta-nudge {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: cta-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cta-nudge {
+  animation: cta-nudge 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+  .cta-shine::after,
+  .cta-nudge {
+    animation: none;
+  }
 
   *,
   *::before,

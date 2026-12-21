@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion } from "motion/react";
+import { ChevronRight } from "lucide-react";
 import { enter, smooth, useReplayOnView } from "../components/enter";
 import { Image } from "@/components/ui/Image";
 import { track } from "@/lib/analytics";
@@ -160,8 +161,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           </h1>
         </div>
 
-        {/* 4. Indikator swipe up memantul masuk, catatan memudar paling akhir.
-            Tetap berupa button agar bisa diketuk dan dipakai dengan keyboard. */}
+        {/* 4. Tombol mulai presentasi memantul masuk. Usap ke atas tetap membuka brosur. */}
         <motion.div
           {...enter({ y: 40, scale: 0.8 }, 1.5, {
             type: "spring",
@@ -173,21 +173,12 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           <button
             type="button"
             onClick={open}
-            aria-label={`${c.cta} untuk membuka brosur`}
-            className="mx-auto flex min-h-14 min-w-32 items-center justify-center"
+            className="cta-shine group relative mx-auto flex min-h-14 min-w-64 items-center justify-center gap-3 overflow-hidden rounded-full border border-white/25 bg-linear-to-b from-[#1d4f8f] to-bpf-navy px-9 text-base font-bold tracking-wide text-white shadow-[0_10px_28px_-6px_rgb(0_45_105/0.55),inset_0_1px_0_rgb(255_255_255/0.35)] transition duration-200 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bpf-navy active:scale-95"
           >
-            <div className="flex flex-col items-center justify-center gap-px">
-              <Image
-                src="/images/bpf/icon-swipe.svg"
-                alt=""
-                width={24}
-                height={24}
-                className="size-6 animate-bounce"
-              />
-              <p className="text-xl font-bold uppercase leading-[1.4] text-[#262016]">
-                {c.cta}
-              </p>
-            </div>
+            {c.cta}
+            <span className="grid size-7 place-items-center rounded-full bg-white/20 ring-1 ring-white/30">
+              <ChevronRight aria-hidden className="cta-nudge size-4" />
+            </span>
           </button>
         </motion.div>
       </div>
