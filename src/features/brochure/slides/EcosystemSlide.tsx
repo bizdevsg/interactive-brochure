@@ -1,12 +1,14 @@
 import { Fragment, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { ExternalLink, ShieldCheck } from "lucide-react";
 import { Image } from "@/components/ui/Image";
 import { cn } from "@/lib/cn";
 import { ChapterIntro, ChapterNote } from "../components/ChapterIntro";
 import { enter, smooth, useReplayOnView } from "../components/enter";
 import {
   ecosystemContent as c,
+  legalContent as legal,
   type EcosystemNode,
   type EcosystemStep,
 } from "../data/content";
@@ -223,15 +225,16 @@ function StepView({
     title: step.title,
     description: step.description,
     logoOnDark: true,
+    legal: true,
   };
   return (
     <button
       type="button"
       onClick={() => onSelect(node)}
       aria-haspopup="dialog"
-      aria-label={`${step.name}, buka penjelasan`}
+      aria-label={`${step.name}, buka penjelasan dan legalitas`}
       className={cn(
-        "mx-auto flex w-[44%] min-w-[9.5rem] cursor-pointer items-center justify-center gap-2 rounded-2xl px-3 py-3 transition-transform active:scale-95",
+        "mx-auto flex w-[44%] min-w-[9.5rem] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl px-3 pb-2 pt-3 transition-transform active:scale-95",
         darkCard,
       )}
     >
@@ -241,6 +244,13 @@ function StepView({
         alt={step.name}
         className="h-7 w-auto max-w-full shrink-0 tab:h-9"
       />
+      <span
+        aria-hidden
+        className="flex items-center gap-1 text-[0.625rem] font-semibold text-gold tab:text-xs"
+      >
+        <ShieldCheck className="size-3 tab:size-3.5" />
+        {legal.hint}
+      </span>
     </button>
   );
 }
@@ -333,6 +343,39 @@ export function EcosystemSlide() {
             <p className="text-t15 leading-relaxed text-white">
               {detail.description}
             </p>
+            {detail.legal && (
+              <section aria-labelledby="legal-title" className="mt-5">
+                <h3
+                  id="legal-title"
+                  className="flex items-center gap-2 text-base font-bold text-gold"
+                >
+                  <ShieldCheck aria-hidden className="size-5" />
+                  {legal.title}
+                </h3>
+                <p className="mt-1 text-sm leading-snug text-muted">
+                  {legal.summary}
+                </p>
+                <dl className="mt-2 divide-y divide-border">
+                  {legal.items.map((item) => (
+                    <div key={item.label} className="py-2.5">
+                      <dt className="text-xs text-muted">{item.label}</dt>
+                      <dd className="mt-0.5 break-all text-sm font-semibold text-white">
+                        {item.number}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <a
+                  href={legal.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-gold/60 text-sm font-semibold text-gold"
+                >
+                  {legal.sourceLabel}
+                  <ExternalLink aria-hidden className="size-4" />
+                </a>
+              </section>
+            )}
           </>
         )}
       </BottomSheet>

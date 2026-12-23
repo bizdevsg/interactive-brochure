@@ -398,6 +398,13 @@ export function ClosingSlide() {
               {c.closeApp}
             </OutlineButton>
           )}
+          {/* Disclaimer: fine print di dasar halaman, di bawah tombol */}
+          <p className="mt-4 text-center text-[0.625rem] leading-snug text-white/50 tab:text-xs">
+            <strong className="font-semibold uppercase tracking-wider text-gold/80">
+              {c.disclaimer.title}:
+            </strong>{" "}
+            {c.disclaimer.text}
+          </p>
         </div>
 
         <BottomSheet

@@ -7,6 +7,7 @@ export type SlideId =
   | "testimonial"
   | "cost"
   | "risk"
+  | "complaint"
   | "quiz"
   | "closing";
 

@@ -259,6 +259,12 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
         >
           {c.footnote}
         </motion.p>
+        <motion.p
+          {...enter({}, 1.95)}
+          className="mt-1 text-center text-[11px] text-muted/80 tab:text-xs"
+        >
+          <time dateTime={c.publishedAt}>{c.publishedLabel}</time>
+        </motion.p>
       </div>
     </motion.section>
   );

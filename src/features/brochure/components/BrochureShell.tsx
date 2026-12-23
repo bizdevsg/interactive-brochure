@@ -24,6 +24,7 @@ import { VideoSlide } from "../slides/VideoSlide";
 import { TestimonialSlide } from "../slides/TestimonialSlide";
 import { CostSlide } from "../slides/CostSlide";
 import { RiskSlide } from "../slides/RiskSlide";
+import { ComplaintSlide } from "../slides/ComplaintSlide";
 import { QuizSlide } from "../slides/QuizSlide";
 import { ClosingSlide } from "../slides/ClosingSlide";
 import { BrochureContext } from "./BrochureContext";
@@ -41,6 +42,7 @@ const registry: Partial<Record<SlideId, ComponentType>> = {
   testimonial: TestimonialSlide,
   cost: CostSlide,
   risk: RiskSlide,
+  complaint: ComplaintSlide,
   quiz: QuizSlide,
   closing: ClosingSlide,
 };
@@ -120,7 +122,7 @@ export function BrochureShell() {
   }
   const pageMotion: PageMotion = {
     d: dir,
-    // Hanya antara bab dan penutup (slide 8 <-> 9); dari/ke pembuka tetap menyamping
+    // Hanya antara bab dan penutup (slide 9 <-> 10); dari/ke pembuka tetap menyamping
     vertical:
       pages.current !== pages.previous &&
       pages.current !== "cover" &&

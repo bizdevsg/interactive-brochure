@@ -6,6 +6,10 @@
 
 import type { SlideId } from "../types/brochure";
 
+/** Tanggal penerbitan brosur. Ganti di sini saat terbit edisi baru. */
+const PUBLISHED_AT = "2026-12-23";
+const PUBLISHED_DATE = "23 Desember 2026";
+
 export const coverContent = {
   titleLead: "Sesuaikan Gaya Tradingmu",
   titleHighlight: "Melalui Aplikasi Solid",
@@ -15,6 +19,9 @@ export const coverContent = {
   // Khusus iOS: diganti ajakan klik
   ctaIOS: "Klik disini",
   footnote: "Kenali lebih dekat dengan Solid Gold Berjangka",
+  // Tanggal penerbitan brosur (ISO untuk <time>, label untuk tampilan)
+  publishedAt: PUBLISHED_AT,
+  publishedLabel: `Diterbitkan ${PUBLISHED_DATE}`,
 };
 
 export const introContent = {
@@ -120,6 +127,7 @@ export const chapterCardTitles: Record<string, string> = {
   testimonial: "Testimoni Nasabah",
   cost: "Bukan selisih harga saja",
   risk: "Peluang dan risiko",
+  complaint: "Mekanisme pengaduan nasabah",
   quiz: "Sudah siap belajar lanjut?",
   closing: "Lanjut lewat kanal kami",
 };
@@ -128,6 +136,8 @@ export const chapterCardTitles: Record<string, string> = {
 export interface EcosystemNode {
   name: string;
   logo: string | null;
+  /** true: popup juga menampilkan legalitas bisnis (legalContent). */
+  legal?: boolean;
   /** Nama lengkap, dipakai sebagai judul popup. */
   title: string;
   /** Penjelasan singkat di popup. Perlu diverifikasi sebelum rilis. */
@@ -249,6 +259,32 @@ export const ecosystemContent = {
     },
   ] as EcosystemStep[],
   note: "Ini merupakan gambaran umum ekosistem perdagangan berjangka. Periksa legalitas, izin, dan status rekening melalui kanal resmi perusahaan serta regulator terkait sebelum melakukan transaksi.",
+};
+
+/**
+ * Legalitas bisnis (wajib pada materi promosi), tampil di popup Solid Gold Berjangka
+ * pada slide Ekosistem. Sumber: https://www.sg-berjangka.com/id/about/legalitas-bisnis
+ * (disalin apa adanya, diakses 23 Desember 2026).
+ */
+export const legalContent = {
+  hint: "Ketuk untuk lihat legalitas",
+  title: "Legalitas Bisnis",
+  summary:
+    "PT Solid Gold Berjangka. Pialang berjangka terdaftar BAPPEBTI sejak 2002, anggota BBJ dan KBI.",
+  sourceLabel: "Lihat di website resmi",
+  sourceUrl: "https://www.sg-berjangka.com/id/about/legalitas-bisnis",
+  items: [
+    { label: "Kemenkumham", number: "C-05612 HT.01.01.TH.2002" },
+    { label: "SPAB", number: "SPAB-047/BBJ/07/02" },
+    { label: "Izin Pialang Berjangka", number: "161/BAPPEBTI/SI/IX/2002" },
+    { label: "Keanggotaan KBI", number: "15/AK-KBI/V/2003" },
+    { label: "PKS PT Royal Assetindo", number: "262/CO-BOD/SGB/VI/2005" },
+    { label: "SK BAPPEBTI", number: "1156/BAPPEBTI/SI/3/2007" },
+    { label: "Penerimaan Nasabah Online", number: "27/BAPPEBTI/KEP-PBK/09/2014" },
+    { label: "Perantara PEDK (OJK)", number: "S-373/PM.02/2025" },
+    { label: "Peserta SPA PUVA (BI)", number: "27/663/DPPK/Srt/B" },
+    { label: "CDD Sederhana", number: "004/BAPPEBTI/KEP-PBK/CDDS/007/2026" },
+  ],
 };
 
 export const videoContent = {
@@ -470,6 +506,22 @@ export const riskContent = {
   docMissing: "Dokumen pemberitahuan risiko resmi belum ditautkan",
 };
 
+export const complaintContent = {
+  titleLead: "Mekanisme",
+  titleHighlight: "Pengaduan Nasabah",
+  description:
+    "Berdasarkan Perba Nomor 7 Tahun 2026, penanganan perselisihan nasabah dilakukan secara berjenjang, yakni:",
+  steps: [
+    { id: "pialang", letter: "a", title: "Pialang Berjangka" },
+    { id: "bursa", letter: "b", title: "Bursa Berjangka" },
+    {
+      id: "arbitrase",
+      letter: "c",
+      title: "Lembaga Arbitrase atau Pengadilan Negeri",
+    },
+  ],
+};
+
 export const quizContent = {
   titleLead: "Cek Kesiapan",
   titleHighlight: "Sebelum Trading",
@@ -545,10 +597,10 @@ export const closingContent = {
     handle: "@solidgold_news",
     badge: "LIVE",
   },
-  legal: {
-    cta: "Baca informasi hukum lengkap",
-    title: "Informasi hukum",
-    body: "Informasi legalitas PT Solid Gold Berjangka (izin, nomor dokumen, dan kontak resmi) akan ditampilkan setelah diverifikasi dan disetujui. Sampai saat itu, rujuk kanal resmi perusahaan.",
+  /** Disclaimer penutup (wajib disetujui compliance sebelum rilis). */
+  disclaimer: {
+    title: "Disclaimer",
+    text: `Data dan informasi dalam brosur ini sepenuhnya menjadi tanggung jawab PT Solid Gold Berjangka sesuai kondisi per ${PUBLISHED_DATE}. Informasi bersifat edukatif, dapat berubah sewaktu-waktu, serta bukan ajakan, rekomendasi, maupun jaminan keuntungan. Ketentuan yang mengikat mengacu pada dokumen resmi, antara lain Perjanjian Pemberian Amanat dan Dokumen Pemberitahuan Adanya Risiko. Keputusan dan risiko transaksi sepenuhnya berada pada nasabah.`,
   },
   home: "Back to Home",
   /** Tombol keluar, hanya tampil saat brosur dibuka sebagai aplikasi terpasang (PWA). */

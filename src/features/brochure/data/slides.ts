@@ -35,6 +35,11 @@ export const SLIDES: SlideMeta[] = [
     category: "PELUANG DAN RISIKO",
   },
   {
+    id: "complaint",
+    title: "Mekanisme Pengaduan Nasabah",
+    category: "PENGADUAN NASABAH",
+  },
+  {
     id: "quiz",
     title: "Sudah Siap Belajar Lebih Lanjut?",
     category: "CEK KESIAPAN",
