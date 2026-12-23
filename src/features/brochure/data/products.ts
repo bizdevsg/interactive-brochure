@@ -12,7 +12,7 @@ export interface Product {
   minOpening: string;
   minOpeningIdr?: string;
   unitRange?: string;
-  card: { name: string; opening: string };
+  card: { name: string; opening: string; unitRange: string };
   verified: boolean;
   comingSoon?: boolean;
   spec: ContractSpec;
@@ -32,7 +32,7 @@ export const products: Product[] = [
     id: "mikro",
     name: "Micro Account",
     shortName: "Mikro",
-    card: { name: "Mikro", opening: "$ 50" },
+    card: { name: "Mikro", opening: "$ 50", unitRange: "0,01 - 0,05 lot" },
     comingSoon: true,
     minOpening: "USD 50,00",
     unitRange: "0,01 - 0,05 lot",
@@ -56,7 +56,7 @@ export const products: Product[] = [
     id: "mini",
     name: "Mini Account",
     shortName: "Mini",
-    card: { name: "Mini", opening: "$ 500" },
+    card: { name: "Mini", opening: "$ 500", unitRange: "0,1 - 0,5 lot" },
     comingSoon: false,
     minOpening: "USD 500,00",
     unitRange: "0,1 - 0,5 lot",
@@ -80,10 +80,10 @@ export const products: Product[] = [
     id: "reguler",
     name: "Standard Account",
     shortName: "Standard",
-    card: { name: "Standard", opening: "$ 10,000" },
+    card: { name: "Standard", opening: "$ 10,000", unitRange: ">1 lot" },
     comingSoon: false,
     minOpening: "USD 10.000,00",
-    unitRange: "1 lot - ∞ lot",
+    unitRange: ">1 lot",
     verified: false,
     spec: {
       ouncesPerLot: 100,

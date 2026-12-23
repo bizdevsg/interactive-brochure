@@ -15,6 +15,9 @@
 - Menambahkan slide pengantar dengan ringkasan, dialog pengantar dan gambar, serta daftar bab yang dapat dibuka langsung.
 
 ### Changed
+- Menghapus wrapper tetap pada brosur dan menerapkan tinggi viewport dinamis langsung pada konten utama untuk menguji tampilan latar di Safari iOS.
+- Menyesuaikan viewport dinamis, warna latar dan tepi layar, serta jarak aman navigasi agar brosur lebih menyatu dengan area Safari iOS dan tombol tetap mudah dijangkau.
+- Memastikan dialog yang tertutup tidak ikut dirender agar tidak memengaruhi warna toolbar Safari.
 - Merapatkan jarak antara label BUY/SELL dan Entry pada slide simulasi agar lebih mudah dibaca.
 - Menyesuaikan pilihan BUY/SELL pada slide simulasi dengan referensi, termasuk indikator BUY hijau, SELL merah, dan posisi ikon arah.
 - Membuat header ikut bergulir bersama konten slide agar ruang baca tidak terhalang header tetap.

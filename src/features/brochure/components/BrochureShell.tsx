@@ -224,8 +224,6 @@ export function BrochureShell() {
   return (
     <BrochureContext.Provider value={ctx}>
       <MotionConfig reducedMotion="user">
-        {/* Pakai dvh agar navigasi bawah tidak tertutup bar browser di HP (PRD §3.3) */}
-        <div className="flex min-h-dvh justify-center bg-ink">
           {/* Latar (gambar, cahaya emas) selebar layar; hanya isinya yang dibatasi max-w-160
               (header, slide, dan navigasi masing-masing memakai mx-auto + max-w-160). */}
           <main
@@ -301,9 +299,8 @@ export function BrochureShell() {
                           animate="center"
                           exit="exit"
                           transition={slideEase}
-                          // pb-14 + pb-4 milik slide = 72px: isi berhenti ±20px di atas tombol navigasi
-                          // (navigasi 68px, puncak tombol 52px dari dasar). Selaras dengan .fade-under-nav.
-                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-14"}`}
+                          // Sisakan ruang navigasi, termasuk safe area bawah bila lebih besar.
+                          className={`relative px-5 ${bare ? "pb-[var(--safe-bottom)]" : "pb-[max(3.75rem,calc(2.75rem_+_var(--safe-bottom)))]"}`}
                         >
                           {Slide ? (
                             bare ? (
@@ -362,7 +359,6 @@ export function BrochureShell() {
               </GoldButton>
             </BottomSheet>
           </main>
-        </div>
       </MotionConfig>
     </BrochureContext.Provider>
   );

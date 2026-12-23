@@ -1,9 +1,17 @@
-import { Fragment, useId, useRef, useState, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { motion } from "motion/react";
 import {
   ChevronRight,
   ExternalLink,
   Moon,
+  Power,
   Radio,
   Sun,
   Sunrise,
@@ -13,6 +21,7 @@ import { Image } from "@/components/ui/Image";
 import { OutlineButton } from "@/components/ui/OutlineButton";
 import { officialLinks, socialLinks, tiktokLiveUrl } from "@/config/site";
 import { asset } from "@/lib/asset";
+import { isInstalledApp } from "@/lib/installed";
 import { useBrochure } from "../components/BrochureContext";
 import { enter, useReplayOnView } from "../components/enter";
 import { closingContent as c } from "../data/content";
@@ -228,8 +237,21 @@ const linkStyle =
 export function ClosingSlide() {
   const { goTo } = useBrochure();
   const [unavailableOpen, setUnavailableOpen] = useState(false);
+  const [closeHintOpen, setCloseHintOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const shown = useReplayOnView(rootRef);
+
+  // Tombol tutup hanya untuk aplikasi terpasang. Di tab browser biasa, script tidak
+  // boleh menutup tab, jadi tombolnya disembunyikan. Dicek setelah mount agar SSR cocok.
+  const [installed, setInstalled] = useState(false);
+  useEffect(() => setInstalled(isInstalledApp()), []);
+
+  const closeApp = () => {
+    window.close();
+    // Browser sering menolak window.close() untuk halaman yang tidak dibuka lewat script
+    // (termasuk PWA). Bila halaman masih terbuka, beri petunjuk manual.
+    setTimeout(() => setCloseHintOpen(true), 400);
+  };
 
   return (
     // Ukuran asli di semua layar; bila isi lebih tinggi dari layar, slide digulir
@@ -367,7 +389,26 @@ export function ClosingSlide() {
           >
             {c.home}
           </OutlineButton>
+          {installed && (
+            <OutlineButton
+              className="mt-3 !min-h-12 w-full !text-sm"
+              onClick={closeApp}
+            >
+              <Power aria-hidden className="size-4" />
+              {c.closeApp}
+            </OutlineButton>
+          )}
         </div>
+
+        <BottomSheet
+          open={closeHintOpen}
+          onClose={() => setCloseHintOpen(false)}
+          title={c.closeApp}
+        >
+          <p className="text-sm leading-relaxed text-muted">
+            {c.closeAppHint}
+          </p>
+        </BottomSheet>
 
         <BottomSheet
           open={unavailableOpen}

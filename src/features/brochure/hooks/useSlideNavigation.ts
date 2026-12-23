@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { isInstalledApp } from "@/lib/installed";
 import { SLIDES } from "../data/slides";
 
 interface NavState {
@@ -69,7 +70,10 @@ export function useSlideNavigation() {
   const goTo = useCallback((target: number) => {
     const next = Math.min(Math.max(target, 0), total - 1);
     if (next === state.index) return;
-    window.history.pushState({ slide: next }, "");
+    // Di aplikasi terpasang, riwayat dijaga satu entri (replaceState) agar window.close()
+    // diizinkan browser. Di tab biasa tetap pushState supaya Back/Forward berfungsi (PRD §7.3).
+    if (isInstalledApp()) window.history.replaceState({ slide: next }, "");
+    else window.history.pushState({ slide: next }, "");
     setIndex(next);
   }, []);
 

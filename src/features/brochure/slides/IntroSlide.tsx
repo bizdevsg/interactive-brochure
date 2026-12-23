@@ -6,6 +6,7 @@ import { track } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { coverContent as c } from "../data/content";
+import { useDeviceOS } from "../hooks/useDeviceOS";
 import { ChevronUp } from "lucide-react";
 
 /** Hiasan 3D yang diburamkan di tepi layar, masing-masing masuk dari sisinya. */
@@ -41,6 +42,10 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
   // Animasi diputar saat halaman dibuka dan setiap kali intro kembali ke layar.
   const sectionRef = useRef<HTMLElement>(null);
   const shown = useReplayOnView(sectionRef);
+
+  // Hanya iOS yang memakai "Klik disini"; OS lain tetap "Swipe Up" (juga sebelum terdeteksi).
+  const os = useDeviceOS();
+  const ctaLabel = os === "ios" ? c.ctaIOS : c.cta;
 
   // Video hanya diputar saat intro terlihat, dan diam bila "kurangi gerakan" aktif.
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -236,7 +241,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
           <button
             type="button"
             onClick={open}
-            aria-label={`${c.cta} untuk membuka brosur`}
+            aria-label={`${ctaLabel} untuk membuka brosur`}
             className="mx-auto flex min-h-14 min-w-32 items-center justify-center"
           >
             {/* alt kosong: nama tombol sudah diberikan lewat aria-label */}
@@ -244,7 +249,7 @@ export function IntroSlide({ onOpen }: { onOpen: () => void }) {
               <div className="bg-yellow-500 rounded-full p-1 animate-bounce opacity-50">
                 <ChevronUp className="text-black h-5 w-5" />
               </div>
-              <p className="uppercase text-sm font-bold opacity-50">{c.cta}</p>
+              <p className="uppercase text-sm font-bold opacity-50">{ctaLabel}</p>
             </div>
           </button>
         </motion.div>

@@ -9,7 +9,7 @@
 :root {
   --gold: #f0b100;
   --gold-soft: #d9a000;
-  --ink: #000000;
+  --ink: #0a0a0a;
   --ink-deep: #000000;
   --surface: #1c1c1c;
   --surface-2: #252525;
@@ -147,7 +147,7 @@
 
 html,
 body {
-  background: #000000;
+  background-color: var(--ink);
   color: #fff;
   font-family: var(--font-brand);
   -webkit-text-size-adjust: 100%;
@@ -155,6 +155,35 @@ body {
   overflow: hidden;
   height: 100%;
   overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* Safari dapat mengambil warna toolbar dari elemen tetap di tepi viewport. */
+.safari-tint-edge {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: var(--ink);
+}
+
+.safari-tint-edge--top {
+  top: -7px;
+}
+
+.safari-tint-edge--bottom {
+  bottom: -8px;
+}
+
+@media (min-width: 640px) {
+  .safari-tint-edge {
+    display: none;
+  }
 }
 
 /* Bayangan teks di seluruh brosur agar tetap terbaca di atas gambar latar.
@@ -304,6 +333,10 @@ dialog.sheet {
   color: inherit;
   padding: 0;
   border: 0;
+}
+
+dialog.sheet:not([open]) {
+  display: none;
 }
 
 dialog.sheet::backdrop {
@@ -460,9 +493,11 @@ dialog.sheet[open][data-closing]::backdrop {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }

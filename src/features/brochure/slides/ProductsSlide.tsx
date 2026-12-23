@@ -63,7 +63,7 @@ export function ProductsSlide() {
                   // Dua baris ("Segera / Hadir") menumpang di sudut kanan atas, sesuai desain
                   <Badge
                     tone="soon"
-                    className="absolute -right-2 -top-3.5 z-10 w-min justify-center whitespace-normal rounded-full px-4 py-1 text-center text-t9 sm:text-xs border border-black"
+                    className="absolute -right-2 -top-3.5 w-min z-10 justify-center whitespace-normal rounded-full px-4 py-1 text-center text-t9 sm:text-t10 border border-black"
                   >
                     {c.comingSoon}
                   </Badge>
@@ -77,7 +77,10 @@ export function ProductsSlide() {
                 </span>
                 <span className="mt-0.5 whitespace-nowrap space-x-5 text-[clamp(1.05rem,5.2vw,1.4rem)] font-bold leading-tight text-[#f2c94c] tab:text-3xl">
                   {product.card.opening}
-                  <sup className="text-xs tab:text-base text-red-500">*</sup>
+                  <sup className="text-sm tab:text-base text-red-500">*</sup>
+                </span>
+                <span className="text-t9 text-white/50">
+                  {product.card.unitRange}
                 </span>
               </button>
             </motion.div>
@@ -85,7 +88,7 @@ export function ProductsSlide() {
         })}
       </div>
 
-      <motion.div {...enter({ y: 40 }, 0.7)} className="relative mt-8 fit:mt-7">
+      <motion.div {...enter({ y: 40 }, 0.7)} className="relative mt-6 fit:mt-5">
         {/* Badge "Segera Hadir" di luar kotak (yang overflow-hidden) agar bisa menonjol
             di atas tepi tabel. Kolom tabel sama lebar (table-fixed, 1 parameter + 3 akun),
             jadi tengah kolom akun ke-i = (i + 1,5) / 4. */}

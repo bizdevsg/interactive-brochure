@@ -12,6 +12,8 @@ export const coverContent = {
   description:
     "Kenali akun Mikro, Mini, dan Standard melalui aplikasi Solid Gold Berjangka. Pahami cara kerja, biaya, dan risikonya sebelum menentukan langkah Anda.",
   cta: "Swipe Up",
+  // Khusus iOS: diganti ajakan klik
+  ctaIOS: "Klik disini",
   footnote: "Kenali lebih dekat dengan Solid Gold Berjangka",
 };
 
@@ -549,6 +551,10 @@ export const closingContent = {
     body: "Informasi legalitas PT Solid Gold Berjangka (izin, nomor dokumen, dan kontak resmi) akan ditampilkan setelah diverifikasi dan disetujui. Sampai saat itu, rujuk kanal resmi perusahaan.",
   },
   home: "Back to Home",
+  /** Tombol keluar, hanya tampil saat brosur dibuka sebagai aplikasi terpasang (PWA). */
+  closeApp: "Tutup Aplikasi",
+  closeAppHint:
+    "Perangkat ini tidak mengizinkan aplikasi menutup dirinya sendiri. Tutup dengan gestur beranda atau tombol aplikasi terbaru di perangkat Anda.",
   unavailable: "Tautan belum tersedia",
   unavailableBody:
     "Tautan resmi ini akan diaktifkan setelah alamatnya diverifikasi.",

@@ -21,7 +21,7 @@ export function SlideNavigation({
   return (
     <nav
       aria-label="Navigasi slide"
-      className="absolute inset-x-0 bottom-0 z-20 px-5 pb-3 pt-4"
+      className="absolute inset-x-0 bottom-0 z-20 px-5 pb-[max(1rem,var(--safe-bottom))] pt-4"
     >
       {/* max-w-150 = 600px = lebar kolom brosur (max-w-160) dikurangi padding kiri-kanan */}
       <div className="mx-auto grid max-w-150 grid-cols-2 gap-3">

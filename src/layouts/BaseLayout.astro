@@ -15,8 +15,8 @@ const canonical = new URL(asset("/"), siteConfig.url).href;
 <html lang="id" class="h-full antialiased">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
     <title>{title}</title>
     <meta name="description" content={siteConfig.description} />
     <link rel="canonical" href={canonical} />
@@ -38,5 +38,7 @@ const canonical = new URL(asset("/"), siteConfig.url).href;
   </head>
   <body class="min-h-full">
     <slot />
+    <div class="safari-tint-edge safari-tint-edge--top" aria-hidden="true"></div>
+    <div class="safari-tint-edge safari-tint-edge--bottom" aria-hidden="true"></div>
   </body>
 </html>
